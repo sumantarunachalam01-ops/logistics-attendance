@@ -770,6 +770,64 @@ def get_sales_checkin_detail(checkin_id):
     return success_response(data={'checkin': _format_checkin_row(record)}, message="Sales check-in detail retrieved.")
 
 
+@sales_bp.route('/checkins/<int:checkin_id>', methods=['DELETE'])
+@role_required(['ADMIN'])
+def delete_sales_checkin(checkin_id):
+    """
+    Admin-only endpoint to permanently delete a single sales visit record
+    and its associated check-in / check-out photographs.
+    Does not affect employees, regular attendance, or other visits.
+    """
+    ensure_sales_schema()
+
+    record = query_one(
+        """
+        SELECT sc.id, sc.employee_id, sc.location_note, sc.photo_filename, sc.check_out_photo_filename,
+               e.full_name, e.employee_code
+        FROM sales_checkins sc
+        LEFT JOIN employees e ON sc.employee_id = e.id
+        WHERE sc.id = %s
+        """,
+        (checkin_id,)
+    )
+    if not record:
+        return error_response("Sales visit record not found.", 404)
+
+    execute("DELETE FROM sales_checkins WHERE id = %s", (checkin_id,))
+
+    # Clean up linked photos from disk cache and persistent storage (best-effort)
+    for raw_name in (record.get('photo_filename'), record.get('check_out_photo_filename')):
+        if not raw_name:
+            continue
+        safe_name = secure_filename(raw_name)
+        if not safe_name:
+            continue
+        try:
+            filepath = os.path.join(Config.UPLOAD_FOLDER, safe_name)
+            if os.path.exists(filepath):
+                os.remove(filepath)
+        except Exception:
+            pass
+        try:
+            ensure_selfie_table()
+            execute("DELETE FROM selfie_storage WHERE filename = %s", (safe_name,))
+        except Exception:
+            pass
+
+    log_audit(
+        user_id=g.user['id'],
+        action='SALES_VISIT_DELETED',
+        entity_type='SALES_CHECKIN',
+        entity_id=checkin_id,
+        description=f"Admin deleted sales visit #{checkin_id} for {record.get('full_name') or record['employee_id']}"
+    )
+
+    return success_response(
+        data={'deleted_id': checkin_id},
+        message="Sales visit deleted successfully."
+    )
+
+
 @sales_bp.route('/photo/<filename>', methods=['GET'])
 @jwt_required
 def get_sales_photo(filename):

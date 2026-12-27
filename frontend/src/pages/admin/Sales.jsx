@@ -14,7 +14,9 @@ import {
   RefreshCw,
   Eye,
   X,
-  ExternalLink
+  ExternalLink,
+  Trash2,
+  AlertTriangle
 } from 'lucide-react';
 
 function MiniVisitMap({ latitude, longitude, accuracy, outLatitude, outLongitude, outAccuracy }) {
@@ -114,8 +116,30 @@ export default function AdminSales() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const [selectedVisit, setSelectedVisit] = useState(null);
+  const [visitToDelete, setVisitToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const [mapModal, setMapModal] = useState({ open: false, lat: null, lng: null, acc: null, title: '', time: '' });
   const [photoModal, setPhotoModal] = useState({ open: false, filename: null, title: '', time: '', employeeName: '' });
+
+  const handleConfirmDelete = async () => {
+    if (!visitToDelete || deleting) return;
+    setDeleting(true);
+    setErrorMsg('');
+    try {
+      const res = await apiRequest(`/sales/checkins/${visitToDelete.id}`, { method: 'DELETE' });
+      if (res.success) {
+        if (selectedVisit?.id === visitToDelete.id) {
+          setSelectedVisit(null);
+        }
+        setVisitToDelete(null);
+        await Promise.all([fetchSalesEmployees(), fetchCheckins()]);
+      }
+    } catch (err) {
+      setErrorMsg(err.message || 'Failed to delete sales visit.');
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const fetchSalesEmployees = async () => {
     try {
@@ -577,26 +601,46 @@ export default function AdminSales() {
                       <span style={{ color: '#64748b' }}>—</span>
                     )}
                   </td>
-                  <td style={{ textAlign: 'right' }}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedVisit(item)}
-                      style={{
-                        background: '#f1f5f9',
-                        border: '1px solid #cbd5e1',
-                        color: '#1e293b',
-                        padding: '6px 10px',
-                        borderRadius: '3px',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px'
-                      }}
-                    >
-                      <Eye size={13} /> Details
-                    </button>
+                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVisit(item)}
+                        style={{
+                          background: '#f1f5f9',
+                          border: '1px solid #cbd5e1',
+                          color: '#1e293b',
+                          padding: '6px 10px',
+                          borderRadius: '3px',
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px'
+                        }}
+                      >
+                        <Eye size={13} /> Details
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVisitToDelete(item)}
+                        title="Delete Visit"
+                        aria-label={`Delete visit ${item.id}`}
+                        style={{
+                          background: '#fef2f2',
+                          border: '1px solid #fecaca',
+                          color: '#b91c1c',
+                          padding: '6px 8px',
+                          borderRadius: '3px',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center'
+                        }}
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
                   </td>
                 </tr>
                 );
@@ -654,12 +698,33 @@ export default function AdminSales() {
                   {selectedVisit.full_name} ({selectedVisit.employee_code})
                 </p>
               </div>
-              <button
-                onClick={() => setSelectedVisit(null)}
-                style={{ background: 'transparent', border: 'none', color: '#4a5568', cursor: 'pointer', padding: '6px' }}
-              >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setVisitToDelete(selectedVisit)}
+                  style={{
+                    background: '#fef2f2',
+                    border: '1px solid #fecaca',
+                    color: '#b91c1c',
+                    padding: '6px 10px',
+                    borderRadius: '3px',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px'
+                  }}
+                >
+                  <Trash2 size={13} /> Delete
+                </button>
+                <button
+                  onClick={() => setSelectedVisit(null)}
+                  style={{ background: 'transparent', border: 'none', color: '#4a5568', cursor: 'pointer', padding: '6px' }}
+                >
                 <X size={20} />
               </button>
+              </div>
             </div>
 
             <div style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -773,6 +838,83 @@ export default function AdminSales() {
                 outLongitude={selectedVisit.check_out_longitude}
                 outAccuracy={selectedVisit.check_out_accuracy}
               />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Visit Confirmation Modal (Admin Only) */}
+      {visitToDelete && (
+        <div
+          onClick={() => { if (!deleting) setVisitToDelete(null); }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: 'rgba(0, 21, 46, 0.58)',
+            backdropFilter: 'blur(6px)',
+            padding: '16px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#ffffff',
+              border: '1px solid #fecaca',
+              borderTop: '4px solid #dc2626',
+              borderRadius: '4px',
+              width: '100%',
+              maxWidth: '420px',
+              boxShadow: '0 8px 20px -4px rgba(0, 32, 74, 0.2)',
+              overflow: 'hidden'
+            }}
+          >
+            <div style={{ padding: '16px 20px', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ width: '32px', height: '32px', borderRadius: '3px', background: '#fef2f2', color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <AlertTriangle size={18} />
+                </div>
+                <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: '#00204a' }}>
+                  Delete Visit #{visitToDelete.id}
+                </h3>
+              </div>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setVisitToDelete(null)}
+                style={{ background: 'transparent', border: 'none', color: '#4a5568', cursor: 'pointer', padding: '4px' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: '#2d3748', lineHeight: 1.5 }}>
+                Permanently delete this visit for <strong>{visitToDelete.full_name}</strong> ({visitToDelete.date_formatted} at {visitToDelete.check_in_formatted})
+                {visitToDelete.location_note ? ` — ${visitToDelete.location_note}` : ''}? This removes the visit record and its photos and cannot be undone.
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={() => setVisitToDelete(null)}
+                  className="btn btn-secondary"
+                  style={{ padding: '8px 14px', fontSize: '0.84rem' }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={handleConfirmDelete}
+                  className="btn btn-danger"
+                  style={{ padding: '8px 16px', fontSize: '0.84rem', opacity: deleting ? 0.7 : 1 }}
+                >
+                  <Trash2 size={14} /> {deleting ? 'Deleting...' : 'Delete Visit'}
+                </button>
+              </div>
             </div>
           </div>
         </div>

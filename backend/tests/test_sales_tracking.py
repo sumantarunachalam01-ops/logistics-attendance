@@ -360,6 +360,44 @@ class TestSalesTrackingModule(unittest.TestCase):
             self.assertEqual(res.status_code, 409)
             self.assertIn('check out', res.get_json()['message'].lower())
 
+    def test_13_delete_visit_is_admin_only_and_cleans_photos(self):
+        target = {
+            'id': 101,
+            'employee_id': 2,
+            'full_name': 'Sales One',
+            'employee_code': 'SLS-01',
+            'location_note': 'Test Client',
+            'photo_filename': 'sales_emp2_in.jpg',
+            'check_out_photo_filename': 'sales_out_emp2_out.jpg'
+        }
+        exec_calls = []
+
+        with patch.object(auth_mod, 'ensure_sales_schema', return_value=None), \
+             patch.object(auth_mod, 'query_one', side_effect=self._mock_auth_lookup), \
+             patch.object(sales_routes, 'ensure_sales_schema', return_value=None), \
+             patch.object(sales_routes, 'ensure_selfie_table', return_value=None):
+            # Sales & regular staff cannot delete visits
+            r_sales = self.client.delete('/api/sales/checkins/101', headers=self._auth_header(self.sales_token))
+            self.assertEqual(r_sales.status_code, 403)
+            r_reg = self.client.delete('/api/sales/checkins/101', headers=self._auth_header(self.regular_token))
+            self.assertEqual(r_reg.status_code, 403)
+
+            # Admin gets 404 when visit does not exist
+            with patch.object(sales_routes, 'query_one', return_value=None):
+                r_missing = self.client.delete('/api/sales/checkins/999', headers=self._auth_header(self.admin_token))
+                self.assertEqual(r_missing.status_code, 404)
+
+            # Admin deletes visit and cleans up both linked photos
+            with patch.object(sales_routes, 'query_one', return_value=target), \
+                 patch.object(sales_routes, 'execute', side_effect=lambda sql, params=None: exec_calls.append((sql, params)) or {'lastrowid': 0, 'rowcount': 1}):
+                r_ok = self.client.delete('/api/sales/checkins/101', headers=self._auth_header(self.admin_token))
+                self.assertEqual(r_ok.status_code, 200)
+                self.assertEqual(r_ok.get_json()['data']['deleted_id'], 101)
+
+        self.assertTrue(any('DELETE FROM sales_checkins' in s for s, _ in exec_calls))
+        deleted_photos = [p[0] for s, p in exec_calls if 'DELETE FROM selfie_storage' in s]
+        self.assertEqual(set(deleted_photos), {'sales_emp2_in.jpg', 'sales_out_emp2_out.jpg'})
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
