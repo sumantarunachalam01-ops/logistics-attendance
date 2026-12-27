@@ -28,6 +28,21 @@ def get_kolkata_now():
     return datetime.now(ZoneInfo(Config.TIMEZONE))
 
 
+def format_minutes_to_hm(minutes):
+    """Formats minutes integer into 'Xh YYm' or '0m'."""
+    try:
+        total_m = int(minutes or 0)
+    except (ValueError, TypeError):
+        return "0m"
+    if total_m <= 0:
+        return "0m"
+    h = total_m // 60
+    m = total_m % 60
+    if h == 0:
+        return f"{m}m"
+    return f"{h}h {m:02d}m"
+
+
 def haversine_meters(lat1, lon1, lat2, lon2):
     """Great-circle distance between two GPS points in meters."""
     r = 6371000.0
@@ -108,7 +123,6 @@ def _decode_base64_photo(photo_str):
     try:
         return base64.b64decode(photo_str, validate=True)
     except Exception:
-        # Fallback for whitespace/newlines inside base64 strings
         try:
             return base64.b64decode(photo_str.strip())
         except Exception:
@@ -117,7 +131,7 @@ def _decode_base64_photo(photo_str):
 
 def _parse_valid_coordinates(lat_raw, lng_raw, acc_raw=None):
     if lat_raw is None or lng_raw is None or str(lat_raw).strip() == '' or str(lng_raw).strip() == '':
-        return None, "Real GPS coordinates (latitude and longitude) are required to check in. Please enable location permissions and try again."
+        return None, "Real GPS coordinates (latitude and longitude) are required. Please enable location permissions and try again."
 
     try:
         lat = float(lat_raw)
@@ -147,7 +161,13 @@ def _format_checkin_row(row):
     """Ensure consistent serializable fields on sales check-in rows."""
     if not row:
         return row
-    row['is_active_sales_person'] = bool(row.get('is_active_sales_person')) if 'is_active_sales_person' in row else True
+    if 'is_active_sales_person' in row:
+        row['is_active_sales_person'] = bool(row.get('is_active_sales_person'))
+    else:
+        row['is_active_sales_person'] = True
+    row['status'] = row.get('status') or ('COMPLETED' if row.get('check_out_time') else 'IN_PROGRESS')
+    row['duration_minutes'] = int(row.get('duration_minutes') or 0)
+    row['duration_formatted'] = format_minutes_to_hm(row['duration_minutes']) if row.get('check_out_time') else None
     return row
 
 
@@ -156,9 +176,9 @@ def _format_checkin_row(row):
 def create_sales_checkin():
     """
     Sales employee check-in endpoint.
-    Requires designated Sales Person role, valid live GPS coordinates,
-    and optionally accepts a photograph (camera/gallery via base64 JSON or multipart file).
-    Prevents rapid duplicate taps / identical-location duplicate check-ins.
+    Requires designated Sales Person role and valid live GPS coordinates.
+    Prevents starting a duplicate visit while an IN_PROGRESS visit is still open,
+    plus rapid double-taps and identical-location duplicates.
     """
     ensure_sales_schema()
     access_err = _sales_person_required()
@@ -201,7 +221,7 @@ def create_sales_checkin():
     # Duplicate check-in prevention (checks employee's most recent visit)
     recent = query_one(
         """
-        SELECT id, check_in_time, latitude, longitude
+        SELECT id, check_in_time, check_out_time, status, latitude, longitude
         FROM sales_checkins
         WHERE employee_id = %s
         ORDER BY check_in_time DESC, id DESC
@@ -216,6 +236,12 @@ def create_sales_checkin():
         if recent_dt.tzinfo is None:
             recent_dt = recent_dt.replace(tzinfo=ZoneInfo(Config.TIMEZONE))
         elapsed_seconds = (now_ist - recent_dt).total_seconds()
+
+        if recent.get('status') == 'IN_PROGRESS' and not recent.get('check_out_time'):
+            return error_response(
+                f"You already have an active visit checked in at {recent_dt.strftime('%I:%M %p')}. Please check out with a photo to complete it before starting a new visit.",
+                409
+            )
 
         if 0 <= elapsed_seconds < RAPID_DUPLICATE_SECONDS:
             wait_s = max(1, int(RAPID_DUPLICATE_SECONDS - elapsed_seconds))
@@ -247,9 +273,9 @@ def create_sales_checkin():
     res = execute(
         """
         INSERT INTO sales_checkins
-          (employee_id, check_in_date, check_in_time, latitude, longitude, accuracy, photo_filename, location_note, remarks)
+          (employee_id, check_in_date, check_in_time, latitude, longitude, accuracy, photo_filename, location_note, remarks, status)
         VALUES
-          (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+          (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'IN_PROGRESS')
         """,
         (employee_id, today_str, server_time_str, lat, lng, acc, photo_filename, location_note, remarks)
     )
@@ -277,17 +303,166 @@ def create_sales_checkin():
             'accuracy': acc,
             'photo_filename': photo_filename,
             'location_note': location_note,
-            'remarks': remarks
+            'remarks': remarks,
+            'status': 'IN_PROGRESS'
         },
         message="Sales check-in recorded successfully.",
         status_code=201
     )
 
 
+@sales_bp.route('/check-out', methods=['POST'])
+@jwt_required
+def complete_sales_checkout():
+    """
+    Sales employee check-out endpoint to complete an active IN_PROGRESS visit.
+    Requires live GPS coordinates and a live check-out photograph.
+    """
+    ensure_sales_schema()
+    access_err = _sales_person_required()
+    if access_err:
+        return access_err
+
+    employee_id = g.user['employee_id']
+
+    if request.content_type and request.content_type.startswith('multipart/form-data'):
+        checkin_id_raw = request.form.get('checkin_id')
+        lat_raw = request.form.get('latitude')
+        lng_raw = request.form.get('longitude')
+        acc_raw = request.form.get('accuracy')
+        checkout_remarks = (request.form.get('remarks') or request.form.get('check_out_remarks') or '').strip() or None
+        photo_file = request.files.get('photo')
+        photo_bytes = photo_file.read() if (photo_file and photo_file.filename) else None
+    else:
+        data = request.get_json(silent=True) or {}
+        checkin_id_raw = data.get('checkin_id')
+        lat_raw = data.get('latitude')
+        lng_raw = data.get('longitude')
+        acc_raw = data.get('accuracy')
+        checkout_remarks = (data.get('remarks') or data.get('check_out_remarks') or '').strip() or None
+        photo_str = data.get('photo')
+        try:
+            photo_bytes = _decode_base64_photo(photo_str) if photo_str else None
+        except ValueError as e:
+            return error_response(str(e), 400)
+
+    coords, coord_err = _parse_valid_coordinates(lat_raw, lng_raw, acc_raw)
+    if coord_err:
+        return error_response(coord_err, 400)
+    lat, lng, acc = coords
+
+    if not photo_bytes:
+        return error_response("A live check-out photograph is required to complete the sales visit.", 400)
+
+    # Locate the active visit belonging to this salesperson
+    if checkin_id_raw is not None and str(checkin_id_raw).strip() != '':
+        try:
+            target_id = int(checkin_id_raw)
+        except (ValueError, TypeError):
+            return error_response("Invalid checkin_id value.", 400)
+        visit = query_one(
+            """
+            SELECT id, employee_id, check_in_date, check_in_time, status, check_out_time, location_note, photo_filename
+            FROM sales_checkins
+            WHERE id = %s
+            """,
+            (target_id,)
+        )
+        if not visit:
+            return error_response("Sales visit not found.", 404)
+        if visit['employee_id'] != employee_id:
+            return error_response("Access forbidden: You can only check out of your own sales visit.", 403)
+        if visit.get('check_out_time') or visit.get('status') == 'COMPLETED':
+            return error_response("This sales visit has already been checked out and completed.", 409)
+    else:
+        visit = query_one(
+            """
+            SELECT id, employee_id, check_in_date, check_in_time, status, check_out_time, location_note, photo_filename
+            FROM sales_checkins
+            WHERE employee_id = %s AND status = 'IN_PROGRESS' AND check_out_time IS NULL
+            ORDER BY check_in_time DESC, id DESC
+            LIMIT 1
+            """,
+            (employee_id,)
+        )
+        if not visit:
+            return error_response("No active sales visit found to check out. Please check in first.", 400)
+
+    now_ist = get_kolkata_now()
+    today_str = now_ist.strftime('%Y-%m-%d')
+    server_time_str = now_ist.strftime('%Y-%m-%d %H:%M:%S')
+
+    check_in_dt = visit['check_in_time']
+    if isinstance(check_in_dt, str):
+        check_in_dt = datetime.fromisoformat(check_in_dt)
+    if check_in_dt.tzinfo is None:
+        check_in_dt = check_in_dt.replace(tzinfo=ZoneInfo(Config.TIMEZONE))
+    duration_minutes = max(0, int((now_ist - check_in_dt).total_seconds() // 60))
+
+    try:
+        checkout_photo_filename = _normalize_and_save_photo(
+            photo_bytes,
+            prefix=f"sales_out_emp{employee_id}_{today_str}"
+        )
+    except ValueError as e:
+        return error_response(str(e), 400)
+    except Exception as e:
+        if current_app:
+            current_app.logger.error(f"Sales check-out photo save failed: {e}")
+        return error_response("Failed to save check-out photograph. Please try again.", 500)
+
+    execute(
+        """
+        UPDATE sales_checkins
+        SET check_out_time = %s,
+            check_out_latitude = %s,
+            check_out_longitude = %s,
+            check_out_accuracy = %s,
+            check_out_photo_filename = %s,
+            check_out_remarks = %s,
+            duration_minutes = %s,
+            status = 'COMPLETED'
+        WHERE id = %s
+        """,
+        (server_time_str, lat, lng, acc, checkout_photo_filename, checkout_remarks, duration_minutes, visit['id'])
+    )
+
+    log_audit(
+        user_id=g.user['id'],
+        action='SALES_CHECK_OUT',
+        entity_type='SALES_CHECKIN',
+        entity_id=visit['id'],
+        description=f"Sales check-out at {server_time_str} IST (Duration: {duration_minutes}m, Lat: {lat}, Lng: {lng})"
+    )
+
+    return success_response(
+        data={
+            'id': visit['id'],
+            'employee_id': employee_id,
+            'location_note': visit.get('location_note'),
+            'check_in_formatted': check_in_dt.strftime('%I:%M %p'),
+            'check_in_date_formatted': check_in_dt.strftime('%b %d, %Y'),
+            'check_out_time': server_time_str,
+            'check_out_formatted': now_ist.strftime('%I:%M %p'),
+            'check_out_exact': now_ist.strftime('%I:%M:%S %p'),
+            'check_out_date_formatted': now_ist.strftime('%b %d, %Y'),
+            'check_out_latitude': lat,
+            'check_out_longitude': lng,
+            'check_out_accuracy': acc,
+            'check_out_photo_filename': checkout_photo_filename,
+            'check_out_remarks': checkout_remarks,
+            'duration_minutes': duration_minutes,
+            'duration_formatted': format_minutes_to_hm(duration_minutes),
+            'status': 'COMPLETED'
+        },
+        message="Sales visit checked out and completed successfully."
+    )
+
+
 @sales_bp.route('/my-checkins', methods=['GET'])
 @jwt_required
 def get_my_sales_checkins():
-    """Sales employee retrieves only their own check-in history."""
+    """Sales employee retrieves only their own check-in/check-out history and active visit."""
     ensure_sales_schema()
     access_err = _sales_person_required()
     if access_err:
@@ -313,6 +488,17 @@ def get_my_sales_checkins():
             sc.photo_filename,
             sc.location_note,
             sc.remarks,
+            sc.check_out_time,
+            DATE_FORMAT(sc.check_out_time, '%%b %%d, %%Y') AS check_out_date_formatted,
+            TIME_FORMAT(sc.check_out_time, '%%h:%%i %%p') AS check_out_formatted,
+            TIME_FORMAT(sc.check_out_time, '%%h:%%i:%%s %%p') AS check_out_exact,
+            sc.check_out_latitude,
+            sc.check_out_longitude,
+            sc.check_out_accuracy,
+            sc.check_out_photo_filename,
+            sc.check_out_remarks,
+            sc.duration_minutes,
+            sc.status,
             sc.created_at
         FROM sales_checkins sc
         WHERE sc.employee_id = %s
@@ -331,7 +517,40 @@ def get_my_sales_checkins():
             params.append(end_date)
 
     sql += " ORDER BY sc.check_in_time DESC, sc.id DESC"
-    checkins = query_all(sql, params) or []
+    checkins = [_format_checkin_row(r) for r in (query_all(sql, params) or [])]
+
+    active_row = query_one(
+        """
+        SELECT
+            sc.id,
+            sc.employee_id,
+            sc.check_in_date,
+            DATE_FORMAT(sc.check_in_date, '%%b %%d, %%Y') AS date_formatted,
+            sc.check_in_time,
+            TIME_FORMAT(sc.check_in_time, '%%h:%%i %%p') AS check_in_formatted,
+            TIME_FORMAT(sc.check_in_time, '%%h:%%i:%%s %%p') AS check_in_exact,
+            sc.latitude,
+            sc.longitude,
+            sc.accuracy,
+            sc.photo_filename,
+            sc.location_note,
+            sc.remarks,
+            sc.status
+        FROM sales_checkins sc
+        WHERE sc.employee_id = %s AND sc.status = 'IN_PROGRESS' AND sc.check_out_time IS NULL
+        ORDER BY sc.check_in_time DESC, sc.id DESC
+        LIMIT 1
+        """,
+        (employee_id,)
+    )
+    if active_row and active_row.get('check_in_time'):
+        in_dt = active_row['check_in_time']
+        if isinstance(in_dt, str):
+            in_dt = datetime.fromisoformat(in_dt)
+        if in_dt.tzinfo is None:
+            in_dt = in_dt.replace(tzinfo=ZoneInfo(Config.TIMEZONE))
+        active_row['elapsed_minutes'] = max(0, int((get_kolkata_now() - in_dt).total_seconds() // 60))
+        active_row['elapsed_formatted'] = format_minutes_to_hm(active_row['elapsed_minutes'])
 
     today_str = get_kolkata_now().strftime('%Y-%m-%d')
     today_row = query_one(
@@ -346,6 +565,7 @@ def get_my_sales_checkins():
     return success_response(
         data={
             'checkins': checkins,
+            'active_checkin': active_row,
             'today_date': today_str,
             'today_count': int((today_row or {}).get('cnt') or 0),
             'total_count': int((total_row or {}).get('cnt') or 0),
@@ -375,6 +595,7 @@ def list_sales_employees():
             sp.assigned_at,
             COUNT(sc.id) AS total_checkins,
             COALESCE(SUM(CASE WHEN sc.check_in_date = %s THEN 1 ELSE 0 END), 0) AS today_checkins,
+            COALESCE(SUM(CASE WHEN sc.status = 'IN_PROGRESS' AND sc.check_out_time IS NULL THEN 1 ELSE 0 END), 0) AS active_visits,
             MAX(sc.check_in_time) AS last_check_in_time,
             DATE_FORMAT(MAX(sc.check_in_time), '%%b %%d, %%Y %%h:%%i %%p') AS last_check_in_formatted
         FROM employees e
@@ -387,6 +608,7 @@ def list_sales_employees():
     for emp in employees:
         emp['total_checkins'] = int(emp.get('total_checkins') or 0)
         emp['today_checkins'] = int(emp.get('today_checkins') or 0)
+        emp['active_visits'] = int(emp.get('active_visits') or 0)
         emp['is_sales_person'] = True
 
     return success_response(
@@ -432,6 +654,17 @@ def list_all_sales_checkins():
             sc.photo_filename,
             sc.location_note,
             sc.remarks,
+            sc.check_out_time,
+            DATE_FORMAT(sc.check_out_time, '%%b %%d, %%Y') AS check_out_date_formatted,
+            TIME_FORMAT(sc.check_out_time, '%%h:%%i %%p') AS check_out_formatted,
+            TIME_FORMAT(sc.check_out_time, '%%h:%%i:%%s %%p') AS check_out_exact,
+            sc.check_out_latitude,
+            sc.check_out_longitude,
+            sc.check_out_accuracy,
+            sc.check_out_photo_filename,
+            sc.check_out_remarks,
+            sc.duration_minutes,
+            sc.status,
             sc.created_at
         FROM sales_checkins sc
         INNER JOIN employees e ON sc.employee_id = e.id
@@ -459,9 +692,9 @@ def list_all_sales_checkins():
             params.append(end_date)
 
     if search:
-        sql += " AND (e.full_name LIKE %s OR e.employee_code LIKE %s OR sc.location_note LIKE %s OR sc.remarks LIKE %s)"
+        sql += " AND (e.full_name LIKE %s OR e.employee_code LIKE %s OR sc.location_note LIKE %s OR sc.remarks LIKE %s OR sc.check_out_remarks LIKE %s)"
         like = f"%{search}%"
-        params.extend([like, like, like, like])
+        params.extend([like, like, like, like, like])
 
     sql += " ORDER BY sc.check_in_time DESC, sc.id DESC"
     checkins = [_format_checkin_row(r) for r in (query_all(sql, params) or [])]
@@ -473,7 +706,11 @@ def list_all_sales_checkins():
             (SELECT COUNT(*) FROM sales_persons) AS sales_employees_count,
             COUNT(*) AS total_checkins,
             COALESCE(SUM(CASE WHEN check_in_date = %s THEN 1 ELSE 0 END), 0) AS today_checkins,
-            COALESCE(SUM(CASE WHEN photo_filename IS NOT NULL AND photo_filename != '' THEN 1 ELSE 0 END), 0) AS photos_count
+            COALESCE(SUM(CASE WHEN status = 'IN_PROGRESS' AND check_out_time IS NULL THEN 1 ELSE 0 END), 0) AS active_visits,
+            COALESCE(SUM(
+                (CASE WHEN photo_filename IS NOT NULL AND photo_filename != '' THEN 1 ELSE 0 END) +
+                (CASE WHEN check_out_photo_filename IS NOT NULL AND check_out_photo_filename != '' THEN 1 ELSE 0 END)
+            ), 0) AS photos_count
         FROM sales_checkins
         """,
         (today_str,)
@@ -487,6 +724,7 @@ def list_all_sales_checkins():
                 'sales_employees_count': int(summary_row.get('sales_employees_count') or 0),
                 'total_checkins': int(summary_row.get('total_checkins') or 0),
                 'today_checkins': int(summary_row.get('today_checkins') or 0),
+                'active_visits': int(summary_row.get('active_visits') or 0),
                 'photos_count': int(summary_row.get('photos_count') or 0),
                 'today_date': today_str
             }
@@ -524,6 +762,17 @@ def get_sales_checkin_detail(checkin_id):
             sc.photo_filename,
             sc.location_note,
             sc.remarks,
+            sc.check_out_time,
+            DATE_FORMAT(sc.check_out_time, '%%b %%d, %%Y') AS check_out_date_formatted,
+            TIME_FORMAT(sc.check_out_time, '%%h:%%i %%p') AS check_out_formatted,
+            TIME_FORMAT(sc.check_out_time, '%%h:%%i:%%s %%p') AS check_out_exact,
+            sc.check_out_latitude,
+            sc.check_out_longitude,
+            sc.check_out_accuracy,
+            sc.check_out_photo_filename,
+            sc.check_out_remarks,
+            sc.duration_minutes,
+            sc.status,
             sc.created_at
         FROM sales_checkins sc
         INNER JOIN employees e ON sc.employee_id = e.id
@@ -546,7 +795,7 @@ def get_sales_checkin_detail(checkin_id):
 @jwt_required
 def get_sales_photo(filename):
     """
-    Secure authenticated endpoint to retrieve sales check-in photographs.
+    Secure authenticated endpoint to retrieve sales check-in & check-out photographs.
     Admins can view any sales photo; Sales employees can ONLY view their own.
     """
     ensure_sales_schema()
@@ -558,16 +807,23 @@ def get_sales_photo(filename):
         if not g.user.get('is_sales_person') or not g.user.get('employee_id'):
             return error_response("Access forbidden: You do not have permission to view this photo.", 403)
         owner_check = query_one(
-            "SELECT id FROM sales_checkins WHERE employee_id = %s AND photo_filename = %s LIMIT 1",
-            (g.user['employee_id'], safe_name)
+            """
+            SELECT id FROM sales_checkins
+            WHERE employee_id = %s AND (photo_filename = %s OR check_out_photo_filename = %s)
+            LIMIT 1
+            """,
+            (g.user['employee_id'], safe_name, safe_name)
         )
         if not owner_check:
             return error_response("Access forbidden: You do not have permission to view this photo.", 403)
     else:
-        # Ensure the requested filename actually belongs to sales_checkins (prevents probing unrelated files)
         exists_check = query_one(
-            "SELECT id FROM sales_checkins WHERE photo_filename = %s LIMIT 1",
-            (safe_name,)
+            """
+            SELECT id FROM sales_checkins
+            WHERE photo_filename = %s OR check_out_photo_filename = %s
+            LIMIT 1
+            """,
+            (safe_name, safe_name)
         )
         if not exists_check:
             return error_response("Sales photo not found.", 404)
@@ -593,4 +849,3 @@ def get_sales_photo(filename):
             current_app.logger.error(f"Error retrieving sales photo from persistent database: {e}")
 
     return error_response("Sales photo not found.", 404)
-

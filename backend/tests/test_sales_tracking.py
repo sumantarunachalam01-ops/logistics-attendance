@@ -66,6 +66,7 @@ class TestSalesTrackingModule(unittest.TestCase):
         # New sales routes added
         self.assertIn('/api/employees/<int:emp_id>/sales-role', rules)
         self.assertIn('/api/sales/check-in', rules)
+        self.assertIn('/api/sales/check-out', rules)
         self.assertIn('/api/sales/my-checkins', rules)
         self.assertIn('/api/sales/employees', rules)
         self.assertIn('/api/sales/checkins', rules)
@@ -78,17 +79,22 @@ class TestSalesTrackingModule(unittest.TestCase):
         db_mod._sales_schema_initialized = False
         try:
             with patch.object(db_mod, 'execute', side_effect=lambda sql, params=None: executed_sql.append(sql)), \
+                 patch.object(db_mod, 'query_all', return_value=[]), \
                  patch.object(db_mod, 'ensure_selfie_table', return_value=None):
                 db_mod.ensure_sales_schema()
         finally:
             db_mod._sales_schema_initialized = orig_flag
 
-        self.assertEqual(len(executed_sql), 2)
+        self.assertGreaterEqual(len(executed_sql), 2)
         joined = '\n'.join(executed_sql).upper()
         self.assertIn('CREATE TABLE IF NOT EXISTS SALES_PERSONS', joined)
         self.assertIn('CREATE TABLE IF NOT EXISTS SALES_CHECKINS', joined)
-        for forbidden in ('DROP TABLE', 'DELETE FROM', 'TRUNCATE ', 'UPDATE ', 'ALTER TABLE'):
+        for forbidden in ('DROP TABLE', 'DELETE FROM', 'TRUNCATE ', 'UPDATE '):
             self.assertNotIn(forbidden, joined)
+        # Ensure any ALTER TABLE only adds columns to the new sales_checkins table (never employees/attendance)
+        for sql in executed_sql:
+            if 'ALTER TABLE' in sql.upper():
+                self.assertIn('ALTER TABLE SALES_CHECKINS ADD COLUMN', sql.upper())
 
     def test_03_regular_staff_cannot_toggle_sales_role_or_access_sales(self):
         with patch.object(auth_mod, 'ensure_sales_schema', return_value=None), \
@@ -288,6 +294,82 @@ class TestSalesTrackingModule(unittest.TestCase):
             self.assertEqual(r_list.status_code, 200)
             self.assertEqual(r_list.get_json()['data']['filtered_count'], 1)
             self.assertEqual(r_list.get_json()['data']['summary']['photos_count'], 2)
+
+    def test_11_sales_checkout_requires_photo_and_completes_visit(self):
+        now_ist = datetime.now(ZoneInfo(Config.TIMEZONE))
+        active_visit = {
+            'id': 88,
+            'employee_id': 2,
+            'check_in_date': now_ist.date(),
+            'check_in_time': (now_ist - timedelta(minutes=42)).replace(tzinfo=None),
+            'status': 'IN_PROGRESS',
+            'check_out_time': None,
+            'location_note': 'Port Gate 4',
+            'photo_filename': 'sales_emp2_in.jpg'
+        }
+        other_emp_visit = {**active_visit, 'employee_id': 3}
+        raw_jpeg = make_test_jpeg_bytes(color=(5, 150, 105))
+        b64_photo = 'data:image/jpeg;base64,' + base64.b64encode(raw_jpeg).decode('ascii')
+        exec_calls = []
+
+        with patch.object(auth_mod, 'ensure_sales_schema', return_value=None), \
+             patch.object(auth_mod, 'query_one', side_effect=self._mock_auth_lookup), \
+             patch.object(sales_routes, 'ensure_sales_schema', return_value=None), \
+             patch.object(sales_routes, 'ensure_selfie_table', return_value=None):
+            # Missing checkout photo rejected
+            r_nophoto = self.client.post(
+                '/api/sales/check-out',
+                json={'checkin_id': 88, 'latitude': 13.083, 'longitude': 80.271},
+                headers=self._auth_header(self.sales_token)
+            )
+            self.assertEqual(r_nophoto.status_code, 400)
+            self.assertIn('photograph is required', r_nophoto.get_json()['message'])
+
+            # Cannot check out another salesperson's visit
+            with patch.object(sales_routes, 'query_one', return_value=other_emp_visit):
+                r_cross = self.client.post(
+                    '/api/sales/check-out',
+                    json={'checkin_id': 88, 'latitude': 13.083, 'longitude': 80.271, 'photo': b64_photo},
+                    headers=self._auth_header(self.sales_token)
+                )
+                self.assertEqual(r_cross.status_code, 403)
+
+            # Valid checkout saves photo, marks COMPLETED, and computes duration
+            with patch.object(sales_routes, 'query_one', return_value=active_visit), \
+                 patch.object(sales_routes, 'execute', side_effect=lambda sql, params=None: exec_calls.append((sql, params)) or {'lastrowid': 88, 'rowcount': 1}):
+                r_ok = self.client.post(
+                    '/api/sales/check-out',
+                    json={'checkin_id': 88, 'latitude': 13.083, 'longitude': 80.271, 'accuracy': 10, 'remarks': 'Deal closed', 'photo': b64_photo},
+                    headers=self._auth_header(self.sales_token)
+                )
+                self.assertEqual(r_ok.status_code, 200)
+                data = r_ok.get_json()['data']
+                self.assertEqual(data['status'], 'COMPLETED')
+                self.assertGreaterEqual(data['duration_minutes'], 41)
+                self.assertTrue(data['check_out_photo_filename'].startswith('sales_out_emp2_'))
+                out_file = os.path.join(Config.UPLOAD_FOLDER, data['check_out_photo_filename'])
+                if os.path.exists(out_file):
+                    os.remove(out_file)
+
+        self.assertTrue(any('UPDATE sales_checkins' in s and "status = 'COMPLETED'" in s for s, _ in exec_calls))
+
+    def test_12_checkin_blocked_while_visit_in_progress(self):
+        now_ist = datetime.now(ZoneInfo(Config.TIMEZONE))
+        open_visit = {
+            'id': 90,
+            'check_in_time': (now_ist - timedelta(minutes=15)).replace(tzinfo=None),
+            'check_out_time': None,
+            'status': 'IN_PROGRESS',
+            'latitude': 13.08,
+            'longitude': 80.27
+        }
+        with patch.object(auth_mod, 'ensure_sales_schema', return_value=None), \
+             patch.object(auth_mod, 'query_one', side_effect=self._mock_auth_lookup), \
+             patch.object(sales_routes, 'ensure_sales_schema', return_value=None), \
+             patch.object(sales_routes, 'query_one', return_value=open_visit):
+            res = self.client.post('/api/sales/check-in', json={'latitude': 13.09, 'longitude': 80.28}, headers=self._auth_header(self.sales_token))
+            self.assertEqual(res.status_code, 409)
+            self.assertIn('check out', res.get_json()['message'].lower())
 
 
 if __name__ == '__main__':

@@ -326,6 +326,14 @@ def ensure_sales_schema():
                 photo_filename VARCHAR(255) NULL,
                 location_note VARCHAR(255) NULL,
                 remarks TEXT NULL,
+                check_out_time DATETIME NULL,
+                check_out_latitude DECIMAL(10, 7) NULL,
+                check_out_longitude DECIMAL(10, 7) NULL,
+                check_out_accuracy DECIMAL(8, 2) NULL,
+                check_out_photo_filename VARCHAR(255) NULL,
+                check_out_remarks TEXT NULL,
+                duration_minutes INT NOT NULL DEFAULT 0,
+                status VARCHAR(20) NOT NULL DEFAULT 'COMPLETED',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 CONSTRAINT fk_sales_checkins_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
                 INDEX idx_sales_checkins_emp_date (employee_id, check_in_date),
@@ -333,6 +341,31 @@ def ensure_sales_schema():
                 INDEX idx_sales_checkins_photo (photo_filename)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         """)
+
+        # 3. Non-destructively ensure check-out columns exist on pre-existing sales_checkins tables
+        existing_cols = query_all("""
+            SELECT COLUMN_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = %s AND TABLE_NAME = 'sales_checkins'
+        """, (Config.DB_NAME,))
+        existing_names = {r['COLUMN_NAME'] for r in (existing_cols or [])}
+
+        checkout_columns = [
+            ("check_out_time", "DATETIME NULL"),
+            ("check_out_latitude", "DECIMAL(10, 7) NULL"),
+            ("check_out_longitude", "DECIMAL(10, 7) NULL"),
+            ("check_out_accuracy", "DECIMAL(8, 2) NULL"),
+            ("check_out_photo_filename", "VARCHAR(255) NULL"),
+            ("check_out_remarks", "TEXT NULL"),
+            ("duration_minutes", "INT NOT NULL DEFAULT 0"),
+            ("status", "VARCHAR(20) NOT NULL DEFAULT 'COMPLETED'")
+        ]
+        for col_name, col_def in checkout_columns:
+            if col_name not in existing_names:
+                try:
+                    execute(f"ALTER TABLE sales_checkins ADD COLUMN {col_name} {col_def}")
+                except Exception:
+                    pass
 
         # Reuse existing persistent image storage table
         ensure_selfie_table()

@@ -365,6 +365,8 @@ export default function StaffSales() {
 
   // History state
   const [history, setHistory] = useState([]);
+  const [activeCheckin, setActiveCheckin] = useState(null);
+  const [liveElapsedMinutes, setLiveElapsedMinutes] = useState(0);
   const [todayCount, setTodayCount] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
   const [filterDate, setFilterDate] = useState('');
@@ -405,6 +407,8 @@ export default function StaffSales() {
       const res = await apiRequest(`/sales/my-checkins${query}`);
       if (res.success && res.data) {
         setHistory(res.data.checkins || []);
+        setActiveCheckin(res.data.active_checkin || null);
+        setLiveElapsedMinutes(res.data.active_checkin?.elapsed_minutes || 0);
         setTodayCount(res.data.today_count || 0);
         setTotalCount(res.data.total_count || 0);
       }
@@ -419,6 +423,22 @@ export default function StaffSales() {
   useEffect(() => {
     fetchMyCheckins(filterDate);
   }, [filterDate]);
+
+  // Live elapsed timer for active visit
+  useEffect(() => {
+    if (!activeCheckin) return;
+    const interval = setInterval(() => {
+      setLiveElapsedMinutes((prev) => prev + 1);
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [activeCheckin?.id]);
+
+  const formatDurationHm = (mins) => {
+    const m = Math.max(0, Number(mins) || 0);
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    return h === 0 ? `${rem}m` : `${h}h ${String(rem).padStart(2, '0')}m`;
+  };
 
   const handleFetchGps = async () => {
     setGpsError('');
@@ -471,7 +491,7 @@ export default function StaffSales() {
       }, 0);
 
       if (res.success && res.data) {
-        setConfirmation(res.data);
+        setConfirmation({ type: 'CHECK_IN', ...res.data });
         setPhotoDataUrl(null);
         setPhotoName('');
         setLocationNote('');
@@ -481,6 +501,57 @@ export default function StaffSales() {
       }
     } catch (err) {
       setErrorMsg(err.message || 'Sales check-in failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleCheckOut = async () => {
+    if (submitting || !activeCheckin) return;
+    setErrorMsg('');
+    setConfirmation(null);
+
+    if (!photoDataUrl) {
+      setErrorMsg('Please take a live check-out photograph to complete this sales visit.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      let coords = locationState;
+      const isFresh = coords && (Date.now() - coords.capturedAt.getTime()) < 45000;
+      if (!isFresh) {
+        coords = await handleFetchGps();
+      }
+      if (!coords) {
+        setSubmitting(false);
+        return;
+      }
+
+      const payload = {
+        checkin_id: activeCheckin.id,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+        accuracy: coords.accuracy,
+        remarks: remarks.trim() || undefined,
+        photo: photoDataUrl
+      };
+
+      const res = await apiRequest('/sales/check-out', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }, 0);
+
+      if (res.success && res.data) {
+        setConfirmation({ type: 'CHECK_OUT', ...res.data });
+        setPhotoDataUrl(null);
+        setPhotoName('');
+        setRemarks('');
+        setLocationState(null);
+        await fetchMyCheckins(filterDate);
+      }
+    } catch (err) {
+      setErrorMsg(err.message || 'Sales check-out failed. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -549,8 +620,9 @@ export default function StaffSales() {
       {/* Confirmation Banner */}
       {confirmation && (
         <div style={{
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.1) 100%)',
-          border: '1px solid rgba(16, 185, 129, 0.4)',
+          background: '#ecfdf5',
+          border: '1px solid #a7f3d0',
+          borderLeft: '4px solid #059669',
           borderRadius: '4px',
           padding: '16px 18px',
           display: 'flex',
@@ -558,20 +630,40 @@ export default function StaffSales() {
           gap: '8px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#047857', fontWeight: 700, fontSize: '0.98rem' }}>
-            <CheckCircle2 size={20} /> Sales Check-In Recorded!
+            <CheckCircle2 size={20} />
+            {confirmation.type === 'CHECK_OUT' ? 'Sales Visit Completed!' : 'Sales Check-In Recorded!'}
           </div>
-          <div style={{ fontSize: '0.84rem', color: '#1e293b', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <span>
-              <strong>Date & Time:</strong> {confirmation.date_formatted} at {confirmation.check_in_exact || confirmation.check_in_formatted} IST
-            </span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0066cc' }}>
-              GPS: {Number(confirmation.latitude).toFixed(6)}, {Number(confirmation.longitude).toFixed(6)}
-              {confirmation.accuracy ? ` (±${Math.round(confirmation.accuracy)}m)` : ''}
-            </span>
-            {confirmation.photo_filename && (
-              <span style={{ color: '#047857' }}>✓ Photograph uploaded and attached to this visit.</span>
-            )}
-          </div>
+          {confirmation.type === 'CHECK_OUT' ? (
+            <div style={{ fontSize: '0.84rem', color: '#1e293b', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <span>
+                <strong>Check-In:</strong> {confirmation.check_in_date_formatted} at {confirmation.check_in_formatted} IST
+              </span>
+              <span>
+                <strong>Check-Out:</strong> {confirmation.check_out_date_formatted} at {confirmation.check_out_exact || confirmation.check_out_formatted} IST
+              </span>
+              <span>
+                <strong>Total Visit Duration:</strong> {confirmation.duration_formatted}
+              </span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0066cc' }}>
+                Out GPS: {Number(confirmation.check_out_latitude).toFixed(6)}, {Number(confirmation.check_out_longitude).toFixed(6)}
+                {confirmation.check_out_accuracy ? ` (±${Math.round(confirmation.check_out_accuracy)}m)` : ''}
+              </span>
+              <span style={{ color: '#047857' }}>✓ Check-out photograph captured and visit marked COMPLETED.</span>
+            </div>
+          ) : (
+            <div style={{ fontSize: '0.84rem', color: '#1e293b', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <span>
+                <strong>Date &amp; Time:</strong> {confirmation.date_formatted} at {confirmation.check_in_exact || confirmation.check_in_formatted} IST
+              </span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0066cc' }}>
+                GPS: {Number(confirmation.latitude).toFixed(6)}, {Number(confirmation.longitude).toFixed(6)}
+                {confirmation.accuracy ? ` (±${Math.round(confirmation.accuracy)}m)` : ''}
+              </span>
+              {confirmation.photo_filename && (
+                <span style={{ color: '#047857' }}>✓ Check-in photograph attached. Remember to check out with a photo when finished.</span>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -606,10 +698,11 @@ export default function StaffSales() {
         </div>
       )}
 
-      {/* Sales Check-In Action Card */}
+      {/* Sales Check-In / Check-Out Action Card */}
       <div style={{
         background: '#ffffff',
-        border: '1px solid #cbd5e1',
+        border: `1px solid ${activeCheckin ? '#0056b3' : '#cbd5e1'}`,
+        borderTop: `4px solid ${activeCheckin ? '#059669' : '#0056b3'}`,
         borderRadius: '4px',
         padding: '22px',
         display: 'flex',
@@ -617,14 +710,84 @@ export default function StaffSales() {
         gap: '16px',
         boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
-        <div>
-          <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#00204a' }}>
-            New Sales Visit Check-In
-          </h2>
-          <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#4a5568' }}>
-            Capture your current GPS location and optionally attach a visit photo.
-          </p>
-        </div>
+        {activeCheckin ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <div>
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  color: '#0056b3',
+                  background: '#e8f0fe',
+                  borderLeft: '3px solid #0056b3',
+                  padding: '3px 8px',
+                  marginBottom: '6px'
+                }}>
+                  <span className="live-indicator" /> Visit In Progress
+                </div>
+                <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#00204a' }}>
+                  {activeCheckin.location_note || `Active Visit #${activeCheckin.id}`}
+                </h2>
+                <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#4a5568' }}>
+                  Checked in on {activeCheckin.date_formatted} at <strong>{activeCheckin.check_in_formatted}</strong> • Elapsed: <strong style={{ color: '#0056b3', fontFamily: 'var(--font-mono)' }}>{formatDurationHm(liveElapsedMinutes)}</strong>
+                </p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => setMapModal({
+                  open: true,
+                  lat: activeCheckin.latitude,
+                  lng: activeCheckin.longitude,
+                  acc: activeCheckin.accuracy,
+                  title: `Check-In: ${activeCheckin.location_note || 'Sales Visit'}`,
+                  time: `${activeCheckin.date_formatted} • ${activeCheckin.check_in_exact || activeCheckin.check_in_formatted}`
+                })}
+                className="btn btn-secondary"
+                style={{ padding: '6px 11px', fontSize: '0.76rem' }}
+              >
+                <MapIcon size={13} /> In Map
+              </button>
+              {activeCheckin.photo_filename && (
+                <button
+                  type="button"
+                  onClick={() => setPhotoModal({
+                    open: true,
+                    filename: activeCheckin.photo_filename,
+                    title: `Check-In Photo: ${activeCheckin.location_note || 'Sales Visit'}`,
+                    time: `${activeCheckin.date_formatted} • ${activeCheckin.check_in_formatted}`
+                  })}
+                  className="btn btn-secondary"
+                  style={{ padding: '6px 11px', fontSize: '0.76rem', color: '#047857', borderColor: '#a7f3d0', background: '#ecfdf5' }}
+                >
+                  <Eye size={13} /> In Photo
+                </button>
+              )}
+            </div>
+
+            <div style={{ height: '1px', background: '#e2e8f0' }} />
+
+            <p style={{ margin: 0, fontSize: '0.82rem', color: '#4a5568' }}>
+              To complete this visit, take a <strong style={{ color: '#00204a' }}>live check-out photograph</strong> and tap Check Out.
+            </p>
+          </div>
+        ) : (
+          <div>
+            <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#00204a' }}>
+              New Sales Visit Check-In
+            </h2>
+            <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#4a5568' }}>
+              Capture your current GPS location and optionally attach a live visit photo.
+            </p>
+          </div>
+        )}
 
         {/* GPS Location Box */}
         <div style={{
@@ -694,31 +857,33 @@ export default function StaffSales() {
 
         {/* Optional Visit Note & Remarks */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
-              Client / Location Name (Optional)
-            </label>
-            <input
-              type="text"
-              maxLength={255}
-              value={locationNote}
-              onChange={(e) => setLocationNote(e.target.value)}
-              placeholder="e.g. ABC Exports, Guindy Industrial Estate"
-              className="form-input"
-              style={{ padding: '10px 12px', fontSize: '0.88rem' }}
-            />
-          </div>
+          {!activeCheckin && (
+            <div>
+              <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
+                Client / Location Name (Optional)
+              </label>
+              <input
+                type="text"
+                maxLength={255}
+                value={locationNote}
+                onChange={(e) => setLocationNote(e.target.value)}
+                placeholder="e.g. ABC Exports, Guindy Industrial Estate"
+                className="form-input"
+                style={{ padding: '10px 12px', fontSize: '0.88rem' }}
+              />
+            </div>
+          )}
 
           <div>
             <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
-              Remarks (Optional)
+              {activeCheckin ? 'Check-Out Remarks / Outcome (Optional)' : 'Remarks (Optional)'}
             </label>
             <input
               type="text"
               maxLength={500}
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              placeholder="e.g. Initial quote discussion, follow-up Friday"
+              placeholder={activeCheckin ? 'e.g. Meeting completed, proposal sent' : 'e.g. Initial quote discussion, follow-up Friday'}
               className="form-input"
               style={{ padding: '10px 12px', fontSize: '0.88rem' }}
             />
@@ -727,8 +892,8 @@ export default function StaffSales() {
 
         {/* Live Camera Photo Capture Section */}
         <div>
-          <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '8px', fontWeight: 600 }}>
-            Visit Photograph (Live Camera Only)
+          <label style={{ display: 'block', fontSize: '0.78rem', color: activeCheckin ? '#00204a' : '#4a5568', marginBottom: '8px', fontWeight: 700 }}>
+            {activeCheckin ? 'Check-Out Photograph (Required • Live Camera Only) *' : 'Visit Photograph (Live Camera Only)'}
           </label>
 
           {photoDataUrl ? (
@@ -812,47 +977,85 @@ export default function StaffSales() {
                 gap: '8px'
               }}
             >
-              <Camera size={18} /> Take Live Photo
+              <Camera size={18} /> {activeCheckin ? 'Take Live Check-Out Photo' : 'Take Live Photo'}
             </button>
           )}
         </div>
 
-        {/* Main Check-In Button */}
-        <button
-          type="button"
-          onClick={handleCheckIn}
-          disabled={submitting || gpsLoading}
-          style={{
-            width: '100%',
-            padding: '18px',
-            borderRadius: '4px',
-            background: '#0056b3',
-            color: '#ffffff',
-            border: 'none',
-            fontSize: '1.08rem',
-            fontWeight: 800,
-            letterSpacing: '0.03em',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '10px',
-            cursor: submitting || gpsLoading ? 'not-allowed' : 'pointer',
-            opacity: submitting || gpsLoading ? 0.72 : 1,
-            boxShadow: '0 2px 6px rgba(0, 32, 74, 0.15)'
-          }}
-        >
-          {submitting ? (
-            <>
-              <Loader2 size={21} style={{ animation: 'spin 1s linear infinite' }} />
-              <span>Saving Check-In...</span>
-            </>
-          ) : (
-            <>
-              <MapPin size={21} />
-              <span>CHECK IN</span>
-            </>
-          )}
-        </button>
+        {/* Main Check-In / Check-Out Button */}
+        {activeCheckin ? (
+          <button
+            type="button"
+            onClick={handleCheckOut}
+            disabled={submitting || gpsLoading}
+            style={{
+              width: '100%',
+              padding: '17px',
+              borderRadius: '3px',
+              background: '#059669',
+              color: '#ffffff',
+              border: 'none',
+              fontSize: '1.02rem',
+              fontWeight: 800,
+              letterSpacing: '0.03em',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+              cursor: submitting || gpsLoading ? 'not-allowed' : 'pointer',
+              opacity: submitting || gpsLoading ? 0.72 : 1,
+              boxShadow: '0 2px 6px rgba(5, 150, 105, 0.25)'
+            }}
+          >
+            {submitting ? (
+              <>
+                <Loader2 size={20} style={{ animation: 'spin 1s linear infinite' }} />
+                <span>Completing Visit...</span>
+              </>
+            ) : (
+              <>
+                <CheckCircle2 size={20} />
+                <span>CHECK OUT &amp; COMPLETE</span>
+              </>
+            )}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleCheckIn}
+            disabled={submitting || gpsLoading}
+            style={{
+              width: '100%',
+              padding: '17px',
+              borderRadius: '3px',
+              background: '#0056b3',
+              color: '#ffffff',
+              border: 'none',
+              fontSize: '1.02rem',
+              fontWeight: 800,
+              letterSpacing: '0.03em',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+              cursor: submitting || gpsLoading ? 'not-allowed' : 'pointer',
+              opacity: submitting || gpsLoading ? 0.72 : 1,
+              boxShadow: '0 2px 6px rgba(0, 32, 74, 0.15)'
+            }}
+          >
+            {submitting ? (
+              <>
+                <Loader2 size={20} style={{ animation: 'spin 1s linear infinite' }} />
+                <span>Saving Check-In...</span>
+              </>
+            ) : (
+              <>
+                <MapPin size={20} />
+                <span>CHECK IN</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {/* My Sales Check-In History */}
@@ -926,34 +1129,64 @@ export default function StaffSales() {
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {history.map((item) => (
-              <div
-                key={item.id}
-                style={{
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '4px',
-                  padding: '13px 14px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
-                  <div>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#00204a' }}>
-                      {item.location_note || `Visit #${item.id}`}
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.77rem', color: '#4a5568', marginTop: '2px' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <Calendar size={12} style={{ color: '#0056b3' }} /> {item.date_formatted}
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <Clock size={12} style={{ color: '#047857' }} /> {item.check_in_formatted}
-                      </span>
+            {history.map((item) => {
+              const isCompleted = item.status === 'COMPLETED' || Boolean(item.check_out_time);
+              return (
+                <div
+                  key={item.id}
+                  style={{
+                    background: '#f8fafc',
+                    border: `1px solid ${isCompleted ? '#e2e8f0' : '#bfdbfe'}`,
+                    borderLeft: `3px solid ${isCompleted ? '#059669' : '#0056b3'}`,
+                    borderRadius: '4px',
+                    padding: '13px 14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#00204a' }}>
+                          {item.location_note || `Visit #${item.id}`}
+                        </span>
+                        <span style={{
+                          fontSize: '0.66rem',
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.05em',
+                          padding: '2px 7px',
+                          borderRadius: '2px',
+                          background: isCompleted ? '#ecfdf5' : '#e8f0fe',
+                          color: isCompleted ? '#047857' : '#0056b3',
+                          border: `1px solid ${isCompleted ? '#a7f3d0' : '#bfdbfe'}`
+                        }}>
+                          {isCompleted ? 'Completed' : 'In Progress'}
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', fontSize: '0.76rem', color: '#4a5568', marginTop: '4px' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <Calendar size={12} style={{ color: '#0056b3' }} /> {item.date_formatted}
+                        </span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <Clock size={12} style={{ color: '#0056b3' }} /> In: <strong>{item.check_in_formatted}</strong>
+                        </span>
+                        {item.check_out_formatted && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#047857' }}>
+                            <Clock size={12} /> Out: <strong>{item.check_out_formatted}</strong>
+                          </span>
+                        )}
+                        {item.duration_formatted && (
+                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#00204a' }}>
+                            ({item.duration_formatted})
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={() => setMapModal({
@@ -961,16 +1194,16 @@ export default function StaffSales() {
                         lat: item.latitude,
                         lng: item.longitude,
                         acc: item.accuracy,
-                        title: item.location_note || 'Sales Visit Location',
+                        title: `Check-In: ${item.location_note || 'Sales Visit'}`,
                         time: `${item.date_formatted} • ${item.check_in_exact || item.check_in_formatted}`
                       })}
                       style={{
-                        background: 'rgba(15, 41, 77, 0.08)',
-                        border: '1px solid rgba(15, 41, 77, 0.26)',
+                        background: '#f4f8fe',
+                        border: '1px solid #bfdbfe',
                         color: '#0056b3',
-                        padding: '5px 9px',
+                        padding: '4px 9px',
                         borderRadius: '3px',
-                        fontSize: '0.74rem',
+                        fontSize: '0.73rem',
                         fontWeight: 600,
                         cursor: 'pointer',
                         display: 'inline-flex',
@@ -978,7 +1211,7 @@ export default function StaffSales() {
                         gap: '4px'
                       }}
                     >
-                      <MapIcon size={13} /> Map
+                      <MapIcon size={12} /> In Map
                     </button>
                     {item.photo_filename && (
                       <button
@@ -986,16 +1219,16 @@ export default function StaffSales() {
                         onClick={() => setPhotoModal({
                           open: true,
                           filename: item.photo_filename,
-                          title: item.location_note || 'Sales Visit Photo',
+                          title: `Check-In Photo: ${item.location_note || 'Sales Visit'}`,
                           time: `${item.date_formatted} • ${item.check_in_formatted}`
                         })}
                         style={{
-                          background: '#ecfdf5',
-                          border: '1px solid rgba(16, 185, 129, 0.3)',
-                          color: '#047857',
-                          padding: '5px 9px',
+                          background: '#f4f8fe',
+                          border: '1px solid #bfdbfe',
+                          color: '#0056b3',
+                          padding: '4px 9px',
                           borderRadius: '3px',
-                          fontSize: '0.74rem',
+                          fontSize: '0.73rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -1003,24 +1236,81 @@ export default function StaffSales() {
                           gap: '4px'
                         }}
                       >
-                        <Eye size={13} /> Photo
+                        <Eye size={12} /> In Photo
+                      </button>
+                    )}
+                    {item.check_out_latitude !== null && item.check_out_latitude !== undefined && (
+                      <button
+                        type="button"
+                        onClick={() => setMapModal({
+                          open: true,
+                          lat: item.check_out_latitude,
+                          lng: item.check_out_longitude,
+                          acc: item.check_out_accuracy,
+                          title: `Check-Out: ${item.location_note || 'Sales Visit'}`,
+                          time: `${item.check_out_date_formatted || item.date_formatted} • ${item.check_out_exact || item.check_out_formatted}`
+                        })}
+                        style={{
+                          background: '#ecfdf5',
+                          border: '1px solid #a7f3d0',
+                          color: '#047857',
+                          padding: '4px 9px',
+                          borderRadius: '3px',
+                          fontSize: '0.73rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px'
+                        }}
+                      >
+                        <MapIcon size={12} /> Out Map
+                      </button>
+                    )}
+                    {item.check_out_photo_filename && (
+                      <button
+                        type="button"
+                        onClick={() => setPhotoModal({
+                          open: true,
+                          filename: item.check_out_photo_filename,
+                          title: `Check-Out Photo: ${item.location_note || 'Sales Visit'}`,
+                          time: `${item.check_out_date_formatted || item.date_formatted} • ${item.check_out_formatted}`
+                        })}
+                        style={{
+                          background: '#ecfdf5',
+                          border: '1px solid #a7f3d0',
+                          color: '#047857',
+                          padding: '4px 9px',
+                          borderRadius: '3px',
+                          fontSize: '0.73rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px'
+                        }}
+                      >
+                        <Eye size={12} /> Out Photo
                       </button>
                     )}
                   </div>
-                </div>
 
-                {item.remarks && (
-                  <div style={{ fontSize: '0.8rem', color: '#2d3748', background: '#f8fafc', padding: '6px 10px', borderRadius: '3px' }}>
-                    {item.remarks}
+                  {(item.remarks || item.check_out_remarks) && (
+                    <div style={{ fontSize: '0.79rem', color: '#2d3748', background: '#ffffff', border: '1px solid #e2e8f0', padding: '6px 10px', borderRadius: '3px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      {item.remarks && <span><strong>In:</strong> {item.remarks}</span>}
+                      {item.check_out_remarks && <span><strong>Out:</strong> {item.check_out_remarks}</span>}
+                    </div>
+                  )}
+
+                  <div style={{ fontSize: '0.72rem', color: '#64748b', fontFamily: 'var(--font-mono)' }}>
+                    In: {Number(item.latitude).toFixed(5)}, {Number(item.longitude).toFixed(5)}
+                    {item.check_out_latitude !== null && item.check_out_latitude !== undefined && (
+                      <> • Out: {Number(item.check_out_latitude).toFixed(5)}, {Number(item.check_out_longitude).toFixed(5)}</>
+                    )}
                   </div>
-                )}
-
-                <div style={{ fontSize: '0.74rem', color: '#64748b', fontFamily: 'var(--font-mono)' }}>
-                  {Number(item.latitude).toFixed(6)}, {Number(item.longitude).toFixed(6)}
-                  {item.accuracy ? ` • ±${Math.round(item.accuracy)}m` : ''}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
