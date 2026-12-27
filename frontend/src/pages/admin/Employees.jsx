@@ -361,7 +361,7 @@ export default function AdminEmployees() {
         border: '1px solid #e2e8f0',
         borderRadius: '4px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>

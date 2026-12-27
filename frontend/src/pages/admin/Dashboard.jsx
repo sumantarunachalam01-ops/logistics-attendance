@@ -200,7 +200,7 @@ export default function AdminDashboard() {
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
+          boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
         }}>
           <div style={{
             width: '48px',
@@ -231,7 +231,7 @@ export default function AdminDashboard() {
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
+          boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
         }}>
           <div style={{
             width: '48px',
@@ -262,7 +262,7 @@ export default function AdminDashboard() {
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
+          boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
         }}>
           <div style={{
             width: '48px',
@@ -293,7 +293,7 @@ export default function AdminDashboard() {
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
+          boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
         }}>
           <div style={{
             width: '48px',
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
+          boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
         }}>
           <div style={{
             width: '48px',
@@ -353,7 +353,7 @@ export default function AdminDashboard() {
         border: '1px solid #e2e8f0',
         borderRadius: '4px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{
           padding: '20px 24px',

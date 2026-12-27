@@ -996,7 +996,7 @@ export default function AdminAttendance() {
                               e.currentTarget.parentElement.style.display = 'flex';
                               e.currentTarget.parentElement.style.alignItems = 'center';
                               e.currentTarget.parentElement.style.justifyContent = 'center';
-                              e.currentTarget.parentElement.style.background = '#1e293b';
+                              e.currentTarget.parentElement.style.background = '#f1f5f9';
                             }
                           }}
                         />
@@ -1120,7 +1120,7 @@ export default function AdminAttendance() {
                               e.currentTarget.parentElement.style.display = 'flex';
                               e.currentTarget.parentElement.style.alignItems = 'center';
                               e.currentTarget.parentElement.style.justifyContent = 'center';
-                              e.currentTarget.parentElement.style.background = '#1e293b';
+                              e.currentTarget.parentElement.style.background = '#f1f5f9';
                             }
                           }}
                         />
@@ -1253,7 +1253,7 @@ export default function AdminAttendance() {
                                 e.currentTarget.parentElement.style.display = 'flex';
                                 e.currentTarget.parentElement.style.alignItems = 'center';
                                 e.currentTarget.parentElement.style.justifyContent = 'center';
-                                e.currentTarget.parentElement.style.background = '#1e293b';
+                                e.currentTarget.parentElement.style.background = '#f1f5f9';
                               }
                             }}
                           />
@@ -1357,7 +1357,7 @@ export default function AdminAttendance() {
                                 e.currentTarget.parentElement.style.display = 'flex';
                                 e.currentTarget.parentElement.style.alignItems = 'center';
                                 e.currentTarget.parentElement.style.justifyContent = 'center';
-                                e.currentTarget.parentElement.style.background = '#1e293b';
+                                e.currentTarget.parentElement.style.background = '#f1f5f9';
                               }
                             }}
                           />

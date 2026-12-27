@@ -458,8 +458,8 @@ export default function AdminSales() {
                   onClick={() => setSelectedEmployeeId(active ? '' : String(emp.id))}
                   style={{
                     textAlign: 'left',
-                    background: active ? 'rgba(11, 88, 168, 0.1)' : 'rgba(15, 23, 42, 0.7)',
-                    border: `1px solid ${active ? '#0056b3' : '#e2e8f0'}`,
+                    background: active ? '#e8f0fe' : '#f8fafc',
+                    border: `1px solid ${active ? '#0056b3' : '#cbd5e1'}`,
                     borderRadius: '4px',
                     padding: '12px 14px',
                     cursor: 'pointer',

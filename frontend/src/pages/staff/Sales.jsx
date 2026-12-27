@@ -637,7 +637,7 @@ export default function StaffSales() {
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        boxShadow: '0 18px 42px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 #e2e8f0'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#00204a' }}>

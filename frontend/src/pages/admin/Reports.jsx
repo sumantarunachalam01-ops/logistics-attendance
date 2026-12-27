@@ -137,7 +137,7 @@ export default function AdminReports() {
         border: '1px solid #e2e8f0',
         borderRadius: '4px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{
           padding: '18px 24px',

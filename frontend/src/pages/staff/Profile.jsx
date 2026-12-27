@@ -75,7 +75,7 @@ export default function StaffProfile() {
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div style={{

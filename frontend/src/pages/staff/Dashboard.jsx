@@ -498,7 +498,7 @@ export default function StaffDashboard() {
         display: 'flex',
         flexDirection: 'column',
         gap: '20px',
-        boxShadow: '0 18px 42px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 #e2e8f0'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
