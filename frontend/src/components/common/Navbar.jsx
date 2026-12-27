@@ -56,6 +56,21 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
           alt="Seven Stars Logistics Private Limited"
           className="ssl-navbar-logo"
         />
+
+        <span
+          className="desktop-only"
+          style={{
+            width: '1px',
+            height: '30px',
+            background: '#cbd5e1',
+            marginLeft: '4px',
+            marginRight: '2px',
+            flexShrink: 0
+          }}
+        />
+        <span className="desktop-only ssl-portal-tag">
+          Attendance &amp; Field Sales Portal
+        </span>
       </div>
 
       {/* Right Items */}
@@ -67,13 +82,14 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: '#f4f8fe',
-            border: '1px solid #cbd5e1',
+            background: '#ffffff',
+            border: '1px solid #bfdbfe',
             borderRadius: '3px',
             padding: '6px 12px',
             fontSize: '0.78rem',
             fontFamily: 'var(--font-mono)',
-            fontVariantNumeric: 'tabular-nums'
+            fontVariantNumeric: 'tabular-nums',
+            boxShadow: '0 1px 2px rgba(0, 32, 74, 0.06)'
           }}
         >
           <span className="live-indicator" />
@@ -90,8 +106,9 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
             gap: '9px',
             padding: '4px 10px 4px 4px',
             borderRadius: '3px',
-            background: '#f8fafc',
-            border: '1px solid #e2e8f0'
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
+            boxShadow: '0 1px 2px rgba(0, 32, 74, 0.06)'
           }}>
             <div style={{
               width: '30px',
