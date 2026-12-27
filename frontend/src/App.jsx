@@ -48,7 +48,7 @@ function AdminLayout({ children }) {
   return (
     <div className="app-shell">
       <Navbar onToggleMobileMenu={() => setMobileMenuOpen(prev => !prev)} isMobileMenuOpen={mobileMenuOpen} />
-      <div className="app-body">
+      <div className="app-body has-sidebar">
         <Sidebar isMobileOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
         <main className="app-main">
           {children}
@@ -64,9 +64,11 @@ function StaffLayout({ children }) {
   return (
     <div className="app-shell">
       <Navbar />
-      <main className="app-main">
-        {children}
-      </main>
+      <div className="app-body">
+        <main className="app-main">
+          {children}
+        </main>
+      </div>
       <BottomNav />
     </div>
   );

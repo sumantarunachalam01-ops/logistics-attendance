@@ -54,13 +54,7 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
         <img
           src="/ssl-logo.svg"
           alt="Seven Stars Logistics Private Limited"
-          style={{
-            height: '38px',
-            width: 'auto',
-            maxWidth: '260px',
-            objectFit: 'contain',
-            display: 'block'
-          }}
+          className="ssl-navbar-logo"
         />
       </div>
 

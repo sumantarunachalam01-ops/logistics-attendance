@@ -188,23 +188,15 @@ select {
   background: #f8fafc;
 }
 
-.app-body {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  position: relative;
-}
-
 .app-main {
   flex: 1;
   min-width: 0;
-  overflow-y: auto;
   animation: fadeUp 0.25s ease-out;
 }
 
-/* Official White Corporate Header Bar */
+/* Official White Corporate Header Bar (pinned cleanly at top) */
 .app-navbar {
-  height: 68px;
+  height: 76px;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px 0 rgba(0, 32, 74, 0.06);
@@ -212,12 +204,30 @@ select {
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 40;
 }
 
-/* Signature Corporate Navy Sidebar (#00204a) */
+.ssl-navbar-logo {
+  height: 50px;
+  width: auto;
+  max-width: 370px;
+  object-fit: contain;
+  display: block;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  padding-top: 76px;
+}
+
+/* Signature Corporate Navy Sidebar (#00204a) — locked fixed on desktop, never scrolls with page */
 .app-sidebar {
   width: 248px;
   background: #00204a;
@@ -226,9 +236,16 @@ select {
   justify-content: space-between;
   padding: 20px 14px;
   flex-shrink: 0;
-  height: calc(100vh - 68px);
-  position: sticky;
-  top: 68px;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.app-body.has-sidebar .app-main {
+  margin-left: 248px;
 }
 
 .sidebar-nav-link {
@@ -686,8 +703,21 @@ select {
   }
 
   .app-navbar {
-    height: 60px;
+    height: 64px;
     padding: 0 14px;
+  }
+
+  .ssl-navbar-logo {
+    height: 36px;
+    max-width: 215px;
+  }
+
+  .app-body {
+    padding-top: 64px;
+  }
+
+  .app-body.has-sidebar .app-main {
+    margin-left: 0;
   }
 
   .admin-page-container {

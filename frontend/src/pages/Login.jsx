@@ -59,7 +59,7 @@ export default function Login() {
           <img
             src="/ssl-logo.svg"
             alt="Seven Stars Logistics Private Limited"
-            style={{ height: '42px', width: 'auto', maxWidth: '300px', objectFit: 'contain' }}
+            style={{ height: '52px', width: 'auto', maxWidth: '370px', objectFit: 'contain' }}
           />
           <div className="desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', fontWeight: 600, color: '#00204a' }}>
             <Clock size={14} style={{ color: '#0056b3' }} />
