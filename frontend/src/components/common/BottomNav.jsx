@@ -25,7 +25,7 @@ export default function BottomNav() {
   ];
 
   const adminItems = [
-    { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Home' },
     { to: '/admin/attendance', icon: CalendarCheck, label: 'Attend.' },
     { to: '/admin/sales', icon: Briefcase, label: 'Sales' },
     { to: '/admin/employees', icon: Users, label: 'Staff' },
@@ -36,24 +36,7 @@ export default function BottomNav() {
   const navItems = isAdmin ? adminItems : staffItems;
 
   return (
-    <nav
-      className="mobile-bottom-nav"
-      style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: '60px',
-        background: '#0f172a',
-        borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-around',
-        zIndex: 50,
-        padding: '0 4px',
-        backdropFilter: 'blur(12px)',
-      }}
-    >
+    <nav className="mobile-bottom-nav">
       {navItems.map((item) => {
         const Icon = item.icon;
         return (
@@ -68,16 +51,17 @@ export default function BottomNav() {
               gap: '3px',
               color: isActive ? '#38bdf8' : '#94a3b8',
               textDecoration: 'none',
-              padding: '5px 4px',
-              borderRadius: '10px',
-              background: isActive ? 'rgba(56, 189, 248, 0.12)' : 'transparent',
-              fontSize: '0.68rem',
-              fontWeight: isActive ? 600 : 500,
-              transition: 'all 0.15s ease',
+              padding: '6px 6px',
+              borderRadius: '12px',
+              background: isActive ? 'linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(56, 189, 248, 0.14))' : 'transparent',
+              border: isActive ? '1px solid rgba(56, 189, 248, 0.28)' : '1px solid transparent',
+              fontSize: '0.67rem',
+              fontWeight: isActive ? 700 : 500,
+              transition: 'all 0.16s ease',
               minWidth: '48px'
             })}
           >
-            <Icon size={18} />
+            <Icon size={17} />
             <span style={{ whiteSpace: 'nowrap' }}>{item.label}</span>
           </NavLink>
         );
@@ -85,4 +69,3 @@ export default function BottomNav() {
     </nav>
   );
 }
-

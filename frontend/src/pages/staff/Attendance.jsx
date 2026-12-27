@@ -109,8 +109,8 @@ export default function StaffAttendance() {
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          background: '#1e293b',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'rgba(20, 30, 52, 0.86)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '12px',
           padding: '4px 8px'
         }}>
@@ -153,20 +153,20 @@ export default function StaffAttendance() {
       {/* Summary Card */}
       {summary && (
         <div style={{
-          background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          background: 'linear-gradient(145deg, rgba(22, 34, 62, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.16)',
           borderRadius: '18px',
           padding: '20px',
           display: 'flex',
           flexDirection: 'column',
           gap: '14px',
-          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)'
+          boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
           <div>
             <div style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
               Total Worked ({getMonthDisplayName(currentMonth)})
             </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'monospace', marginTop: '2px' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--font-mono)', marginTop: '2px' }}>
               {summary.total_work_formatted}
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function StaffAttendance() {
             padding: '36px 20px',
             textAlign: 'center',
             color: '#94a3b8',
-            background: '#111827',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
             borderRadius: '16px',
             border: '1px solid rgba(255, 255, 255, 0.06)'
           }}>
@@ -244,8 +244,8 @@ export default function StaffAttendance() {
               <div
                 key={rec.id}
                 style={{
-                  background: '#111827',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+                  border: '1px solid rgba(148, 163, 184, 0.12)',
                   borderRadius: '16px',
                   padding: '16px',
                   display: 'flex',
@@ -294,7 +294,7 @@ export default function StaffAttendance() {
                       <span style={{ margin: '0 6px', color: '#64748b' }}>→</span>
                       <span>{rec.check_out_formatted || 'Working'}</span>
                     </div>
-                    <div style={{ fontWeight: 700, color: '#38bdf8', fontFamily: 'monospace' }}>
+                    <div style={{ fontWeight: 700, color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
                       {rec.duration_formatted}
                     </div>
                   </div>
@@ -430,7 +430,7 @@ export default function StaffAttendance() {
                         <Moon size={14} />
                         <span>OT: {rec.ot_check_in_formatted} → {rec.ot_check_out_formatted || (rec.ot_status === 'ACTIVE' ? 'Working OT' : '—')}</span>
                       </div>
-                      <div style={{ fontWeight: 700, color: '#e879f9', fontFamily: 'monospace', fontSize: '0.88rem' }}>
+                      <div style={{ fontWeight: 700, color: '#e879f9', fontFamily: 'var(--font-mono)', fontSize: '0.88rem' }}>
                         {rec.ot_duration_formatted || (rec.ot_work_minutes ? `${rec.ot_work_minutes}m` : 'Active')}
                       </div>
                     </div>

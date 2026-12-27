@@ -135,7 +135,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
       padding: '16px'
     }}>
       <div style={{
-        background: '#111827',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.15)',
         borderRadius: '20px',
         width: '100%',
@@ -221,7 +221,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
                 onClick={startCamera}
                 disabled={loadingCamera}
                 style={{
-                  background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                  background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '10px',
@@ -282,7 +282,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
         {/* Footer Actions */}
         <div style={{
           padding: '18px 20px',
-          background: '#0f172a',
+          background: 'rgba(8, 13, 25, 0.85)',
           borderTop: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           justifyContent: 'space-between',
@@ -342,7 +342,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
               disabled={loadingCamera || !!cameraError}
               style={{
                 width: '100%',
-                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '12px',

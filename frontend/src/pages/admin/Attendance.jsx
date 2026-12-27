@@ -214,8 +214,8 @@ export default function AdminAttendance() {
     <div className="admin-page-container">
       {/* Top Filter Bar */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '18px',
         padding: '20px 24px',
         display: 'flex',
@@ -223,7 +223,7 @@ export default function AdminAttendance() {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: '16px',
-        boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)'
+        boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
       }}>
         <div>
           <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#f8fafc' }}>
@@ -243,7 +243,7 @@ export default function AdminAttendance() {
               value={selectedEmpId || ''}
               onChange={handleEmployeeChange}
               style={{
-                background: '#1e293b',
+                background: 'rgba(20, 30, 52, 0.86)',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 color: '#f8fafc',
                 padding: '9px 14px',
@@ -268,7 +268,7 @@ export default function AdminAttendance() {
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
               style={{
-                background: '#1e293b',
+                background: 'rgba(20, 30, 52, 0.86)',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 color: '#f8fafc',
                 padding: '9px 14px',
@@ -307,8 +307,8 @@ export default function AdminAttendance() {
         }}>
           {/* Present Days */}
           <div style={{
-            background: '#111827',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.12)',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #10b981'
@@ -321,8 +321,8 @@ export default function AdminAttendance() {
 
           {/* Absent Days */}
           <div style={{
-            background: '#111827',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.12)',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #ef4444'
@@ -335,8 +335,8 @@ export default function AdminAttendance() {
 
           {/* Leave Days */}
           <div style={{
-            background: '#111827',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.12)',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #f59e0b'
@@ -349,42 +349,42 @@ export default function AdminAttendance() {
 
           {/* Total Hours */}
           <div style={{
-            background: '#111827',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.12)',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #38bdf8'
           }}>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Total Hours</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38bdf8', marginTop: '2px', fontFamily: 'monospace' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38bdf8', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.total_hours_formatted}
             </div>
           </div>
 
           {/* Average Hours/Day */}
           <div style={{
-            background: '#111827',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.12)',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #818cf8'
           }}>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Average Hours/Day</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#818cf8', marginTop: '2px', fontFamily: 'monospace' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#818cf8', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.average_hours_formatted}
             </div>
           </div>
 
           {/* Total Overtime */}
           <div style={{
-            background: '#111827',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.12)',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #a855f7'
           }}>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Total Overtime</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#c084fc', marginTop: '2px', fontFamily: 'monospace' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#c084fc', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.total_overtime_formatted}
             </div>
           </div>
@@ -393,11 +393,11 @@ export default function AdminAttendance() {
 
       {/* Daily Breakdown Table */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         overflow: 'hidden',
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
       }}>
         <div style={{
           padding: '18px 24px',
@@ -417,7 +417,7 @@ export default function AdminAttendance() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
             <thead>
-              <tr style={{ background: '#0f172a', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <tr style={{ background: 'rgba(8, 13, 25, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Date</th>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Status</th>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>In Time</th>
@@ -470,7 +470,7 @@ export default function AdminAttendance() {
                       </td>
 
                       {/* In Time */}
-                      <td style={{ padding: '14px 20px', color: '#f1f5f9', fontFamily: 'monospace' }}>
+                      <td style={{ padding: '14px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                         <div>{day.check_in_time}</div>
                         {day.ot_check_in_time && day.ot_check_in_time !== '—' && (
                           <div style={{ fontSize: '0.73rem', color: '#c084fc', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '3px' }}>
@@ -480,7 +480,7 @@ export default function AdminAttendance() {
                       </td>
 
                       {/* Out Time */}
-                      <td style={{ padding: '14px 20px', color: '#f1f5f9', fontFamily: 'monospace' }}>
+                      <td style={{ padding: '14px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                         <div>{day.check_out_time}</div>
                         {day.ot_check_out_time && day.ot_check_out_time !== '—' && (
                           <div style={{ fontSize: '0.73rem', color: '#c084fc', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '3px' }}>
@@ -490,7 +490,7 @@ export default function AdminAttendance() {
                       </td>
 
                       {/* Hours */}
-                      <td style={{ padding: '14px 20px', fontFamily: 'monospace', fontWeight: 600, color: isPresent ? '#38bdf8' : '#94a3b8' }}>
+                      <td style={{ padding: '14px 20px', fontFamily: 'var(--font-mono)', fontWeight: 600, color: isPresent ? '#38bdf8' : '#94a3b8' }}>
                         <div>{day.duration_formatted}</div>
                         {day.ot_work_minutes > 0 && (
                           <div style={{ fontSize: '0.73rem', color: '#fbbf24', marginTop: '3px' }}>
@@ -762,7 +762,7 @@ export default function AdminAttendance() {
           padding: '16px'
         }}>
           <div style={{
-            background: '#111827',
+            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
             borderRadius: '22px',
             width: '100%',
@@ -782,7 +782,7 @@ export default function AdminAttendance() {
               justifyContent: 'space-between',
               position: 'sticky',
               top: 0,
-              background: '#111827',
+              background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
               zIndex: 10
             }}>
               <div>
@@ -811,8 +811,8 @@ export default function AdminAttendance() {
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
               {/* Overall Attendance Summary Box */}
               <div style={{
-                background: '#0f172a',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'rgba(8, 13, 25, 0.85)',
+                border: '1px solid rgba(148, 163, 184, 0.12)',
                 borderRadius: '16px',
                 padding: '18px 22px',
                 display: 'grid',
@@ -825,25 +825,25 @@ export default function AdminAttendance() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Check In</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_in_exact || dayDetails.check_in_time}
                   </div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Check Out</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_out_exact || dayDetails.check_out_time}
                   </div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Total Worked</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.duration_formatted}
                   </div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Overtime</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fbbf24', fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fbbf24', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.overtime_formatted}
                   </div>
                 </div>
@@ -851,8 +851,8 @@ export default function AdminAttendance() {
 
               {/* Check-In Verification Section */}
               <div style={{
-                background: '#0f172a',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'rgba(8, 13, 25, 0.85)',
+                border: '1px solid rgba(148, 163, 184, 0.12)',
                 borderRadius: '16px',
                 padding: '20px',
                 display: 'flex',
@@ -863,7 +863,7 @@ export default function AdminAttendance() {
                   <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#34d399', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={18} /> Check-In Verification
                   </h3>
-                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_in_exact || dayDetails.check_in_time}
                   </span>
                 </div>
@@ -874,7 +874,7 @@ export default function AdminAttendance() {
                     <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>GPS Location</div>
                     {dayDetails.check_in_latitude ? (
                       <>
-                        <div style={{ fontSize: '0.88rem', color: '#f1f5f9', fontFamily: 'monospace' }}>
+                        <div style={{ fontSize: '0.88rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                           Latitude: {Number(dayDetails.check_in_latitude).toFixed(6)}<br />
                           Longitude: {Number(dayDetails.check_in_longitude).toFixed(6)}<br />
                           Accuracy: {Number(dayDetails.check_in_accuracy).toFixed(0)} meters
@@ -975,8 +975,8 @@ export default function AdminAttendance() {
 
               {/* Check-Out Verification Section */}
               <div style={{
-                background: '#0f172a',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'rgba(8, 13, 25, 0.85)',
+                border: '1px solid rgba(148, 163, 184, 0.12)',
                 borderRadius: '16px',
                 padding: '20px',
                 display: 'flex',
@@ -987,7 +987,7 @@ export default function AdminAttendance() {
                   <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#c084fc', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={18} /> Check-Out Verification
                   </h3>
-                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_out_exact || dayDetails.check_out_time}
                   </span>
                 </div>
@@ -998,7 +998,7 @@ export default function AdminAttendance() {
                     <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>GPS Location</div>
                     {dayDetails.check_out_latitude ? (
                       <>
-                        <div style={{ fontSize: '0.88rem', color: '#f1f5f9', fontFamily: 'monospace' }}>
+                        <div style={{ fontSize: '0.88rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                           Latitude: {Number(dayDetails.check_out_latitude).toFixed(6)}<br />
                           Longitude: {Number(dayDetails.check_out_longitude).toFixed(6)}<br />
                           Accuracy: {Number(dayDetails.check_out_accuracy).toFixed(0)} meters
@@ -1100,7 +1100,7 @@ export default function AdminAttendance() {
               {/* Overtime / Night Shift Verification Section */}
               {(dayDetails.ot_check_in_time !== '—' || dayDetails.ot_work_minutes > 0 || dayDetails.ot_status === 'ACTIVE') && (
                 <div style={{
-                  background: '#0f172a',
+                  background: 'rgba(8, 13, 25, 0.85)',
                   border: '1px solid rgba(168, 85, 247, 0.3)',
                   borderRadius: '16px',
                   padding: '20px',
@@ -1133,7 +1133,7 @@ export default function AdminAttendance() {
                       </div>
                       {dayDetails.ot_check_in_latitude ? (
                         <>
-                          <div style={{ fontSize: '0.85rem', color: '#f1f5f9', fontFamily: 'monospace' }}>
+                          <div style={{ fontSize: '0.85rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                             Latitude: {Number(dayDetails.ot_check_in_latitude).toFixed(6)}<br />
                             Longitude: {Number(dayDetails.ot_check_in_longitude).toFixed(6)}<br />
                             Accuracy: {Number(dayDetails.ot_check_in_accuracy).toFixed(0)} meters
@@ -1237,7 +1237,7 @@ export default function AdminAttendance() {
                       </div>
                       {dayDetails.ot_check_out_latitude ? (
                         <>
-                          <div style={{ fontSize: '0.85rem', color: '#f1f5f9', fontFamily: 'monospace' }}>
+                          <div style={{ fontSize: '0.85rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
                             Latitude: {Number(dayDetails.ot_check_out_latitude).toFixed(6)}<br />
                             Longitude: {Number(dayDetails.ot_check_out_longitude).toFixed(6)}<br />
                             Accuracy: {Number(dayDetails.ot_check_out_accuracy).toFixed(0)} meters

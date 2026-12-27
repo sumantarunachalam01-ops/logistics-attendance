@@ -68,14 +68,14 @@ export default function StaffProfile() {
 
       {/* Profile Card */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.16)',
         borderRadius: '18px',
         padding: '24px',
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div style={{
@@ -157,8 +157,8 @@ export default function StaffProfile() {
 
       {/* Change Password Card */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.16)',
         borderRadius: '18px',
         padding: '24px',
         display: 'flex',
@@ -217,8 +217,8 @@ export default function StaffProfile() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#1e293b',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(20, 30, 52, 0.86)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 color: '#f8fafc',
                 fontSize: '0.9rem'
               }}
@@ -237,8 +237,8 @@ export default function StaffProfile() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#1e293b',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(20, 30, 52, 0.86)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 color: '#f8fafc',
                 fontSize: '0.9rem'
               }}
@@ -257,8 +257,8 @@ export default function StaffProfile() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#1e293b',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(20, 30, 52, 0.86)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 color: '#f8fafc',
                 fontSize: '0.9rem'
               }}

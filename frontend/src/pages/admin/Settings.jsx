@@ -227,8 +227,8 @@ export default function AdminSettings() {
 
       {/* 1. Working Hours & Company Profile */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -308,8 +308,8 @@ export default function AdminSettings() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#1e293b',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(20, 30, 52, 0.86)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 color: '#f8fafc',
                 fontSize: '0.92rem',
                 fontWeight: 600
@@ -333,8 +333,8 @@ export default function AdminSettings() {
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  background: '#1e293b',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(20, 30, 52, 0.86)',
+                  border: '1px solid rgba(148, 163, 184, 0.16)',
                   color: '#f8fafc',
                   fontSize: '0.92rem',
                   fontWeight: 600
@@ -352,7 +352,7 @@ export default function AdminSettings() {
               <div style={{
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#0f172a',
+                background: 'rgba(8, 13, 25, 0.85)',
                 border: '1px solid rgba(255, 255, 255, 0.06)',
                 color: '#34d399',
                 fontSize: '0.88rem',
@@ -397,8 +397,8 @@ export default function AdminSettings() {
 
       {/* 2. Localization & Timezone */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -440,7 +440,7 @@ export default function AdminSettings() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#0f172a',
+                background: 'rgba(8, 13, 25, 0.85)',
                 border: '1px solid rgba(255, 255, 255, 0.06)',
                 color: '#38bdf8',
                 fontSize: '0.92rem',
@@ -478,7 +478,7 @@ export default function AdminSettings() {
             <div style={{
               padding: '10px 14px',
               borderRadius: '10px',
-              background: '#0f172a',
+              background: 'rgba(8, 13, 25, 0.85)',
               border: '1px solid rgba(255, 255, 255, 0.06)',
               color: healthStatus?.status === 'UP' ? '#34d399' : '#f87171',
               fontSize: '0.88rem',
@@ -496,8 +496,8 @@ export default function AdminSettings() {
 
       {/* 3. Cloud Storage & Auto-Cleanup */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -573,7 +573,7 @@ export default function AdminSettings() {
 
         {/* Storage Metric Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
-          <div style={{ background: '#0f172a', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+          <div style={{ background: 'rgba(8, 13, 25, 0.85)', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Total Records</div>
             <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', marginTop: '4px' }}>
               {storageStats ? storageStats.total_records.toLocaleString() : '—'}
@@ -583,7 +583,7 @@ export default function AdminSettings() {
             </div>
           </div>
 
-          <div style={{ background: '#0f172a', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+          <div style={{ background: 'rgba(8, 13, 25, 0.85)', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Selfie Photos</div>
             <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>
               {storageStats ? storageStats.selfie_files_count.toLocaleString() : '—'}
@@ -593,7 +593,7 @@ export default function AdminSettings() {
             </div>
           </div>
 
-          <div style={{ background: '#0f172a', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+          <div style={{ background: 'rgba(8, 13, 25, 0.85)', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Quota Used</div>
             <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#34d399', marginTop: '4px' }}>
               {storageStats ? `${storageStats.storage_used_percentage}%` : '0%'}
@@ -610,7 +610,7 @@ export default function AdminSettings() {
             <span>Cloud Storage Usage</span>
             <span>{storageStats ? `${storageStats.selfies_storage_mb} MB / 5,120 MB (5 GB Free Plan)` : '0 MB / 5 GB'}</span>
           </div>
-          <div style={{ height: '8px', background: '#1e293b', borderRadius: '9999px', overflow: 'hidden' }}>
+          <div style={{ height: '8px', background: 'rgba(20, 30, 52, 0.86)', borderRadius: '9999px', overflow: 'hidden' }}>
             <div style={{
               height: '100%',
               width: `${Math.max(1, storageStats?.storage_used_percentage || 1)}%`,
@@ -622,7 +622,7 @@ export default function AdminSettings() {
 
         {/* Action Controls */}
         <div style={{
-          background: '#0f172a',
+          background: 'rgba(8, 13, 25, 0.85)',
           borderRadius: '12px',
           padding: '16px',
           display: 'flex',
@@ -669,7 +669,7 @@ export default function AdminSettings() {
                 style={{
                   padding: '9px 12px',
                   borderRadius: '10px',
-                  background: '#1e293b',
+                  background: 'rgba(20, 30, 52, 0.86)',
                   border: '1px solid rgba(255, 255, 255, 0.15)',
                   color: '#f8fafc',
                   fontSize: '0.82rem',
@@ -715,8 +715,8 @@ export default function AdminSettings() {
 
       {/* 4. Admin Account Security */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -753,7 +753,7 @@ export default function AdminSettings() {
             background: 'rgba(255, 255, 255, 0.04)',
             padding: '6px 12px',
             borderRadius: '10px',
-            border: '1px solid rgba(255, 255, 255, 0.08)'
+            border: '1px solid rgba(148, 163, 184, 0.12)'
           }}>
             <User size={15} style={{ color: '#818cf8' }} />
             <span style={{ fontSize: '0.82rem', color: '#cbd5e1' }}>
@@ -794,8 +794,8 @@ export default function AdminSettings() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: '#1e293b',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(20, 30, 52, 0.86)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 color: '#f8fafc',
                 fontSize: '0.9rem'
               }}
@@ -818,8 +818,8 @@ export default function AdminSettings() {
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  background: '#1e293b',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(20, 30, 52, 0.86)',
+                  border: '1px solid rgba(148, 163, 184, 0.16)',
                   color: '#f8fafc',
                   fontSize: '0.9rem'
                 }}
@@ -841,8 +841,8 @@ export default function AdminSettings() {
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  background: '#1e293b',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(20, 30, 52, 0.86)',
+                  border: '1px solid rgba(148, 163, 184, 0.16)',
                   color: '#f8fafc',
                   fontSize: '0.9rem'
                 }}

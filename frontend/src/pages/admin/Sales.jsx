@@ -123,8 +123,8 @@ function SalesVisitsMap({ checkins, onSelectVisit }) {
         height: '360px',
         borderRadius: '14px',
         overflow: 'hidden',
-        background: '#0f172a',
-        border: '1px solid rgba(255, 255, 255, 0.08)'
+        background: 'rgba(8, 13, 25, 0.85)',
+        border: '1px solid rgba(148, 163, 184, 0.12)'
       }}
     />
   );
@@ -179,7 +179,7 @@ function MiniVisitMap({ latitude, longitude, accuracy }) {
     };
   }, [latitude, longitude, accuracy]);
 
-  return <div ref={ref} style={{ width: '100%', height: '240px', borderRadius: '12px', overflow: 'hidden', background: '#0f172a' }} />;
+  return <div ref={ref} style={{ width: '100%', height: '240px', borderRadius: '12px', overflow: 'hidden', background: 'rgba(8, 13, 25, 0.85)' }} />;
 }
 
 export default function AdminSales() {
@@ -328,8 +328,8 @@ export default function AdminSales() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: '#1e293b',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'rgba(20, 30, 52, 0.86)',
+            border: '1px solid rgba(148, 163, 184, 0.16)',
             color: '#f1f5f9',
             padding: '9px 16px',
             borderRadius: '10px',
@@ -402,8 +402,8 @@ export default function AdminSales() {
 
       {/* Sales Employees Quick Selector */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '18px',
         padding: '18px 20px',
         display: 'flex',
@@ -473,7 +473,7 @@ export default function AdminSales() {
                     <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {emp.full_name}
                     </span>
-                    <span style={{ fontSize: '0.7rem', fontFamily: 'monospace', color: '#38bdf8', fontWeight: 700, flexShrink: 0 }}>
+                    <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: '#38bdf8', fontWeight: 700, flexShrink: 0 }}>
                       {emp.employee_code}
                     </span>
                   </div>
@@ -493,8 +493,8 @@ export default function AdminSales() {
 
       {/* Filters Bar */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '16px',
         padding: '16px 20px',
         display: 'flex',
@@ -587,7 +587,7 @@ export default function AdminSales() {
                 onClick={() => applyQuickPreset(p.id)}
                 style={{
                   background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  border: '1px solid rgba(148, 163, 184, 0.16)',
                   color: '#cbd5e1',
                   padding: '5px 11px',
                   borderRadius: '9999px',
@@ -626,7 +626,7 @@ export default function AdminSales() {
               onClick={handleClearFilters}
               style={{
                 background: 'transparent',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 color: '#94a3b8',
                 padding: '5px 11px',
                 borderRadius: '8px',
@@ -647,8 +647,8 @@ export default function AdminSales() {
       {/* Live Map Overview of Filtered Visits */}
       {showMap && (
         <div style={{
-          background: '#111827',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '18px',
           padding: '18px 20px',
           display: 'flex',
@@ -715,7 +715,7 @@ export default function AdminSales() {
             ) : (
               checkins.map((item, idx) => (
                 <tr key={item.id}>
-                  <td style={{ fontFamily: 'monospace', color: '#64748b', fontWeight: 700 }}>{idx + 1}</td>
+                  <td style={{ fontFamily: 'var(--font-mono)', color: '#64748b', fontWeight: 700 }}>{idx + 1}</td>
                   <td>
                     <div style={{ fontWeight: 600, color: '#f8fafc' }}>{item.date_formatted}</div>
                     <div style={{ fontSize: '0.78rem', color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
@@ -731,7 +731,7 @@ export default function AdminSales() {
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontFamily: 'monospace' }}>{item.employee_code}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>{item.employee_code}</div>
                   </td>
                   <td>
                     <button
@@ -760,7 +760,7 @@ export default function AdminSales() {
                     >
                       <MapPin size={12} /> View Map
                     </button>
-                    <div style={{ fontSize: '0.72rem', color: '#64748b', fontFamily: 'monospace', marginTop: '4px' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#64748b', fontFamily: 'var(--font-mono)', marginTop: '4px' }}>
                       {Number(item.latitude).toFixed(5)}, {Number(item.longitude).toFixed(5)}
                     </div>
                   </td>
@@ -853,7 +853,7 @@ export default function AdminSales() {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#111827',
+              background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               borderRadius: '20px',
               width: '100%',
@@ -871,7 +871,7 @@ export default function AdminSales() {
               justifyContent: 'space-between',
               position: 'sticky',
               top: 0,
-              background: '#111827',
+              background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
               zIndex: 1
             }}>
               <div>
@@ -921,7 +921,7 @@ export default function AdminSales() {
               )}
 
               {selectedVisit.photo_filename && (
-                <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(255, 255, 255, 0.1)', background: '#030712' }}>
+                <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(148, 163, 184, 0.16)', background: '#030712' }}>
                   <img
                     src={getSalesPhotoUrl(selectedVisit.photo_filename)}
                     alt="Sales visit photograph"
@@ -937,7 +937,7 @@ export default function AdminSales() {
               />
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                <span style={{ fontSize: '0.8rem', fontFamily: 'monospace', color: '#cbd5e1' }}>
+                <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: '#cbd5e1' }}>
                   Lat: {Number(selectedVisit.latitude).toFixed(6)} | Lng: {Number(selectedVisit.longitude).toFixed(6)}
                 </span>
                 <a

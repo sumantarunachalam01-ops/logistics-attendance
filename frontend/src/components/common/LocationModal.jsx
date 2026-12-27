@@ -132,7 +132,7 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
       padding: '16px'
     }}>
       <div style={{
-        background: '#111827',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.15)',
         borderRadius: '20px',
         width: '100%',
@@ -189,14 +189,14 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
           style={{
             width: '100%',
             height: '360px',
-            background: '#0f172a'
+            background: 'rgba(8, 13, 25, 0.85)'
           }}
         />
 
         {/* Coords & Accuracy Bar */}
         <div style={{
           padding: '16px 20px',
-          background: '#0f172a',
+          background: 'rgba(8, 13, 25, 0.85)',
           borderTop: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           flexWrap: 'wrap',
@@ -206,7 +206,7 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
         }}>
           <div>
             <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '2px' }}>GPS Coordinates</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#f1f5f9', fontFamily: 'monospace' }}>
+            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
               Lat: {isNaN(latNum) ? '—' : latNum.toFixed(6)} | Lng: {isNaN(lngNum) ? '—' : lngNum.toFixed(6)}
             </div>
           </div>

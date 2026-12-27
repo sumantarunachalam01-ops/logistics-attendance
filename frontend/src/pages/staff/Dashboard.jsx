@@ -284,8 +284,8 @@ export default function StaffDashboard() {
     }}>
       {/* Header Greeting */}
       <div style={{
-        background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(145deg, rgba(22, 34, 62, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         padding: '24px',
         boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.4)'
@@ -308,7 +308,7 @@ export default function StaffDashboard() {
           justifyContent: 'space-between'
         }}>
           <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Current IST Time</span>
-          <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.02em', fontFamily: 'monospace' }}>
+          <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.02em', fontFamily: 'var(--font-mono)' }}>
             {liveTime || '—'}
           </span>
         </div>
@@ -491,14 +491,14 @@ export default function StaffDashboard() {
 
       {/* Main Attendance Status Card */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.16)',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
         flexDirection: 'column',
         gap: '20px',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
+        boxShadow: '0 18px 42px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
@@ -675,7 +675,7 @@ export default function StaffDashboard() {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Current working time:</span>
-                <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#34d399', fontFamily: 'monospace' }}>
+                <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#34d399', fontFamily: 'var(--font-mono)' }}>
                   {formatHm(liveWorkMinutes)}
                 </span>
               </div>
@@ -810,7 +810,7 @@ export default function StaffDashboard() {
                 borderTop: '1px solid rgba(255, 255, 255, 0.08)'
               }}>
                 <span style={{ fontSize: '0.9rem', color: '#94a3b8' }}>Total Worked:</span>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'monospace' }}>
+                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
                   {formatHm(todayData.total_work_minutes)}
                 </span>
               </div>
@@ -1013,7 +1013,7 @@ export default function StaffDashboard() {
                   border: '1px solid rgba(168, 85, 247, 0.2)'
                 }}>
                   <span style={{ fontSize: '0.88rem', color: '#c084fc', fontWeight: 600 }}>Overtime Worked So Far:</span>
-                  <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#e879f9', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#e879f9', fontFamily: 'var(--font-mono)' }}>
                     {formatHm(liveOtMinutes)}
                   </span>
                 </div>
@@ -1162,7 +1162,7 @@ export default function StaffDashboard() {
                   borderTop: '1px solid rgba(255, 255, 255, 0.08)'
                 }}>
                   <span style={{ fontSize: '0.9rem', color: '#c084fc', fontWeight: 600 }}>Overtime Worked:</span>
-                  <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#e879f9', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#e879f9', fontFamily: 'var(--font-mono)' }}>
                     {formatHm(todayData.ot_work_minutes)}
                   </span>
                 </div>
@@ -1430,7 +1430,7 @@ export default function StaffDashboard() {
                 border: '1px solid rgba(168, 85, 247, 0.2)'
               }}>
                 <span style={{ fontSize: '0.88rem', color: '#c084fc', fontWeight: 600 }}>Overtime Worked So Far:</span>
-                <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#e879f9', fontFamily: 'monospace' }}>
+                <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#e879f9', fontFamily: 'var(--font-mono)' }}>
                   {formatHm(liveOtMinutes)}
                 </span>
               </div>

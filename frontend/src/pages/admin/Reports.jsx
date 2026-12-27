@@ -93,7 +93,7 @@ export default function AdminReports() {
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
               style={{
-                background: '#1e293b',
+                background: 'rgba(20, 30, 52, 0.86)',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 color: '#f8fafc',
                 padding: '9px 14px',
@@ -113,7 +113,7 @@ export default function AdminReports() {
           <button
             onClick={handleExportCsv}
             style={{
-              background: '#1e293b',
+              background: 'rgba(20, 30, 52, 0.86)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               color: '#f1f5f9',
               borderRadius: '10px',
@@ -133,11 +133,11 @@ export default function AdminReports() {
 
       {/* Report Table */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         overflow: 'hidden',
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
       }}>
         <div style={{
           padding: '18px 24px',
@@ -157,7 +157,7 @@ export default function AdminReports() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
             <thead>
-              <tr style={{ background: '#0f172a', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <tr style={{ background: 'rgba(8, 13, 25, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Employee</th>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Present</th>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Absent</th>
@@ -235,12 +235,12 @@ export default function AdminReports() {
                     </td>
 
                     {/* Total Hours */}
-                    <td style={{ padding: '16px 20px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 800, color: '#38bdf8' }}>
+                    <td style={{ padding: '16px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 800, color: '#38bdf8' }}>
                       {row.total_hours_formatted}
                     </td>
 
                     {/* Overtime */}
-                    <td style={{ padding: '16px 20px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 700, color: '#c084fc' }}>
+                    <td style={{ padding: '16px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#c084fc' }}>
                       {row.overtime_formatted}
                     </td>
 

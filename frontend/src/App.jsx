@@ -46,11 +46,11 @@ function AdminLayout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <div className="app-shell">
       <Navbar onToggleMobileMenu={() => setMobileMenuOpen(prev => !prev)} isMobileMenuOpen={mobileMenuOpen} />
-      <div style={{ display: 'flex', flex: 1, minWidth: 0, position: 'relative' }}>
+      <div className="app-body">
         <Sidebar isMobileOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-        <main style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}>
+        <main className="app-main">
           {children}
         </main>
       </div>
@@ -62,9 +62,9 @@ function AdminLayout({ children }) {
 // Staff Mobile Layout Shell
 function StaffLayout({ children }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <div className="app-shell">
       <Navbar />
-      <main style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}>
+      <main className="app-main">
         {children}
       </main>
       <BottomNav />

@@ -170,8 +170,8 @@ export default function AdminDashboard() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: '#1e293b',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'rgba(20, 30, 52, 0.86)',
+            border: '1px solid rgba(148, 163, 184, 0.16)',
             color: '#f1f5f9',
             padding: '9px 16px',
             borderRadius: '10px',
@@ -193,14 +193,14 @@ export default function AdminDashboard() {
       }}>
         {/* Total Staff */}
         <div style={{
-          background: '#111827',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
           <div style={{
             width: '48px',
@@ -224,14 +224,14 @@ export default function AdminDashboard() {
 
         {/* Present */}
         <div style={{
-          background: '#111827',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
           <div style={{
             width: '48px',
@@ -255,14 +255,14 @@ export default function AdminDashboard() {
 
         {/* Absent */}
         <div style={{
-          background: '#111827',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
           <div style={{
             width: '48px',
@@ -286,14 +286,14 @@ export default function AdminDashboard() {
 
         {/* Currently Working */}
         <div style={{
-          background: '#111827',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
           <div style={{
             width: '48px',
@@ -317,14 +317,14 @@ export default function AdminDashboard() {
 
         {/* Completed Attendance */}
         <div style={{
-          background: '#111827',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+          border: '1px solid rgba(148, 163, 184, 0.12)',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
           <div style={{
             width: '48px',
@@ -349,11 +349,11 @@ export default function AdminDashboard() {
 
       {/* Today's Roster Table */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         overflow: 'hidden',
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
       }}>
         <div style={{
           padding: '20px 24px',
@@ -373,7 +373,7 @@ export default function AdminDashboard() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
             <thead>
-              <tr style={{ background: '#0f172a', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <tr style={{ background: 'rgba(8, 13, 25, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Employee</th>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Status</th>
                 <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Check In</th>
@@ -441,7 +441,7 @@ export default function AdminDashboard() {
                     </td>
 
                     {/* Check In */}
-                    <td style={{ padding: '16px 20px', color: '#f1f5f9', fontFamily: 'monospace', fontWeight: 600 }}>
+                    <td style={{ padding: '16px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                       <div>{row.check_in_formatted}</div>
                       {row.ot_check_in_formatted && row.ot_check_in_formatted !== '—' && (
                         <div style={{ fontSize: '0.73rem', color: '#c084fc', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
@@ -451,7 +451,7 @@ export default function AdminDashboard() {
                     </td>
 
                     {/* Check Out */}
-                    <td style={{ padding: '16px 20px', color: '#f1f5f9', fontFamily: 'monospace', fontWeight: 600 }}>
+                    <td style={{ padding: '16px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                       <div>{row.check_out_formatted}</div>
                       {row.ot_check_out_formatted && row.ot_check_out_formatted !== '—' && (
                         <div style={{ fontSize: '0.73rem', color: '#c084fc', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
@@ -463,7 +463,7 @@ export default function AdminDashboard() {
                     {/* Hours */}
                     <td style={{ padding: '16px 20px' }}>
                       <span style={{
-                        fontFamily: 'monospace',
+                        fontFamily: 'var(--font-mono)',
                         fontWeight: 700,
                         color: row.status === 'WORKING' ? '#34d399' : row.status === 'OVERTIME_WORKING' ? '#c084fc' : row.status === 'COMPLETED' ? '#38bdf8' : '#94a3b8'
                       }}>

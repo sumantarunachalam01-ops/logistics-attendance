@@ -77,7 +77,7 @@ export default function SelfieModal({
       padding: '16px'
     }}>
       <div style={{
-        background: '#111827',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.15)',
         borderRadius: '20px',
         width: '100%',
@@ -165,7 +165,7 @@ export default function SelfieModal({
                 </p>
                 <div style={{
                   background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(148, 163, 184, 0.12)',
                   borderRadius: '10px',
                   padding: '8px 12px',
                   fontSize: '0.75rem',
@@ -226,7 +226,7 @@ export default function SelfieModal({
         {/* Footer info */}
         <div style={{
           padding: '14px 20px',
-          background: '#0f172a',
+          background: 'rgba(8, 13, 25, 0.85)',
           borderTop: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           alignItems: 'center',

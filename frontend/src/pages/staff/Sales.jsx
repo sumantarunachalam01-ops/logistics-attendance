@@ -198,7 +198,7 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
       padding: '16px'
     }}>
       <div style={{
-        background: '#111827',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.15)',
         borderRadius: '20px',
         width: '100%',
@@ -298,7 +298,7 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
 
         <div style={{
           padding: '16px 20px',
-          background: '#0f172a',
+          background: 'rgba(8, 13, 25, 0.85)',
           borderTop: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           gap: '10px'
@@ -519,7 +519,7 @@ export default function StaffSales() {
     }}>
       {/* Header Card */}
       <div style={{
-        background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
+        background: 'linear-gradient(145deg, rgba(22, 34, 62, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
         border: '1px solid rgba(56, 189, 248, 0.2)',
         borderRadius: '20px',
         padding: '22px',
@@ -562,7 +562,7 @@ export default function StaffSales() {
           justifyContent: 'space-between'
         }}>
           <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Current IST Time</span>
-          <span style={{ fontSize: '1.08rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'monospace' }}>
+          <span style={{ fontSize: '1.08rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
             {liveTime || '—'}
           </span>
         </div>
@@ -586,7 +586,7 @@ export default function StaffSales() {
             <span>
               <strong>Date & Time:</strong> {confirmation.date_formatted} at {confirmation.check_in_exact || confirmation.check_in_formatted} IST
             </span>
-            <span style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: '#7dd3fc' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#7dd3fc' }}>
               GPS: {Number(confirmation.latitude).toFixed(6)}, {Number(confirmation.longitude).toFixed(6)}
               {confirmation.accuracy ? ` (±${Math.round(confirmation.accuracy)}m)` : ''}
             </span>
@@ -630,14 +630,14 @@ export default function StaffSales() {
 
       {/* Sales Check-In Action Card */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.16)',
         borderRadius: '20px',
         padding: '22px',
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)'
+        boxShadow: '0 18px 42px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
       }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#f8fafc' }}>
@@ -876,7 +876,7 @@ export default function StaffSales() {
             width: '100%',
             padding: '18px',
             borderRadius: '15px',
-            background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+            background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
             color: '#ffffff',
             border: 'none',
             fontSize: '1.08rem',
@@ -907,8 +907,8 @@ export default function StaffSales() {
 
       {/* My Sales Check-In History */}
       <div style={{
-        background: '#111827',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+        border: '1px solid rgba(148, 163, 184, 0.12)',
         borderRadius: '20px',
         padding: '20px',
         display: 'flex',
@@ -932,7 +932,7 @@ export default function StaffSales() {
               style={{
                 padding: '6px 10px',
                 borderRadius: '9px',
-                background: '#1e293b',
+                background: 'rgba(20, 30, 52, 0.86)',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 color: '#f8fafc',
                 fontSize: '0.8rem'
@@ -1065,7 +1065,7 @@ export default function StaffSales() {
                   </div>
                 )}
 
-                <div style={{ fontSize: '0.74rem', color: '#64748b', fontFamily: 'monospace' }}>
+                <div style={{ fontSize: '0.74rem', color: '#64748b', fontFamily: 'var(--font-mono)' }}>
                   {Number(item.latitude).toFixed(6)}, {Number(item.longitude).toFixed(6)}
                   {item.accuracy ? ` • ±${Math.round(item.accuracy)}m` : ''}
                 </div>

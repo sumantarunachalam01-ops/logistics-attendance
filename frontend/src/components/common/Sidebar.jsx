@@ -44,14 +44,14 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '0 12px 16px 12px'
+          padding: '4px 12px 14px 12px'
         }}>
           <span style={{
-            fontSize: '0.72rem',
+            fontSize: '0.68rem',
             fontWeight: 700,
             color: '#64748b',
             textTransform: 'uppercase',
-            letterSpacing: '0.08em'
+            letterSpacing: '0.1em'
           }}>
             {isAdmin ? 'Administration' : 'Staff Portal'}
           </span>
@@ -59,9 +59,9 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             <button
               onClick={onClose}
               style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: 'none',
-                color: '#94a3b8',
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                color: '#cbd5e1',
                 cursor: 'pointer',
                 padding: '5px',
                 borderRadius: '8px',
@@ -70,12 +70,12 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                 justifyContent: 'center'
               }}
             >
-              <X size={18} />
+              <X size={17} />
             </button>
           )}
         </div>
 
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {links.map((link) => {
             const Icon = link.icon;
             return (
@@ -83,22 +83,9 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                 key={link.to}
                 to={link.to}
                 onClick={isMobile ? onClose : undefined}
-                style={({ isActive }) => ({
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '12px 14px',
-                  borderRadius: '12px',
-                  fontSize: '0.92rem',
-                  fontWeight: isActive ? 600 : 500,
-                  color: isActive ? '#ffffff' : '#94a3b8',
-                  background: isActive ? 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)' : 'transparent',
-                  boxShadow: isActive ? '0 4px 12px rgba(37, 99, 235, 0.35)' : 'none',
-                  textDecoration: 'none',
-                  transition: 'all 0.15s ease'
-                })}
+                className={({ isActive }) => `sidebar-nav-link${isActive ? ' active' : ''}`}
               >
-                <Icon size={19} />
+                <Icon size={18} />
                 <span>{link.label}</span>
               </NavLink>
             );
@@ -108,40 +95,44 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
 
       {/* Bottom User Card & Logout */}
       <div style={{
-        paddingTop: '16px',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+        paddingTop: '14px',
+        borderTop: '1px solid rgba(255, 255, 255, 0.07)',
         display: 'flex',
         flexDirection: 'column',
         gap: '8px'
       }}>
         <div style={{
           padding: '10px 12px',
-          borderRadius: '10px',
-          background: 'rgba(255, 255, 255, 0.04)',
+          borderRadius: '12px',
+          background: 'rgba(255, 255, 255, 0.035)',
+          border: '1px solid rgba(255, 255, 255, 0.06)',
           display: 'flex',
           alignItems: 'center',
           gap: '10px'
         }}>
           <div style={{
-            width: '32px',
-            height: '32px',
+            width: '34px',
+            height: '34px',
             borderRadius: '50%',
-            background: isAdmin ? 'rgba(99, 102, 241, 0.2)' : 'rgba(16, 185, 129, 0.2)',
+            background: isAdmin
+              ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(59, 130, 246, 0.35))'
+              : 'linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(6, 182, 212, 0.3))',
+            border: `1px solid ${isAdmin ? 'rgba(129, 140, 248, 0.38)' : 'rgba(52, 211, 153, 0.38)'}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: isAdmin ? '#818cf8' : '#34d399',
+            color: '#f8fafc',
             fontWeight: 700,
-            fontSize: '0.85rem',
+            fontSize: '0.84rem',
             flexShrink: 0
           }}>
             {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
           </div>
           <div style={{ overflow: 'hidden' }}>
-            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+            <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
               {user?.full_name || user?.email}
             </div>
-            <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
+            <div style={{ fontSize: '0.7rem', color: '#64748b', fontFamily: 'var(--font-mono)' }}>
               {user?.employee_code || user?.role}
             </div>
           </div>
@@ -156,15 +147,24 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             padding: '10px 12px',
             borderRadius: '10px',
             background: 'transparent',
-            border: 'none',
-            color: '#ef4444',
-            fontSize: '0.88rem',
-            fontWeight: 500,
+            border: '1px solid transparent',
+            color: '#f87171',
+            fontSize: '0.86rem',
+            fontWeight: 600,
             cursor: 'pointer',
-            textAlign: 'left'
+            textAlign: 'left',
+            transition: 'all 0.15s ease'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = 'rgba(239, 68, 68, 0.09)';
+            e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = 'transparent';
+            e.currentTarget.style.borderColor = 'transparent';
           }}
         >
-          <LogOut size={17} />
+          <LogOut size={16} />
           <span>Sign Out</span>
         </button>
       </div>
@@ -173,22 +173,8 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
 
   return (
     <>
-      {/* 1. Desktop Persistent Sidebar */}
-      <aside
-        className="desktop-sidebar"
-        style={{
-          width: '240px',
-          background: '#0f172a',
-          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '20px 14px',
-          flexShrink: 0,
-          minHeight: 'calc(100vh - 60px)',
-          position: 'sticky',
-          top: '60px'
-        }}
-      >
+      {/* 1. Desktop Persistent Glass Sidebar */}
+      <aside className="desktop-sidebar app-sidebar">
         {renderNavContent(false)}
       </aside>
 
@@ -200,8 +186,8 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             position: 'fixed',
             inset: 0,
             zIndex: 1000,
-            background: 'rgba(0, 0, 0, 0.75)',
-            backdropFilter: 'blur(6px)',
+            background: 'rgba(3, 7, 18, 0.78)',
+            backdropFilter: 'blur(8px)',
             display: 'flex',
             animation: 'fadeIn 0.15s ease'
           }}
@@ -212,14 +198,14 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
               width: '280px',
               maxWidth: '85vw',
               height: '100%',
-              background: '#0f172a',
-              borderRight: '1px solid rgba(255, 255, 255, 0.12)',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+              background: 'rgba(9, 14, 26, 0.96)',
+              borderRight: '1px solid rgba(255, 255, 255, 0.1)',
+              boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.8)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              padding: '20px 16px',
-              animation: 'slideInLeft 0.25s ease-out'
+              padding: '22px 16px',
+              animation: 'slideInLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1)'
             }}
           >
             {renderNavContent(true)}
@@ -229,4 +215,3 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
     </>
   );
 }
-
