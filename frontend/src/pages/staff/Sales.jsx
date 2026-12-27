@@ -361,7 +361,22 @@ export default function StaffSales() {
   const [cameraOpen, setCameraOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [confirmation, setConfirmation] = useState(null);
+  const [toast, setToast] = useState(null); // { id, text }
+  const toastTimerRef = useRef(null);
+
+  const showToast = (text) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ id: Date.now(), text });
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+    }, 2850);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   // History state
   const [history, setHistory] = useState([]);
@@ -460,18 +475,12 @@ export default function StaffSales() {
   const handleCheckIn = async () => {
     if (submitting) return;
     setErrorMsg('');
-    setConfirmation(null);
     setSubmitting(true);
 
     try {
-      // Always capture fresh real GPS coordinates on check-in (never fabricate location!)
-      let coords = locationState;
-      const isFresh = coords && (Date.now() - coords.capturedAt.getTime()) < 45000;
-      if (!isFresh) {
-        coords = await handleFetchGps();
-      }
+      // Automatically capture fresh real GPS coordinates on check-in (never fabricate location!)
+      const coords = await handleFetchGps();
       if (!coords) {
-        // gpsError is already set with a clear notification; abort without saving fabricated data
         setSubmitting(false);
         return;
       }
@@ -491,7 +500,7 @@ export default function StaffSales() {
       }, 0);
 
       if (res.success && res.data) {
-        setConfirmation({ type: 'CHECK_IN', ...res.data });
+        showToast('Check-In Done');
         setPhotoDataUrl(null);
         setPhotoName('');
         setLocationNote('');
@@ -509,7 +518,6 @@ export default function StaffSales() {
   const handleCheckOut = async () => {
     if (submitting || !activeCheckin) return;
     setErrorMsg('');
-    setConfirmation(null);
 
     if (!photoDataUrl) {
       setErrorMsg('Please take a live check-out photograph to complete this sales visit.');
@@ -518,11 +526,8 @@ export default function StaffSales() {
 
     setSubmitting(true);
     try {
-      let coords = locationState;
-      const isFresh = coords && (Date.now() - coords.capturedAt.getTime()) < 45000;
-      if (!isFresh) {
-        coords = await handleFetchGps();
-      }
+      // Automatically capture fresh real GPS coordinates on check-out
+      const coords = await handleFetchGps();
       if (!coords) {
         setSubmitting(false);
         return;
@@ -543,7 +548,7 @@ export default function StaffSales() {
       }, 0);
 
       if (res.success && res.data) {
-        setConfirmation({ type: 'CHECK_OUT', ...res.data });
+        showToast('Check-Out Done');
         setPhotoDataUrl(null);
         setPhotoName('');
         setRemarks('');
@@ -617,53 +622,11 @@ export default function StaffSales() {
         </div>
       </div>
 
-      {/* Confirmation Banner */}
-      {confirmation && (
-        <div style={{
-          background: '#ecfdf5',
-          border: '1px solid #a7f3d0',
-          borderLeft: '4px solid #059669',
-          borderRadius: '4px',
-          padding: '16px 18px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#047857', fontWeight: 700, fontSize: '0.98rem' }}>
-            <CheckCircle2 size={20} />
-            {confirmation.type === 'CHECK_OUT' ? 'Sales Visit Completed!' : 'Sales Check-In Recorded!'}
-          </div>
-          {confirmation.type === 'CHECK_OUT' ? (
-            <div style={{ fontSize: '0.84rem', color: '#1e293b', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span>
-                <strong>Check-In:</strong> {confirmation.check_in_date_formatted} at {confirmation.check_in_formatted} IST
-              </span>
-              <span>
-                <strong>Check-Out:</strong> {confirmation.check_out_date_formatted} at {confirmation.check_out_exact || confirmation.check_out_formatted} IST
-              </span>
-              <span>
-                <strong>Total Visit Duration:</strong> {confirmation.duration_formatted}
-              </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0066cc' }}>
-                Out GPS: {Number(confirmation.check_out_latitude).toFixed(6)}, {Number(confirmation.check_out_longitude).toFixed(6)}
-                {confirmation.check_out_accuracy ? ` (±${Math.round(confirmation.check_out_accuracy)}m)` : ''}
-              </span>
-              <span style={{ color: '#047857' }}>✓ Check-out photograph captured and visit marked COMPLETED.</span>
-            </div>
-          ) : (
-            <div style={{ fontSize: '0.84rem', color: '#1e293b', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span>
-                <strong>Date &amp; Time:</strong> {confirmation.date_formatted} at {confirmation.check_in_exact || confirmation.check_in_formatted} IST
-              </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0066cc' }}>
-                GPS: {Number(confirmation.latitude).toFixed(6)}, {Number(confirmation.longitude).toFixed(6)}
-                {confirmation.accuracy ? ` (±${Math.round(confirmation.accuracy)}m)` : ''}
-              </span>
-              {confirmation.photo_filename && (
-                <span style={{ color: '#047857' }}>✓ Check-in photograph attached. Remember to check out with a photo when finished.</span>
-              )}
-            </div>
-          )}
+      {/* Floating Pop-Up Confirmation Toast (auto-fades) */}
+      {toast && (
+        <div key={toast.id} className="sales-toast-pill" role="status" aria-live="polite">
+          <CheckCircle2 size={18} />
+          <span>{toast.text}</span>
         </div>
       )}
 
@@ -788,72 +751,6 @@ export default function StaffSales() {
             </p>
           </div>
         )}
-
-        {/* GPS Location Box */}
-        <div style={{
-          background: '#f8fafc',
-          border: `1px solid ${locationState ? 'rgba(16, 185, 129, 0.35)' : gpsError ? 'rgba(239, 68, 68, 0.35)' : '#e2e8f0'}`,
-          borderRadius: '4px',
-          padding: '12px 14px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '10px',
-          flexWrap: 'wrap'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-            <div style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '3px',
-              background: locationState ? '#ecfdf5' : 'rgba(56, 189, 248, 0.12)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: locationState ? '#34d399' : '#38bdf8',
-              flexShrink: 0
-            }}>
-              <Navigation size={18} />
-            </div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: locationState ? '#34d399' : '#f1f5f9' }}>
-                {gpsLoading
-                  ? 'Fetching live GPS location...'
-                  : locationState
-                    ? 'GPS Location Ready'
-                    : 'Location Not Captured Yet'}
-              </div>
-              <div style={{ fontSize: '0.76rem', color: '#4a5568', fontFamily: locationState ? 'monospace' : 'inherit' }}>
-                {locationState
-                  ? `${locationState.latitude.toFixed(6)}, ${locationState.longitude.toFixed(6)}${locationState.accuracy ? ` (±${Math.round(locationState.accuracy)}m)` : ''}`
-                  : 'Automatically requested when you check in'}
-              </div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleFetchGps}
-            disabled={gpsLoading}
-            style={{
-              background: 'rgba(15, 41, 77, 0.07)',
-              border: '1px solid rgba(15, 41, 77, 0.26)',
-              color: '#0056b3',
-              padding: '7px 11px',
-              borderRadius: '3px',
-              fontSize: '0.78rem',
-              fontWeight: 600,
-              cursor: gpsLoading ? 'wait' : 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              flexShrink: 0
-            }}
-          >
-            {gpsLoading ? <Loader2 size={13} style={{ animation: 'spin 1s linear infinite' }} /> : <MapPin size={13} />}
-            <span>{locationState ? 'Refresh GPS' : 'Get Location'}</span>
-          </button>
-        </div>
 
         {/* Optional Visit Note & Remarks */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1010,7 +907,7 @@ export default function StaffSales() {
             {submitting ? (
               <>
                 <Loader2 size={20} style={{ animation: 'spin 1s linear infinite' }} />
-                <span>Completing Visit...</span>
+                <span>{gpsLoading ? 'Getting Location...' : 'Completing Visit...'}</span>
               </>
             ) : (
               <>
@@ -1046,7 +943,7 @@ export default function StaffSales() {
             {submitting ? (
               <>
                 <Loader2 size={20} style={{ animation: 'spin 1s linear infinite' }} />
-                <span>Saving Check-In...</span>
+                <span>{gpsLoading ? 'Getting Location...' : 'Saving Check-In...'}</span>
               </>
             ) : (
               <>
