@@ -1,5 +1,5 @@
 from flask import Blueprint, request, g
-from app.db import query_one, execute
+from app.db import query_one, execute, ensure_sales_schema
 from app.services.auth_service import verify_password, hash_password, generate_token
 from app.utils.response import success_response, error_response
 from app.middleware.auth import jwt_required
@@ -17,11 +17,14 @@ def login():
         return error_response("Email/Employee Code and password are required.", 400)
 
     # Allow login by email OR employee_code (case-insensitive)
+    ensure_sales_schema()
     sql = """
         SELECT u.id, u.email, u.password_hash, u.role, u.is_active,
-               e.id AS employee_id, e.employee_code, e.full_name, e.department, e.designation
+               e.id AS employee_id, e.employee_code, e.full_name, e.department, e.designation,
+               CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person
         FROM users u
         LEFT JOIN employees e ON u.id = e.user_id
+        LEFT JOIN sales_persons sp ON e.id = sp.employee_id
         WHERE LOWER(u.email) = LOWER(%s) OR LOWER(e.employee_code) = LOWER(%s)
         LIMIT 1
     """
@@ -31,9 +34,11 @@ def login():
     if not user and identifier.lower() in ('admin@sevenstarslogistics.com', 'admin@logistics.com', 'admin'):
         user = query_one("""
             SELECT u.id, u.email, u.password_hash, u.role, u.is_active,
-                   e.id AS employee_id, e.employee_code, e.full_name, e.department, e.designation
+                   e.id AS employee_id, e.employee_code, e.full_name, e.department, e.designation,
+                   CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person
             FROM users u
             LEFT JOIN employees e ON u.id = e.user_id
+            LEFT JOIN sales_persons sp ON e.id = sp.employee_id
             WHERE u.role = 'ADMIN'
             ORDER BY u.id ASC
             LIMIT 1
@@ -84,7 +89,8 @@ def login():
         'employee_code': user['employee_code'],
         'full_name': user['full_name'] or user['email'],
         'department': user['department'],
-        'designation': user['designation']
+        'designation': user['designation'],
+        'is_sales_person': bool(user.get('is_sales_person'))
     }
 
     return success_response(
@@ -179,7 +185,8 @@ def update_profile():
                 'role': g.user['role'],
                 'full_name': full_name or g.user.get('full_name'),
                 'employee_id': g.user.get('employee_id'),
-                'employee_code': g.user.get('employee_code')
+                'employee_code': g.user.get('employee_code'),
+                'is_sales_person': bool(g.user.get('is_sales_person'))
             }
         },
         message="Profile updated successfully."

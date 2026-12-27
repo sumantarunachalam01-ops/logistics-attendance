@@ -15,6 +15,30 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('logitrack_token') || null);
   const [loading, setLoading] = useState(false);
 
+  // Silently sync fresh user profile (e.g., additive Sales Person role updates) on mount
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    apiRequest('/auth/me', {}, 0)
+      .then((res) => {
+        if (!active || !res?.success || !res?.data?.user) return;
+        const freshUser = res.data.user;
+        setUser((prev) => {
+          const merged = { ...(prev || {}), ...freshUser };
+          try {
+            localStorage.setItem('logitrack_user', JSON.stringify(merged));
+          } catch (_) {}
+          return merged;
+        });
+      })
+      .catch(() => {
+        // Ignore transient offline/cold-start errors here; active requests handle retries/401
+      });
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
   const login = async (identifier, password) => {
     setLoading(true);
     try {

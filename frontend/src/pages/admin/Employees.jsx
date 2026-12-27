@@ -15,7 +15,9 @@ import {
   X,
   Shield,
   Phone,
-  Mail
+  Mail,
+  MoreVertical,
+  Briefcase
 } from 'lucide-react';
 
 export default function AdminEmployees() {
@@ -48,6 +50,72 @@ export default function AdminEmployees() {
   const [resetPassword, setResetPassword] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
+
+  // Three-dot action menu state (positioned fixed to avoid table overflow clipping)
+  const [openMenu, setOpenMenu] = useState(null); // { emp, top, right }
+  const [salesToggleLoadingId, setSalesToggleLoadingId] = useState(null);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const handleClose = () => setOpenMenu(null);
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setOpenMenu(null);
+    };
+    window.addEventListener('click', handleClose);
+    window.addEventListener('scroll', handleClose, true);
+    window.addEventListener('resize', handleClose);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('click', handleClose);
+      window.removeEventListener('scroll', handleClose, true);
+      window.removeEventListener('resize', handleClose);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [openMenu]);
+
+  const handleOpenRowMenu = (e, emp) => {
+    e.stopPropagation();
+    if (openMenu?.emp?.id === emp.id) {
+      setOpenMenu(null);
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const menuHeight = 110;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const top = spaceBelow < menuHeight ? Math.max(8, rect.top - menuHeight - 6) : rect.bottom + 6;
+    const right = Math.max(12, window.innerWidth - rect.right);
+    setOpenMenu({ emp, top, right });
+  };
+
+  const handleToggleSalesRole = async (emp) => {
+    setOpenMenu(null);
+    setSalesToggleLoadingId(emp.id);
+    setMsg({ type: '', text: '' });
+    try {
+      const nextState = !emp.is_sales_person;
+      const res = await apiRequest(`/employees/${emp.id}/sales-role`, {
+        method: 'PUT',
+        body: JSON.stringify({ is_sales_person: nextState })
+      });
+      if (res.success) {
+        setEmployees(prev =>
+          prev.map(item =>
+            item.id === emp.id ? { ...item, is_sales_person: nextState } : item
+          )
+        );
+        setMsg({
+          type: 'success',
+          text: res.message || (nextState
+            ? `${emp.full_name} marked as Sales Person.`
+            : `Sales Person role removed from ${emp.full_name}.`)
+        });
+      }
+    } catch (err) {
+      setMsg({ type: 'error', text: err.message || 'Failed to update Sales Person role.' });
+    } finally {
+      setSalesToggleLoadingId(null);
+    }
+  };
 
   const fetchEmployees = async () => {
     try {
@@ -342,7 +410,27 @@ export default function AdminEmployees() {
 
                       {/* Name */}
                       <td style={{ padding: '16px 20px', fontWeight: 600, color: '#f8fafc' }}>
-                        {emp.full_name}
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                          <span>{emp.full_name}</span>
+                          {emp.is_sales_person && (
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '0.68rem',
+                              fontWeight: 700,
+                              textTransform: 'uppercase',
+                              letterSpacing: '0.04em',
+                              padding: '2px 7px',
+                              borderRadius: '9999px',
+                              background: 'rgba(14, 165, 233, 0.15)',
+                              color: '#38bdf8',
+                              border: '1px solid rgba(56, 189, 248, 0.35)'
+                            }}>
+                              <Briefcase size={10} /> Sales
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       {/* Phone */}
@@ -443,6 +531,30 @@ export default function AdminEmployees() {
                               <Trash2 size={13} /> Delete
                             </button>
                           )}
+
+                          {/* Three-dot (⋮) Menu for additional options (Sales Person role) */}
+                          <button
+                            type="button"
+                            onClick={(e) => handleOpenRowMenu(e, emp)}
+                            disabled={salesToggleLoadingId === emp.id}
+                            title="More options"
+                            aria-label={`More options for ${emp.full_name}`}
+                            style={{
+                              background: openMenu?.emp?.id === emp.id ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255, 255, 255, 0.06)',
+                              border: `1px solid ${openMenu?.emp?.id === emp.id ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.12)'}`,
+                              color: openMenu?.emp?.id === emp.id ? '#38bdf8' : '#cbd5e1',
+                              width: '30px',
+                              height: '30px',
+                              borderRadius: '8px',
+                              cursor: salesToggleLoadingId === emp.id ? 'wait' : 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              transition: 'all 0.15s ease'
+                            }}
+                          >
+                            <MoreVertical size={15} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -950,6 +1062,74 @@ export default function AdminEmployees() {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* FIXED THREE-DOT DROPDOWN MENU */}
+      {openMenu && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'fixed',
+            top: `${openMenu.top}px`,
+            right: `${openMenu.right}px`,
+            zIndex: 10000,
+            minWidth: '230px',
+            background: '#0f172a',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+            borderRadius: '12px',
+            boxShadow: '0 18px 36px rgba(0, 0, 0, 0.65)',
+            padding: '6px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px'
+          }}
+        >
+          <div style={{
+            padding: '6px 10px',
+            fontSize: '0.72rem',
+            color: '#64748b',
+            fontWeight: 600,
+            borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+            marginBottom: '2px'
+          }}>
+            {openMenu.emp.full_name} ({openMenu.emp.employee_code})
+          </div>
+          <button
+            type="button"
+            onClick={() => handleToggleSalesRole(openMenu.emp)}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '9px',
+              padding: '9px 10px',
+              borderRadius: '8px',
+              background: openMenu.emp.is_sales_person ? 'rgba(239, 68, 68, 0.1)' : 'rgba(14, 165, 233, 0.1)',
+              border: 'none',
+              color: openMenu.emp.is_sales_person ? '#f87171' : '#38bdf8',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              textAlign: 'left',
+              transition: 'background 0.15s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = openMenu.emp.is_sales_person
+                ? 'rgba(239, 68, 68, 0.2)'
+                : 'rgba(14, 165, 233, 0.2)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = openMenu.emp.is_sales_person
+                ? 'rgba(239, 68, 68, 0.1)'
+                : 'rgba(14, 165, 233, 0.1)';
+            }}
+          >
+            <Briefcase size={15} />
+            <span>
+              {openMenu.emp.is_sales_person ? 'Remove Sales Person Role' : 'Mark as Sales Person'}
+            </span>
+          </button>
         </div>
       )}
     </div>

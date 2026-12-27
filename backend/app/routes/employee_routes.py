@@ -1,5 +1,5 @@
 from flask import Blueprint, request, g
-from app.db import get_db_cursor, query_one, query_all, execute
+from app.db import get_db_cursor, query_one, query_all, execute, ensure_sales_schema
 from app.services.auth_service import hash_password
 from app.utils.response import success_response, error_response
 from app.middleware.auth import role_required
@@ -11,6 +11,7 @@ employee_bp = Blueprint('employees', __name__, url_prefix='/api/employees')
 @role_required(['ADMIN'])
 def list_employees():
     """List all employees with search and status filters."""
+    ensure_sales_schema()
     search = request.args.get('search', '').strip()
     status = request.args.get('status', '').strip()
 
@@ -25,10 +26,12 @@ def list_employees():
             TIME_FORMAT(a.check_out_time, '%%h:%%i %%p') AS today_check_out,
             TIME_FORMAT(a.ot_check_in_time, '%%h:%%i %%p') AS today_ot_check_in,
             TIME_FORMAT(a.ot_check_out_time, '%%h:%%i %%p') AS today_ot_check_out,
-            a.ot_status AS today_ot_status
+            a.ot_status AS today_ot_status,
+            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person
         FROM employees e
         JOIN users u ON e.user_id = u.id
         LEFT JOIN attendance a ON e.id = a.employee_id AND a.attendance_date = CURDATE()
+        LEFT JOIN sales_persons sp ON e.id = sp.employee_id
         WHERE 1=1
     """
     params = []
@@ -45,6 +48,8 @@ def list_employees():
     sql += " ORDER BY e.id ASC"
 
     employees = query_all(sql, params) or []
+    for emp in employees:
+        emp['is_sales_person'] = bool(emp.get('is_sales_person'))
     return success_response(data={'employees': employees, 'total': len(employees)}, message="Employees list retrieved.")
 
 
@@ -123,19 +128,23 @@ def create_employee():
 @role_required(['ADMIN'])
 def get_employee(emp_id):
     """Retrieve single employee profile details."""
+    ensure_sales_schema()
     sql = """
         SELECT
             e.id, e.employee_code, e.full_name, e.phone, e.email,
             e.department, e.designation, e.joining_date, e.employment_type,
             e.status, e.user_id,
-            u.role, u.is_active AS user_active
+            u.role, u.is_active AS user_active,
+            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person
         FROM employees e
         JOIN users u ON e.user_id = u.id
+        LEFT JOIN sales_persons sp ON e.id = sp.employee_id
         WHERE e.id = %s
     """
     employee = query_one(sql, (emp_id,))
     if not employee:
         return error_response("Employee not found.", 404)
+    employee['is_sales_person'] = bool(employee.get('is_sales_person'))
 
     return success_response(data={'employee': employee}, message="Employee details retrieved.")
 
@@ -192,6 +201,66 @@ def update_employee(emp_id):
     )
 
     return success_response(message="Employee details updated successfully.")
+
+
+@employee_bp.route('/<int:emp_id>/sales-role', methods=['PUT'])
+@role_required(['ADMIN'])
+def toggle_sales_person_role(emp_id):
+    """
+    Admin assigns or removes the additive Sales Person role for an employee.
+    Does NOT modify the employee's existing role, designation, department, or attendance data.
+    """
+    ensure_sales_schema()
+    emp = query_one(
+        """
+        SELECT e.id, e.full_name, e.employee_code, u.role
+        FROM employees e
+        JOIN users u ON e.user_id = u.id
+        WHERE e.id = %s
+        """,
+        (emp_id,)
+    )
+    if not emp:
+        return error_response("Employee not found.", 404)
+
+    current = query_one("SELECT id FROM sales_persons WHERE employee_id = %s", (emp_id,))
+    currently_sales = current is not None
+
+    data = request.get_json(silent=True) or {}
+    if 'is_sales_person' in data and isinstance(data['is_sales_person'], bool):
+        target_sales = data['is_sales_person']
+    else:
+        target_sales = not currently_sales
+
+    if target_sales:
+        execute(
+            "INSERT IGNORE INTO sales_persons (employee_id, assigned_by) VALUES (%s, %s)",
+            (emp_id, g.user.get('id'))
+        )
+        action = 'SALES_ROLE_ASSIGNED'
+        message = f"{emp['full_name']} has been marked as a Sales Person."
+    else:
+        execute("DELETE FROM sales_persons WHERE employee_id = %s", (emp_id,))
+        action = 'SALES_ROLE_REMOVED'
+        message = f"Sales Person role removed from {emp['full_name']}."
+
+    log_audit(
+        user_id=g.user['id'],
+        action=action,
+        entity_type='EMPLOYEE',
+        entity_id=emp_id,
+        description=f"{action} for {emp['full_name']} ({emp['employee_code']})"
+    )
+
+    return success_response(
+        data={
+            'employee_id': emp_id,
+            'employee_code': emp['employee_code'],
+            'full_name': emp['full_name'],
+            'is_sales_person': target_sales
+        },
+        message=message
+    )
 
 
 @employee_bp.route('/<int:emp_id>/toggle-status', methods=['PUT'])

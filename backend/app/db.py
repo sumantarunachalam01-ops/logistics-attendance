@@ -192,6 +192,7 @@ def execute(sql, params=None):
 # Guard flags to ensure schema checks execute only ONCE at startup per process
 _overtime_schema_initialized = False
 _selfie_schema_initialized = False
+_sales_schema_initialized = False
 
 
 def ensure_selfie_table():
@@ -286,3 +287,56 @@ def ensure_overtime_schema():
         _overtime_schema_initialized = True
     except Exception as e:
         logger.warning(f"Overtime schema check warning: {e}")
+
+
+def ensure_sales_schema():
+    """
+    Safely and non-destructively ensures that sales employee tracking tables
+    (sales_persons and sales_checkins) exist in the MySQL database.
+    Does NOT alter, update, migrate, or delete any existing tables or records.
+    Cached so it only runs once per worker lifecycle.
+    """
+    global _sales_schema_initialized
+    if _sales_schema_initialized:
+        return
+
+    try:
+        # 1. Relational role assignment table (links to existing employees.id without altering employees table)
+        execute("""
+            CREATE TABLE IF NOT EXISTS sales_persons (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                employee_id INT NOT NULL UNIQUE,
+                assigned_by INT NULL,
+                assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                CONSTRAINT fk_sales_persons_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
+                INDEX idx_sales_persons_emp (employee_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        """)
+
+        # 2. Separate sales check-ins table linked to existing employees.id
+        execute("""
+            CREATE TABLE IF NOT EXISTS sales_checkins (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                employee_id INT NOT NULL,
+                check_in_date DATE NOT NULL,
+                check_in_time DATETIME NOT NULL,
+                latitude DECIMAL(10, 7) NOT NULL,
+                longitude DECIMAL(10, 7) NOT NULL,
+                accuracy DECIMAL(8, 2) NULL,
+                photo_filename VARCHAR(255) NULL,
+                location_note VARCHAR(255) NULL,
+                remarks TEXT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                CONSTRAINT fk_sales_checkins_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
+                INDEX idx_sales_checkins_emp_date (employee_id, check_in_date),
+                INDEX idx_sales_checkins_date (check_in_date),
+                INDEX idx_sales_checkins_photo (photo_filename)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        """)
+
+        # Reuse existing persistent image storage table
+        ensure_selfie_table()
+
+        _sales_schema_initialized = True
+    except Exception as e:
+        logger.warning(f"Sales schema check warning: {e}")

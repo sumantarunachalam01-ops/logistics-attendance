@@ -12,8 +12,9 @@ def create_app():
 
     # Ensure database schema is migrated safely and non-destructively
     try:
-        from app.db import ensure_overtime_schema
+        from app.db import ensure_overtime_schema, ensure_sales_schema
         ensure_overtime_schema()
+        ensure_sales_schema()
     except Exception as e:
         app.logger.warning(f"Auto-schema check deferred: {e}")
 
@@ -32,6 +33,7 @@ def create_app():
     from app.routes.employee_routes import employee_bp
     from app.routes.report_routes import report_bp
     from app.routes.settings_routes import settings_bp
+    from app.routes.sales_routes import sales_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
@@ -39,6 +41,7 @@ def create_app():
     app.register_blueprint(employee_bp)
     app.register_blueprint(report_bp)
     app.register_blueprint(settings_bp)
+    app.register_blueprint(sales_bp)
 
     # Global Error Handlers
     @app.errorhandler(404)

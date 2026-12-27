@@ -10,17 +10,20 @@ import {
   Home,
   User,
   LogOut,
-  X
+  X,
+  Briefcase
 } from 'lucide-react';
 
 export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
   const { user, logout } = useAuth();
   const isAdmin = user?.role === 'ADMIN';
+  const isSalesPerson = Boolean(user?.is_sales_person);
 
   const adminLinks = [
     { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { to: '/admin/employees', icon: Users, label: 'Employees' },
     { to: '/admin/attendance', icon: CalendarCheck, label: 'Attendance' },
+    { to: '/admin/sales', icon: Briefcase, label: 'Sales' },
     { to: '/admin/reports', icon: FileSpreadsheet, label: 'Monthly Reports' },
     { to: '/admin/settings', icon: Settings, label: 'Settings' },
   ];
@@ -28,6 +31,7 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
   const staffLinks = [
     { to: '/staff/dashboard', icon: Home, label: 'Home' },
     { to: '/staff/attendance', icon: CalendarCheck, label: 'My Attendance' },
+    ...(isSalesPerson ? [{ to: '/staff/sales', icon: Briefcase, label: 'Sales' }] : []),
     { to: '/staff/profile', icon: User, label: 'Profile' },
   ];
 

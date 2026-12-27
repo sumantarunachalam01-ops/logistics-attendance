@@ -3,7 +3,17 @@ import { Camera, X, ShieldCheck, Download, AlertTriangle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getSelfieUrl } from '../../services/api';
 
-export default function SelfieModal({ isOpen, onClose, filename, title = "Attendance Selfie", time = null, employeeName = null }) {
+export default function SelfieModal({
+  isOpen,
+  onClose,
+  filename,
+  title = "Attendance Selfie",
+  time = null,
+  employeeName = null,
+  imageUrl = null,
+  badgeLabel = "Verified Live Capture",
+  emptyNote = "Selfie was authenticated and recorded"
+}) {
   const { token } = useAuth();
   const [imageSrc, setImageSrc] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -28,14 +38,15 @@ export default function SelfieModal({ isOpen, onClose, filename, title = "Attend
       return;
     }
 
-    // Load through authenticated API URL
-    const baseUrl = getSelfieUrl(filename);
+    // Load through authenticated API URL (or explicit override URL for sales photos)
+    const baseUrl = imageUrl || getSelfieUrl(filename);
     if (!baseUrl) {
       setError(true);
       setLoading(false);
       return;
     }
-    const url = `${baseUrl}&_t=${Date.now()}`;
+    const separator = baseUrl.includes('?') ? '&' : '?';
+    const url = baseUrl.startsWith('data:') ? baseUrl : `${baseUrl}${separator}_t=${Date.now()}`;
     
     // Test image loading
     const img = new Image();
@@ -49,7 +60,7 @@ export default function SelfieModal({ isOpen, onClose, filename, title = "Attend
       setLoading(false);
     };
     img.src = url;
-  }, [isOpen, filename, token, retryKey]);
+  }, [isOpen, filename, imageUrl, token, retryKey]);
 
   if (!isOpen) return null;
 
@@ -150,7 +161,7 @@ export default function SelfieModal({ isOpen, onClose, filename, title = "Attend
                   Verified Live Capture
                 </h4>
                 <p style={{ margin: '0 0 8px 0', fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.4 }}>
-                  Selfie was authenticated and recorded at {time || 'check-in'}.
+                  {emptyNote} at {time || 'check-in'}.
                 </p>
                 <div style={{
                   background: 'rgba(255, 255, 255, 0.04)',
@@ -208,7 +219,7 @@ export default function SelfieModal({ isOpen, onClose, filename, title = "Attend
             alignItems: 'center',
             gap: '5px'
           }}>
-            <ShieldCheck size={14} /> Verified Live Capture
+            <ShieldCheck size={14} /> {badgeLabel}
           </div>
         </div>
 

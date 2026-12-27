@@ -126,7 +126,23 @@ export default function StaffProfile() {
           </div>
           <div>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Role</div>
-            <div style={{ fontWeight: 600, color: '#34d399' }}>{user?.role}</div>
+            <div style={{ fontWeight: 600, color: '#34d399', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <span>{user?.role}</span>
+              {user?.is_sales_person && (
+                <span style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  padding: '2px 7px',
+                  borderRadius: '9999px',
+                  background: 'rgba(14, 165, 233, 0.15)',
+                  color: '#38bdf8',
+                  border: '1px solid rgba(56, 189, 248, 0.35)'
+                }}>
+                  Sales Person
+                </span>
+              )}
+            </div>
           </div>
           <div>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Department</div>

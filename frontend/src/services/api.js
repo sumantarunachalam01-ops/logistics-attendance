@@ -14,6 +14,13 @@ export function getSelfieUrl(filename) {
   return `${API_BASE}/attendance/selfie/${filename}?token=${token}`;
 }
 
+export function getSalesPhotoUrl(filename) {
+  if (!filename) return null;
+  if (filename.startsWith('data:') || filename.startsWith('http')) return filename;
+  const token = localStorage.getItem('logitrack_token') || '';
+  return `${API_BASE}/sales/photo/${filename}?token=${token}`;
+}
+
 let activeSlowRequests = 0;
 
 function notifyWarming(isWarming) {

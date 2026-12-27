@@ -8,22 +8,26 @@ import {
   LayoutDashboard,
   Users,
   FileSpreadsheet,
-  Settings
+  Settings,
+  Briefcase
 } from 'lucide-react';
 
 export default function BottomNav() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'ADMIN';
+  const isSalesPerson = Boolean(user?.is_sales_person);
 
   const staffItems = [
     { to: '/staff/dashboard', icon: Home, label: 'Home' },
     { to: '/staff/attendance', icon: CalendarCheck, label: 'Attendance' },
+    ...(isSalesPerson ? [{ to: '/staff/sales', icon: Briefcase, label: 'Sales' }] : []),
     { to: '/staff/profile', icon: User, label: 'Profile' },
   ];
 
   const adminItems = [
     { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-    { to: '/admin/attendance', icon: CalendarCheck, label: 'Attendance' },
+    { to: '/admin/attendance', icon: CalendarCheck, label: 'Attend.' },
+    { to: '/admin/sales', icon: Briefcase, label: 'Sales' },
     { to: '/admin/employees', icon: Users, label: 'Staff' },
     { to: '/admin/reports', icon: FileSpreadsheet, label: 'Reports' },
     { to: '/admin/settings', icon: Settings, label: 'Settings' },
@@ -64,13 +68,13 @@ export default function BottomNav() {
               gap: '3px',
               color: isActive ? '#38bdf8' : '#94a3b8',
               textDecoration: 'none',
-              padding: '5px 8px',
+              padding: '5px 4px',
               borderRadius: '10px',
               background: isActive ? 'rgba(56, 189, 248, 0.12)' : 'transparent',
-              fontSize: '0.7rem',
+              fontSize: '0.68rem',
               fontWeight: isActive ? 600 : 500,
               transition: 'all 0.15s ease',
-              minWidth: '54px'
+              minWidth: '48px'
             })}
           >
             <Icon size={18} />

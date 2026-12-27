@@ -5,11 +5,13 @@ import Login from './pages/Login';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminEmployees from './pages/admin/Employees';
 import AdminAttendance from './pages/admin/Attendance';
+import AdminSales from './pages/admin/Sales';
 import AdminReports from './pages/admin/Reports';
 import AdminSettings from './pages/admin/Settings';
 
 import StaffDashboard from './pages/staff/Dashboard';
 import StaffAttendance from './pages/staff/Attendance';
+import StaffSales from './pages/staff/Sales';
 import StaffProfile from './pages/staff/Profile';
 
 import Navbar from './components/common/Navbar';
@@ -17,7 +19,7 @@ import Sidebar from './components/common/Sidebar';
 import BottomNav from './components/common/BottomNav';
 
 // Protected Route Component for Role Enforcement
-function ProtectedRoute({ children, allowedRoles }) {
+function ProtectedRoute({ children, allowedRoles, requireSalesPerson = false }) {
   const { user, isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {
@@ -30,6 +32,10 @@ function ProtectedRoute({ children, allowedRoles }) {
     } else {
       return <Navigate to="/staff/dashboard" replace />;
     }
+  }
+
+  if (requireSalesPerson && !user?.is_sales_person) {
+    return <Navigate to="/staff/dashboard" replace />;
   }
 
   return children;
@@ -169,6 +175,16 @@ export default function App() {
             }
           />
           <Route
+            path="/admin/sales"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminLayout>
+                  <AdminSales />
+                </AdminLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/admin/reports"
             element={
               <ProtectedRoute allowedRoles={['ADMIN']}>
@@ -207,6 +223,16 @@ export default function App() {
               <ProtectedRoute allowedRoles={['STAFF']}>
                 <StaffLayout>
                   <StaffAttendance />
+                </StaffLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/staff/sales"
+            element={
+              <ProtectedRoute allowedRoles={['STAFF']} requireSalesPerson={true}>
+                <StaffLayout>
+                  <StaffSales />
                 </StaffLayout>
               </ProtectedRoute>
             }

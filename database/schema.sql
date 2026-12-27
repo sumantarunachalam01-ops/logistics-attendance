@@ -137,4 +137,33 @@ CREATE TABLE IF NOT EXISTS selfie_storage (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 7. SALES PERSON ROLE ASSIGNMENT TABLE (ADDITIVE, BACKWARD-COMPATIBLE)
+CREATE TABLE IF NOT EXISTS sales_persons (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    employee_id INT NOT NULL UNIQUE,
+    assigned_by INT NULL,
+    assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_sales_persons_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
+    INDEX idx_sales_persons_emp (employee_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 8. SALES CHECK-INS TABLE (SEPARATE FROM REGULAR ATTENDANCE)
+CREATE TABLE IF NOT EXISTS sales_checkins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    employee_id INT NOT NULL,
+    check_in_date DATE NOT NULL,
+    check_in_time DATETIME NOT NULL,
+    latitude DECIMAL(10, 7) NOT NULL,
+    longitude DECIMAL(10, 7) NOT NULL,
+    accuracy DECIMAL(8, 2) NULL,
+    photo_filename VARCHAR(255) NULL,
+    location_note VARCHAR(255) NULL,
+    remarks TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_sales_checkins_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
+    INDEX idx_sales_checkins_emp_date (employee_id, check_in_date),
+    INDEX idx_sales_checkins_date (check_in_date),
+    INDEX idx_sales_checkins_photo (photo_filename)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
