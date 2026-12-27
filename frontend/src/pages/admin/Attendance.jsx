@@ -73,9 +73,6 @@ export default function AdminAttendance() {
         if (res.success && res.data) {
           const staffEmps = res.data.employees.filter(e => e.role === 'STAFF' || e.user_active);
           setEmployees(staffEmps);
-          if (!selectedEmpId && staffEmps.length > 0) {
-            setSelectedEmpId(staffEmps[0].id);
-          }
         }
       } catch (err) {
         console.error("Failed to load employees dropdown:", err);
@@ -88,6 +85,9 @@ export default function AdminAttendance() {
   useEffect(() => {
     if (urlEmpId) {
       setSelectedEmpId(parseInt(urlEmpId));
+    } else {
+      setSelectedEmpId(null);
+      setAttendanceData(null);
     }
   }, [urlEmpId]);
 
@@ -116,7 +116,14 @@ export default function AdminAttendance() {
   }, [selectedEmpId, selectedMonth]);
 
   const handleEmployeeChange = (e) => {
-    const id = parseInt(e.target.value);
+    const val = e.target.value;
+    if (!val) {
+      setSelectedEmpId(null);
+      setAttendanceData(null);
+      setSearchParams({});
+      return;
+    }
+    const id = parseInt(val);
     setSelectedEmpId(id);
     setSearchParams({ employee_id: id });
   };
@@ -223,7 +230,7 @@ export default function AdminAttendance() {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: '16px',
-        boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div>
           <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#00204a' }}>
@@ -253,6 +260,7 @@ export default function AdminAttendance() {
                 cursor: 'pointer'
               }}
             >
+              <option value="">Select Employee</option>
               {employees.map(emp => (
                 <option key={emp.id} value={emp.id}>
                   {emp.full_name} ({emp.employee_code})
@@ -286,7 +294,48 @@ export default function AdminAttendance() {
         </div>
       </div>
 
-      {/* Header Banner */}
+      {/* Empty Prompt when no employee is selected yet */}
+      {!selectedEmpId ? (
+        <div style={{
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderTop: '3px solid #0056b3',
+          borderRadius: '4px',
+          padding: '56px 24px',
+          textAlign: 'center',
+          boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '10px'
+        }}>
+          <div style={{
+            width: '48px',
+            height: '48px',
+            borderRadius: '4px',
+            background: '#f4f8fe',
+            border: '1px solid #cbd5e1',
+            color: '#0056b3',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: '4px'
+          }}>
+            <Users size={24} />
+          </div>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#00204a' }}>
+            Select an employee to view attendance
+          </h2>
+          <p style={{ margin: 0, fontSize: '0.88rem', color: '#4a5568', maxWidth: '420px' }}>
+            Choose an employee from the dropdown above to inspect their monthly attendance summary, GPS locations, and selfies for{' '}
+            <strong style={{ color: '#00204a' }}>
+              {monthOptions.find(o => o.value === selectedMonth)?.label || selectedMonth}
+            </strong>.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Header Banner */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
         <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#00204a' }}>
           {selectedEmpName} — {attendanceData?.summary?.month_formatted || monthOptions.find(o => o.value === selectedMonth)?.label || 'Current Month'}
@@ -397,7 +446,7 @@ export default function AdminAttendance() {
         border: '1px solid #e2e8f0',
         borderRadius: '4px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
+        boxShadow: '0 1px 3px 0 rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{
           padding: '18px 24px',
@@ -747,6 +796,8 @@ export default function AdminAttendance() {
           </table>
         </div>
       </div>
+        </>
+      )}
 
       {/* DETAILED ATTENDANCE VIEW MODAL (Section 12 Specification) */}
       {dayDetails && (
