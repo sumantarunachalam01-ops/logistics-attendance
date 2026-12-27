@@ -18,9 +18,6 @@ sales_bp = Blueprint('sales', __name__, url_prefix='/api/sales')
 
 MAX_PHOTO_BYTES = 10 * 1024 * 1024  # 10 MB upload cap before optimization
 MAX_IMAGE_DIMENSION = 1280
-RAPID_DUPLICATE_SECONDS = 30
-LOCATION_DUPLICATE_SECONDS = 300  # 5 minutes
-LOCATION_DUPLICATE_METERS = 50.0
 
 
 def get_kolkata_now():
@@ -218,45 +215,27 @@ def create_sales_checkin():
     today_str = now_ist.strftime('%Y-%m-%d')
     server_time_str = now_ist.strftime('%Y-%m-%d %H:%M:%S')
 
-    # Duplicate check-in prevention (checks employee's most recent visit)
-    recent = query_one(
+    # Ensure employee checks out of any currently open visit before starting the next one
+    open_visit = query_one(
         """
-        SELECT id, check_in_time, check_out_time, status, latitude, longitude
+        SELECT id, check_in_time
         FROM sales_checkins
-        WHERE employee_id = %s
+        WHERE employee_id = %s AND status = 'IN_PROGRESS' AND check_out_time IS NULL
         ORDER BY check_in_time DESC, id DESC
         LIMIT 1
         """,
         (employee_id,)
     )
-    if recent and recent.get('check_in_time'):
-        recent_dt = recent['check_in_time']
+    if open_visit and open_visit.get('check_in_time'):
+        recent_dt = open_visit['check_in_time']
         if isinstance(recent_dt, str):
             recent_dt = datetime.fromisoformat(recent_dt)
         if recent_dt.tzinfo is None:
             recent_dt = recent_dt.replace(tzinfo=ZoneInfo(Config.TIMEZONE))
-        elapsed_seconds = (now_ist - recent_dt).total_seconds()
-
-        if recent.get('status') == 'IN_PROGRESS' and not recent.get('check_out_time'):
-            return error_response(
-                f"You already have an active visit checked in at {recent_dt.strftime('%I:%M %p')}. Please check out with a photo to complete it before starting a new visit.",
-                409
-            )
-
-        if 0 <= elapsed_seconds < RAPID_DUPLICATE_SECONDS:
-            wait_s = max(1, int(RAPID_DUPLICATE_SECONDS - elapsed_seconds))
-            return error_response(
-                f"Duplicate check-in prevented. You already checked in just moments ago ({recent_dt.strftime('%I:%M:%S %p')}). Please wait {wait_s} seconds before checking in again.",
-                409
-            )
-
-        if 0 <= elapsed_seconds < LOCATION_DUPLICATE_SECONDS:
-            dist = haversine_meters(lat, lng, recent['latitude'], recent['longitude'])
-            if dist <= LOCATION_DUPLICATE_METERS:
-                return error_response(
-                    f"Duplicate check-in prevented. You already checked in at this same location at {recent_dt.strftime('%I:%M %p')}.",
-                    409
-                )
+        return error_response(
+            f"You already have an active visit checked in at {recent_dt.strftime('%I:%M %p')}. Please check out with a photo to complete it before starting a new visit.",
+            409
+        )
 
     # Process & save uploaded photo if provided
     photo_filename = None

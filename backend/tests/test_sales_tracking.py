@@ -151,33 +151,22 @@ class TestSalesTrackingModule(unittest.TestCase):
                 self.assertEqual(res.status_code, 400)
                 self.assertFalse(res.get_json()['success'])
 
-    def test_06_sales_checkin_prevents_duplicate_rapid_and_same_location(self):
-        now_ist = datetime.now(ZoneInfo(Config.TIMEZONE))
-        rapid_recent = {
-            'id': 10,
-            'check_in_time': (now_ist - timedelta(seconds=10)).replace(tzinfo=None),
-            'latitude': 13.0827,
-            'longitude': 80.2707
-        }
-        same_loc_recent = {
-            'id': 11,
-            'check_in_time': (now_ist - timedelta(seconds=120)).replace(tzinfo=None),
-            'latitude': 13.0827,
-            'longitude': 80.2707
-        }
+    def test_06_sales_checkin_allows_immediate_repeat_after_checkout(self):
+        captured_execs = []
 
+        def fake_execute(sql, params=None):
+            captured_execs.append((sql, params))
+            return {'lastrowid': 99, 'rowcount': 1}
+
+        # When no visit is IN_PROGRESS, immediate repeat check-in at the exact same location succeeds
         with patch.object(auth_mod, 'ensure_sales_schema', return_value=None), \
              patch.object(auth_mod, 'query_one', side_effect=self._mock_auth_lookup), \
-             patch.object(sales_routes, 'ensure_sales_schema', return_value=None):
-            with patch.object(sales_routes, 'query_one', return_value=rapid_recent):
-                res = self.client.post('/api/sales/check-in', json={'latitude': 13.09, 'longitude': 80.28}, headers=self._auth_header(self.sales_token))
-                self.assertEqual(res.status_code, 409)
-                self.assertIn('Duplicate check-in', res.get_json()['message'])
-
-            with patch.object(sales_routes, 'query_one', return_value=same_loc_recent):
-                res = self.client.post('/api/sales/check-in', json={'latitude': 13.08271, 'longitude': 80.27071}, headers=self._auth_header(self.sales_token))
-                self.assertEqual(res.status_code, 409)
-                self.assertIn('same location', res.get_json()['message'])
+             patch.object(sales_routes, 'ensure_sales_schema', return_value=None), \
+             patch.object(sales_routes, 'query_one', return_value=None), \
+             patch.object(sales_routes, 'execute', side_effect=fake_execute):
+            res = self.client.post('/api/sales/check-in', json={'latitude': 13.0827, 'longitude': 80.2707}, headers=self._auth_header(self.sales_token))
+            self.assertEqual(res.status_code, 201)
+            self.assertEqual(res.get_json()['data']['status'], 'IN_PROGRESS')
 
     def test_07_sales_checkin_saves_photo_and_record(self):
         raw_jpeg = make_test_jpeg_bytes()
