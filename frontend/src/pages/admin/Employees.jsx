@@ -254,10 +254,10 @@ export default function AdminEmployees() {
       {/* Top Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc' }}>
+          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a' }}>
             Employees
           </h1>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: '#94a3b8' }}>
+          <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
             Manage staff profiles, active status, credentials, and records
           </p>
         </div>
@@ -265,7 +265,7 @@ export default function AdminEmployees() {
         <button
           onClick={() => { setMsg({ type: '', text: '' }); setAddModalOpen(true); }}
           style={{
-            background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+            background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
             color: '#ffffff',
             border: 'none',
             borderRadius: '12px',
@@ -276,7 +276,7 @@ export default function AdminEmployees() {
             alignItems: 'center',
             gap: '8px',
             cursor: 'pointer',
-            boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)'
+            boxShadow: '0 4px 14px rgba(11, 31, 58, 0.28)'
           }}
         >
           <UserPlus size={18} /> Add Employee
@@ -286,7 +286,7 @@ export default function AdminEmployees() {
       {/* Alert Messages */}
       {msg.text && (
         <div style={{
-          background: msg.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+          background: msg.type === 'success' ? '#ecfdf5' : '#fef2f2',
           border: `1px solid ${msg.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
           borderRadius: '12px',
           padding: '12px 16px',
@@ -308,8 +308,8 @@ export default function AdminEmployees() {
 
       {/* Filter Row */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '16px',
         padding: '16px 20px',
         display: 'flex',
@@ -330,9 +330,9 @@ export default function AdminEmployees() {
                 width: '100%',
                 padding: '9px 12px 9px 36px',
                 borderRadius: '10px',
-                background: 'rgba(20, 30, 52, 0.86)',
-                border: '1px solid rgba(148, 163, 184, 0.16)',
-                color: '#f8fafc',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0b1f3a',
                 fontSize: '0.88rem'
               }}
             />
@@ -342,9 +342,9 @@ export default function AdminEmployees() {
             style={{
               padding: '9px 16px',
               borderRadius: '10px',
-              background: 'rgba(20, 30, 52, 0.86)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#f1f5f9',
+              background: '#f8fafc',
+              border: '1px solid #cbd5e1',
+              color: '#0f172a',
               fontSize: '0.85rem',
               fontWeight: 600,
               cursor: 'pointer'
@@ -357,35 +357,35 @@ export default function AdminEmployees() {
 
       {/* Employees Table */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
       }}>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
             <thead>
-              <tr style={{ background: 'rgba(8, 13, 25, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Employee ID</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Name</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Phone</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Email</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Department</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Designation</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Actions</th>
+              <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Employee ID</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Name</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Phone</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Email</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Department</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Designation</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600, textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#475569' }}>
                     Loading employee roster...
                   </td>
                 </tr>
               ) : employees.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#475569' }}>
                     No employees matching criteria.
                   </td>
                 </tr>
@@ -397,19 +397,19 @@ export default function AdminEmployees() {
                     <tr
                       key={emp.id}
                       style={{
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                        borderBottom: '1px solid #f1f5f9',
                         transition: 'background 0.15s ease'
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)'}
+                      onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'}
                       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     >
                       {/* Employee ID */}
-                      <td style={{ padding: '16px 20px', fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#38bdf8' }}>
+                      <td style={{ padding: '16px 20px', fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#0f294d' }}>
                         {emp.employee_code}
                       </td>
 
                       {/* Name */}
-                      <td style={{ padding: '16px 20px', fontWeight: 600, color: '#f8fafc' }}>
+                      <td style={{ padding: '16px 20px', fontWeight: 600, color: '#0b1f3a' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                           <span>{emp.full_name}</span>
                           {emp.is_sales_person && (
@@ -423,9 +423,9 @@ export default function AdminEmployees() {
                               letterSpacing: '0.04em',
                               padding: '2px 7px',
                               borderRadius: '9999px',
-                              background: 'rgba(14, 165, 233, 0.15)',
-                              color: '#38bdf8',
-                              border: '1px solid rgba(56, 189, 248, 0.35)'
+                              background: 'rgba(212, 160, 23, 0.16)',
+                              color: '#0f294d',
+                              border: '1px solid rgba(212, 160, 23, 0.45)'
                             }}>
                               <Briefcase size={10} /> Sales
                             </span>
@@ -434,22 +434,22 @@ export default function AdminEmployees() {
                       </td>
 
                       {/* Phone */}
-                      <td style={{ padding: '16px 20px', color: '#94a3b8', fontSize: '0.85rem' }}>
+                      <td style={{ padding: '16px 20px', color: '#475569', fontSize: '0.85rem' }}>
                         {emp.phone || '—'}
                       </td>
 
                       {/* Email */}
-                      <td style={{ padding: '16px 20px', color: '#cbd5e1' }}>
+                      <td style={{ padding: '16px 20px', color: '#334155' }}>
                         {emp.email}
                       </td>
 
                       {/* Department */}
-                      <td style={{ padding: '16px 20px', color: '#94a3b8' }}>
+                      <td style={{ padding: '16px 20px', color: '#475569' }}>
                         {emp.department}
                       </td>
 
                       {/* Designation */}
-                      <td style={{ padding: '16px 20px', color: '#94a3b8' }}>
+                      <td style={{ padding: '16px 20px', color: '#475569' }}>
                         {emp.designation}
                       </td>
 
@@ -460,9 +460,9 @@ export default function AdminEmployees() {
                             onClick={() => { setSelectedEmp(emp); setEditModalOpen(true); }}
                             title="Edit Employee"
                             style={{
-                              background: 'rgba(255, 255, 255, 0.08)',
-                              border: '1px solid rgba(255, 255, 255, 0.12)',
-                              color: '#cbd5e1',
+                              background: '#f1f5f9',
+                              border: '1px solid #cbd5e1',
+                              color: '#334155',
                               padding: '6px 10px',
                               borderRadius: '8px',
                               cursor: 'pointer',
@@ -480,9 +480,9 @@ export default function AdminEmployees() {
                             onClick={() => { setSelectedEmp(emp); setResetPassword(''); setPasswordModalOpen(true); }}
                             title="Reset Password"
                             style={{
-                              background: 'rgba(56, 189, 248, 0.1)',
-                              border: '1px solid rgba(56, 189, 248, 0.25)',
-                              color: '#38bdf8',
+                              background: 'rgba(15, 41, 77, 0.06)',
+                              border: '1px solid rgba(15, 41, 77, 0.22)',
+                              color: '#0f294d',
                               padding: '6px 10px',
                               borderRadius: '8px',
                               cursor: 'pointer',
@@ -506,9 +506,9 @@ export default function AdminEmployees() {
                               onClick={() => { setEmpToDelete(emp); setDeleteModalOpen(true); }}
                               title="Delete Employee Permanently"
                               style={{
-                                background: 'rgba(239, 68, 68, 0.15)',
+                                background: '#fef2f2',
                                 border: '1px solid rgba(239, 68, 68, 0.35)',
-                                color: '#f87171',
+                                color: '#b91c1c',
                                 padding: '6px 12px',
                                 borderRadius: '8px',
                                 cursor: 'pointer',
@@ -524,7 +524,7 @@ export default function AdminEmployees() {
                                 e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.6)';
                               }}
                               onMouseLeave={(e) => {
-                                e.currentTarget.style.background = 'rgba(239, 68, 68, 0.15)';
+                                e.currentTarget.style.background = '#fef2f2';
                                 e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.35)';
                               }}
                             >
@@ -540,8 +540,8 @@ export default function AdminEmployees() {
                             title="More options"
                             aria-label={`More options for ${emp.full_name}`}
                             style={{
-                              background: openMenu?.emp?.id === emp.id ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255, 255, 255, 0.06)',
-                              border: `1px solid ${openMenu?.emp?.id === emp.id ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.12)'}`,
+                              background: openMenu?.emp?.id === emp.id ? 'rgba(56, 189, 248, 0.16)' : '#e2e8f0',
+                              border: `1px solid ${openMenu?.emp?.id === emp.id ? 'rgba(56, 189, 248, 0.45)' : '#cbd5e1'}`,
                               color: openMenu?.emp?.id === emp.id ? '#38bdf8' : '#cbd5e1',
                               width: '30px',
                               height: '30px',
@@ -575,34 +575,34 @@ export default function AdminEmployees() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          backgroundColor: 'rgba(11, 31, 58, 0.52)',
           backdropFilter: 'blur(8px)',
           padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
             borderRadius: '20px',
             width: '100%',
             maxWidth: '520px',
             overflow: 'hidden',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+            boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             <div style={{
               padding: '18px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid #cbd5e1',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between'
             }}>
-              <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#0b1f3a' }}>
                 Add New Staff Member
               </h2>
               <button
                 onClick={() => setAddModalOpen(false)}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#475569', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -611,43 +611,43 @@ export default function AdminEmployees() {
             <form onSubmit={handleAddSubmit} style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Full Name *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Full Name *</label>
                   <input
                     type="text"
                     required
                     value={formData.full_name}
                     onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
                     placeholder="e.g. Ramesh Kumar"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Employee Code *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Employee Code *</label>
                   <input
                     type="text"
                     required
                     value={formData.employee_code}
                     onChange={(e) => setFormData({ ...formData, employee_code: e.target.value })}
                     placeholder="e.g. EMP-1006"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Email (Login Username) *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Email (Login Username) *</label>
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="staff@logistics.com"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Initial Password *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Initial Password *</label>
                   <input
                     type="password"
                     required
@@ -655,42 +655,42 @@ export default function AdminEmployees() {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder="Minimum 6 chars"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Phone Number</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Phone Number</label>
                   <input
                     type="text"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98400 XXXXX"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Department</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Department</label>
                   <input
                     type="text"
                     value={formData.department}
                     onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                     placeholder="Operations"
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Designation</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Designation</label>
                 <input
                   type="text"
                   value={formData.designation}
                   onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
                   placeholder="Field Executive"
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                 />
               </div>
 
@@ -698,14 +698,14 @@ export default function AdminEmployees() {
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  style={{ padding: '10px 16px', borderRadius: '8px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', cursor: 'pointer' }}
+                  style={{ padding: '10px 16px', borderRadius: '8px', background: 'transparent', border: '1px solid #cbd5e1', color: '#475569', cursor: 'pointer' }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  style={{ padding: '10px 20px', borderRadius: '8px', background: '#2563eb', border: 'none', color: '#ffffff', fontWeight: 600, cursor: actionLoading ? 'not-allowed' : 'pointer' }}
+                  style={{ padding: '10px 20px', borderRadius: '8px', background: '#0f294d', border: 'none', color: '#ffffff', fontWeight: 600, cursor: actionLoading ? 'not-allowed' : 'pointer' }}
                 >
                   {actionLoading ? 'Creating...' : 'Create Employee'}
                 </button>
@@ -724,34 +724,34 @@ export default function AdminEmployees() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          backgroundColor: 'rgba(11, 31, 58, 0.52)',
           backdropFilter: 'blur(8px)',
           padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
             borderRadius: '20px',
             width: '100%',
             maxWidth: '520px',
             overflow: 'hidden',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+            boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             <div style={{
               padding: '18px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid #cbd5e1',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between'
             }}>
-              <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#0b1f3a' }}>
                 Edit Employee ({selectedEmp.employee_code})
               </h2>
               <button
                 onClick={() => setEditModalOpen(false)}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#475569', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -759,55 +759,55 @@ export default function AdminEmployees() {
 
             <form onSubmit={handleEditSubmit} style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Full Name</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Full Name</label>
                 <input
                   type="text"
                   required
                   value={selectedEmp.full_name}
                   onChange={(e) => setSelectedEmp({ ...selectedEmp, full_name: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Phone</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Phone</label>
                   <input
                     type="text"
                     value={selectedEmp.phone || ''}
                     onChange={(e) => setSelectedEmp({ ...selectedEmp, phone: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Email</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Email</label>
                   <input
                     type="email"
                     required
                     value={selectedEmp.email}
                     onChange={(e) => setSelectedEmp({ ...selectedEmp, email: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Department</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Department</label>
                   <input
                     type="text"
                     value={selectedEmp.department}
                     onChange={(e) => setSelectedEmp({ ...selectedEmp, department: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>Designation</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Designation</label>
                   <input
                     type="text"
                     value={selectedEmp.designation}
                     onChange={(e) => setSelectedEmp({ ...selectedEmp, designation: e.target.value })}
-                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.88rem' }}
+                    style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.88rem' }}
                   />
                 </div>
               </div>
@@ -826,9 +826,9 @@ export default function AdminEmployees() {
                       style={{
                         padding: '9px 14px',
                         borderRadius: '8px',
-                        background: 'rgba(239, 68, 68, 0.12)',
+                        background: '#fef2f2',
                         border: '1px solid rgba(239, 68, 68, 0.3)',
-                        color: '#f87171',
+                        color: '#b91c1c',
                         fontSize: '0.84rem',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -840,7 +840,7 @@ export default function AdminEmployees() {
                         e.currentTarget.style.background = 'rgba(239, 68, 68, 0.22)';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'rgba(239, 68, 68, 0.12)';
+                        e.currentTarget.style.background = '#fef2f2';
                       }}
                     >
                       <Trash2 size={15} /> Delete Employee
@@ -852,14 +852,14 @@ export default function AdminEmployees() {
                   <button
                     type="button"
                     onClick={() => setEditModalOpen(false)}
-                    style={{ padding: '10px 16px', borderRadius: '8px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', cursor: 'pointer' }}
+                    style={{ padding: '10px 16px', borderRadius: '8px', background: 'transparent', border: '1px solid #cbd5e1', color: '#475569', cursor: 'pointer' }}
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={actionLoading}
-                    style={{ padding: '10px 20px', borderRadius: '8px', background: '#2563eb', border: 'none', color: '#ffffff', fontWeight: 600, cursor: actionLoading ? 'not-allowed' : 'pointer' }}
+                    style={{ padding: '10px 20px', borderRadius: '8px', background: '#0f294d', border: 'none', color: '#ffffff', fontWeight: 600, cursor: actionLoading ? 'not-allowed' : 'pointer' }}
                   >
                     {actionLoading ? 'Saving...' : 'Save Changes'}
                   </button>
@@ -879,34 +879,34 @@ export default function AdminEmployees() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          backgroundColor: 'rgba(11, 31, 58, 0.52)',
           backdropFilter: 'blur(8px)',
           padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
             borderRadius: '20px',
             width: '100%',
             maxWidth: '440px',
             overflow: 'hidden',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+            boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             <div style={{
               padding: '18px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid #cbd5e1',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between'
             }}>
-              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
                 Reset Password for {selectedEmp.full_name}
               </h2>
               <button
                 onClick={() => setPasswordModalOpen(false)}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#475569', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -914,7 +914,7 @@ export default function AdminEmployees() {
 
             <form onSubmit={handleResetPasswordSubmit} style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>New Password</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>New Password</label>
                 <input
                   type="password"
                   required
@@ -922,7 +922,7 @@ export default function AdminEmployees() {
                   value={resetPassword}
                   onChange={(e) => setResetPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'rgba(20, 30, 52, 0.86)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#f8fafc', fontSize: '0.9rem' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#0b1f3a', fontSize: '0.9rem' }}
                 />
               </div>
 
@@ -930,14 +930,14 @@ export default function AdminEmployees() {
                 <button
                   type="button"
                   onClick={() => setPasswordModalOpen(false)}
-                  style={{ padding: '10px 16px', borderRadius: '8px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', cursor: 'pointer' }}
+                  style={{ padding: '10px 16px', borderRadius: '8px', background: 'transparent', border: '1px solid #cbd5e1', color: '#475569', cursor: 'pointer' }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  style={{ padding: '10px 20px', borderRadius: '8px', background: '#2563eb', border: 'none', color: '#ffffff', fontWeight: 600, cursor: actionLoading ? 'not-allowed' : 'pointer' }}
+                  style={{ padding: '10px 20px', borderRadius: '8px', background: '#0f294d', border: 'none', color: '#ffffff', fontWeight: 600, cursor: actionLoading ? 'not-allowed' : 'pointer' }}
                 >
                   {actionLoading ? 'Updating...' : 'Set New Password'}
                 </button>
@@ -956,24 +956,24 @@ export default function AdminEmployees() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
+          backgroundColor: 'rgba(11, 31, 58, 0.55)',
           backdropFilter: 'blur(8px)',
           padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+            background: '#ffffff',
             border: '1px solid rgba(239, 68, 68, 0.3)',
             borderRadius: '20px',
             width: '100%',
             maxWidth: '460px',
             overflow: 'hidden',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
+            boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.3)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             <div style={{
               padding: '18px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              borderBottom: '1px solid #e2e8f0',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between'
@@ -984,36 +984,36 @@ export default function AdminEmployees() {
                   height: '36px',
                   borderRadius: '10px',
                   background: 'rgba(239, 68, 68, 0.2)',
-                  color: '#f87171',
+                  color: '#b91c1c',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}>
                   <AlertTriangle size={20} />
                 </div>
-                <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+                <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
                   Confirm Employee Deletion
                 </h2>
               </div>
               <button
                 onClick={() => { setDeleteModalOpen(false); setEmpToDelete(null); }}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#475569', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
             </div>
 
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <p style={{ margin: 0, fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.5 }}>
-                Are you sure you want to permanently delete <strong style={{ color: '#f8fafc' }}>{empToDelete.full_name}</strong> (<span style={{ fontFamily: 'var(--font-mono)', color: '#38bdf8' }}>{empToDelete.employee_code}</span>)?
+              <p style={{ margin: 0, fontSize: '0.92rem', color: '#334155', lineHeight: 1.5 }}>
+                Are you sure you want to permanently delete <strong style={{ color: '#0b1f3a' }}>{empToDelete.full_name}</strong> (<span style={{ fontFamily: 'var(--font-mono)', color: '#0f294d' }}>{empToDelete.employee_code}</span>)?
               </p>
 
               <div style={{
-                background: 'rgba(239, 68, 68, 0.1)',
+                background: '#fef2f2',
                 border: '1px solid rgba(239, 68, 68, 0.25)',
                 borderRadius: '12px',
                 padding: '12px 14px',
-                color: '#fca5a5',
+                color: '#b91c1c',
                 fontSize: '0.82rem',
                 lineHeight: 1.4
               }}>
@@ -1029,8 +1029,8 @@ export default function AdminEmployees() {
                     padding: '10px 18px',
                     borderRadius: '10px',
                     background: 'transparent',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    color: '#94a3b8',
+                    border: '1px solid #cbd5e1',
+                    color: '#475569',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
@@ -1075,10 +1075,10 @@ export default function AdminEmployees() {
             right: `${openMenu.right}px`,
             zIndex: 10000,
             minWidth: '230px',
-            background: 'rgba(8, 13, 25, 0.85)',
-            border: '1px solid rgba(255, 255, 255, 0.14)',
+            background: '#f8fafc',
+            border: '1px solid #cbd5e1',
             borderRadius: '12px',
-            boxShadow: '0 18px 36px rgba(0, 0, 0, 0.65)',
+            boxShadow: '0 16px 36px -8px rgba(11, 31, 58, 0.22)',
             padding: '6px',
             display: 'flex',
             flexDirection: 'column',
@@ -1090,7 +1090,7 @@ export default function AdminEmployees() {
             fontSize: '0.72rem',
             color: '#64748b',
             fontWeight: 600,
-            borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+            borderBottom: '1px solid #e2e8f0',
             marginBottom: '2px'
           }}>
             {openMenu.emp.full_name} ({openMenu.emp.employee_code})
@@ -1105,7 +1105,7 @@ export default function AdminEmployees() {
               gap: '9px',
               padding: '9px 10px',
               borderRadius: '8px',
-              background: openMenu.emp.is_sales_person ? 'rgba(239, 68, 68, 0.1)' : 'rgba(14, 165, 233, 0.1)',
+              background: openMenu.emp.is_sales_person ? '#fef2f2' : 'rgba(14, 165, 233, 0.1)',
               border: 'none',
               color: openMenu.emp.is_sales_person ? '#f87171' : '#38bdf8',
               fontSize: '0.84rem',
@@ -1121,7 +1121,7 @@ export default function AdminEmployees() {
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = openMenu.emp.is_sales_person
-                ? 'rgba(239, 68, 68, 0.1)'
+                ? '#fef2f2'
                 : 'rgba(14, 165, 233, 0.1)';
             }}
           >

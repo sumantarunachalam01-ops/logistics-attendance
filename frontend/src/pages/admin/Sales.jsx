@@ -123,8 +123,8 @@ function SalesVisitsMap({ checkins, onSelectVisit }) {
         height: '360px',
         borderRadius: '14px',
         overflow: 'hidden',
-        background: 'rgba(8, 13, 25, 0.85)',
-        border: '1px solid rgba(148, 163, 184, 0.12)'
+        background: '#f8fafc',
+        border: '1px solid #e2e8f0'
       }}
     />
   );
@@ -179,7 +179,7 @@ function MiniVisitMap({ latitude, longitude, accuracy }) {
     };
   }, [latitude, longitude, accuracy]);
 
-  return <div ref={ref} style={{ width: '100%', height: '240px', borderRadius: '12px', overflow: 'hidden', background: 'rgba(8, 13, 25, 0.85)' }} />;
+  return <div ref={ref} style={{ width: '100%', height: '240px', borderRadius: '12px', overflow: 'hidden', background: '#f8fafc' }} />;
 }
 
 export default function AdminSales() {
@@ -313,10 +313,10 @@ export default function AdminSales() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Briefcase size={24} style={{ color: '#38bdf8' }} /> Sales Tracking
+          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <Briefcase size={24} style={{ color: '#0f294d' }} /> Sales Tracking
           </h1>
-          <p style={{ margin: '4px 0 0 0', fontSize: '0.86rem', color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0 0', fontSize: '0.86rem', color: '#475569' }}>
             Monitor designated sales employees, field visits, GPS coordinates, and uploaded photographs
           </p>
         </div>
@@ -328,9 +328,9 @@ export default function AdminSales() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: 'rgba(20, 30, 52, 0.86)',
-            border: '1px solid rgba(148, 163, 184, 0.16)',
-            color: '#f1f5f9',
+            background: '#f8fafc',
+            border: '1px solid #cbd5e1',
+            color: '#0f172a',
             padding: '9px 16px',
             borderRadius: '10px',
             fontSize: '0.88rem',
@@ -346,42 +346,42 @@ export default function AdminSales() {
       {/* KPI Strip */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
         <div className="stat-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(15, 41, 77, 0.08)', color: '#0f294d', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Users size={22} />
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Sales Team</div>
-            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.1 }}>{summary.sales_employees_count}</div>
+            <div style={{ fontSize: '0.75rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Sales Team</div>
+            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0b1f3a', lineHeight: 1.1 }}>{summary.sales_employees_count}</div>
           </div>
         </div>
 
         <div className="stat-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#ecfdf5', color: '#047857', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Calendar size={22} />
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Today's Visits</div>
-            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#34d399', lineHeight: 1.1 }}>{summary.today_checkins}</div>
+            <div style={{ fontSize: '0.75rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Today's Visits</div>
+            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#047857', lineHeight: 1.1 }}>{summary.today_checkins}</div>
           </div>
         </div>
 
         <div className="stat-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(99, 102, 241, 0.15)', color: '#818cf8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(15, 41, 77, 0.08)', color: '#1e4b8a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <MapPin size={22} />
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Total Visits</div>
-            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.1 }}>{summary.total_checkins}</div>
+            <div style={{ fontSize: '0.75rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Total Visits</div>
+            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0b1f3a', lineHeight: 1.1 }}>{summary.total_checkins}</div>
           </div>
         </div>
 
         <div className="stat-card" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fffbeb', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Camera size={22} />
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Photos Saved</div>
-            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#fbbf24', lineHeight: 1.1 }}>{summary.photos_count}</div>
+            <div style={{ fontSize: '0.75rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Photos Saved</div>
+            <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#b45309', lineHeight: 1.1 }}>{summary.photos_count}</div>
           </div>
         </div>
       </div>
@@ -389,11 +389,11 @@ export default function AdminSales() {
       {/* Error Alert */}
       {errorMsg && (
         <div style={{
-          background: 'rgba(239, 68, 68, 0.15)',
+          background: '#fef2f2',
           border: '1px solid rgba(239, 68, 68, 0.3)',
           borderRadius: '12px',
           padding: '12px 16px',
-          color: '#f87171',
+          color: '#b91c1c',
           fontSize: '0.88rem'
         }}>
           {errorMsg}
@@ -402,8 +402,8 @@ export default function AdminSales() {
 
       {/* Sales Employees Quick Selector */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '18px',
         padding: '18px 20px',
         display: 'flex',
@@ -411,7 +411,7 @@ export default function AdminSales() {
         gap: '12px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-          <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#0b1f3a' }}>
             Sales Employees
           </h2>
           {selectedEmployeeId && (
@@ -419,9 +419,9 @@ export default function AdminSales() {
               type="button"
               onClick={() => setSelectedEmployeeId('')}
               style={{
-                background: 'rgba(56, 189, 248, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                color: '#38bdf8',
+                background: 'rgba(15, 41, 77, 0.07)',
+                border: '1px solid rgba(15, 41, 77, 0.26)',
+                color: '#0f294d',
                 padding: '4px 10px',
                 borderRadius: '8px',
                 fontSize: '0.76rem',
@@ -435,17 +435,17 @@ export default function AdminSales() {
         </div>
 
         {loadingEmployees ? (
-          <div style={{ color: '#94a3b8', fontSize: '0.86rem' }}>Loading sales employees...</div>
+          <div style={{ color: '#475569', fontSize: '0.86rem' }}>Loading sales employees...</div>
         ) : salesEmployees.length === 0 ? (
           <div style={{
             padding: '18px',
             borderRadius: '12px',
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px dashed rgba(255, 255, 255, 0.1)',
-            color: '#94a3b8',
+            background: '#f8fafc',
+            border: '1px dashed #cbd5e1',
+            color: '#475569',
             fontSize: '0.86rem'
           }}>
-            No employees are currently assigned the Sales Person role. Go to <strong style={{ color: '#e2e8f0' }}>Employees</strong> and click the three-dot (⋮) menu next to an employee to select <strong style={{ color: '#38bdf8' }}>"Mark as Sales Person"</strong>.
+            No employees are currently assigned the Sales Person role. Go to <strong style={{ color: '#1e293b' }}>Employees</strong> and click the three-dot (⋮) menu next to an employee to select <strong style={{ color: '#0f294d' }}>"Mark as Sales Person"</strong>.
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '10px' }}>
@@ -458,8 +458,8 @@ export default function AdminSales() {
                   onClick={() => setSelectedEmployeeId(active ? '' : String(emp.id))}
                   style={{
                     textAlign: 'left',
-                    background: active ? 'rgba(37, 99, 235, 0.18)' : 'rgba(15, 23, 42, 0.7)',
-                    border: `1px solid ${active ? 'rgba(56, 189, 248, 0.55)' : 'rgba(255, 255, 255, 0.08)'}`,
+                    background: active ? 'rgba(212, 160, 23, 0.14)' : 'rgba(15, 23, 42, 0.7)',
+                    border: `1px solid ${active ? '#d4a017' : '#e2e8f0'}`,
                     borderRadius: '12px',
                     padding: '12px 14px',
                     cursor: 'pointer',
@@ -470,19 +470,19 @@ export default function AdminSales() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0b1f3a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {emp.full_name}
                     </span>
-                    <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: '#38bdf8', fontWeight: 700, flexShrink: 0 }}>
+                    <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: '#0f294d', fontWeight: 700, flexShrink: 0 }}>
                       {emp.employee_code}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#475569' }}>
                     {emp.designation} • {emp.department}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.74rem', marginTop: '2px' }}>
-                    <span style={{ color: '#34d399', fontWeight: 600 }}>Today: {emp.today_checkins}</span>
-                    <span style={{ color: '#cbd5e1' }}>Total: {emp.total_checkins}</span>
+                    <span style={{ color: '#047857', fontWeight: 600 }}>Today: {emp.today_checkins}</span>
+                    <span style={{ color: '#334155' }}>Total: {emp.total_checkins}</span>
                   </div>
                 </button>
               );
@@ -493,8 +493,8 @@ export default function AdminSales() {
 
       {/* Filters Bar */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '16px',
         padding: '16px 20px',
         display: 'flex',
@@ -503,7 +503,7 @@ export default function AdminSales() {
       }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-end' }}>
           <div style={{ minWidth: '200px', flex: '1 1 200px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#94a3b8', marginBottom: '5px', fontWeight: 600 }}>Sales Employee</label>
+            <label style={{ display: 'block', fontSize: '0.74rem', color: '#475569', marginBottom: '5px', fontWeight: 600 }}>Sales Employee</label>
             <select
               value={selectedEmployeeId}
               onChange={(e) => setSelectedEmployeeId(e.target.value)}
@@ -520,7 +520,7 @@ export default function AdminSales() {
           </div>
 
           <div style={{ minWidth: '150px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#94a3b8', marginBottom: '5px', fontWeight: 600 }}>Exact Date</label>
+            <label style={{ display: 'block', fontSize: '0.74rem', color: '#475569', marginBottom: '5px', fontWeight: 600 }}>Exact Date</label>
             <input
               type="date"
               value={filterDate}
@@ -531,7 +531,7 @@ export default function AdminSales() {
           </div>
 
           <div style={{ minWidth: '145px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#94a3b8', marginBottom: '5px', fontWeight: 600 }}>From Date</label>
+            <label style={{ display: 'block', fontSize: '0.74rem', color: '#475569', marginBottom: '5px', fontWeight: 600 }}>From Date</label>
             <input
               type="date"
               value={startDate}
@@ -542,7 +542,7 @@ export default function AdminSales() {
           </div>
 
           <div style={{ minWidth: '145px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#94a3b8', marginBottom: '5px', fontWeight: 600 }}>To Date</label>
+            <label style={{ display: 'block', fontSize: '0.74rem', color: '#475569', marginBottom: '5px', fontWeight: 600 }}>To Date</label>
             <input
               type="date"
               value={endDate}
@@ -586,9 +586,9 @@ export default function AdminSales() {
                 type="button"
                 onClick={() => applyQuickPreset(p.id)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(148, 163, 184, 0.16)',
-                  color: '#cbd5e1',
+                  background: '#f1f5f9',
+                  border: '1px solid #cbd5e1',
+                  color: '#334155',
                   padding: '5px 11px',
                   borderRadius: '9999px',
                   fontSize: '0.75rem',
@@ -606,8 +606,8 @@ export default function AdminSales() {
               type="button"
               onClick={() => setShowMap((v) => !v)}
               style={{
-                background: showMap ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                border: `1px solid ${showMap ? 'rgba(56, 189, 248, 0.35)' : 'rgba(255, 255, 255, 0.1)'}`,
+                background: showMap ? 'rgba(56, 189, 248, 0.15)' : '#f1f5f9',
+                border: `1px solid ${showMap ? 'rgba(212, 160, 23, 0.45)' : '#cbd5e1'}`,
                 color: showMap ? '#38bdf8' : '#cbd5e1',
                 padding: '5px 12px',
                 borderRadius: '8px',
@@ -626,8 +626,8 @@ export default function AdminSales() {
               onClick={handleClearFilters}
               style={{
                 background: 'transparent',
-                border: '1px solid rgba(148, 163, 184, 0.16)',
-                color: '#94a3b8',
+                border: '1px solid #cbd5e1',
+                color: '#475569',
                 padding: '5px 11px',
                 borderRadius: '8px',
                 fontSize: '0.76rem',
@@ -647,8 +647,8 @@ export default function AdminSales() {
       {/* Live Map Overview of Filtered Visits */}
       {showMap && (
         <div style={{
-          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-          border: '1px solid rgba(148, 163, 184, 0.12)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '18px',
           padding: '18px 20px',
           display: 'flex',
@@ -656,11 +656,11 @@ export default function AdminSales() {
           gap: '10px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-            <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MapPin size={17} style={{ color: '#38bdf8' }} />
+            <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#0b1f3a', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MapPin size={17} style={{ color: '#0f294d' }} />
               {selectedEmployeeObj ? `${selectedEmployeeObj.full_name} — Visit Map` : 'All Sales Visit Locations'}
             </h2>
-            <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+            <span style={{ fontSize: '0.78rem', color: '#475569' }}>
               Showing {checkins.length} {checkins.length === 1 ? 'pin' : 'pins'}
             </span>
           </div>
@@ -672,17 +672,17 @@ export default function AdminSales() {
       <div className="table-container">
         <div style={{
           padding: '14px 20px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '8px'
         }}>
-          <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#0b1f3a' }}>
             Visit History {selectedEmployeeObj ? `— ${selectedEmployeeObj.full_name}` : ''}
           </h2>
-          <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+          <span style={{ fontSize: '0.78rem', color: '#475569' }}>
             {checkins.length} {checkins.length === 1 ? 'record' : 'records'}
           </span>
         </div>
@@ -702,7 +702,7 @@ export default function AdminSales() {
           <tbody>
             {loadingCheckins ? (
               <tr>
-                <td colSpan="7" style={{ textAlign: 'center', padding: '32px', color: '#94a3b8' }}>
+                <td colSpan="7" style={{ textAlign: 'center', padding: '32px', color: '#475569' }}>
                   Loading sales check-in records...
                 </td>
               </tr>
@@ -717,21 +717,21 @@ export default function AdminSales() {
                 <tr key={item.id}>
                   <td style={{ fontFamily: 'var(--font-mono)', color: '#64748b', fontWeight: 700 }}>{idx + 1}</td>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#f8fafc' }}>{item.date_formatted}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                    <div style={{ fontWeight: 600, color: '#0b1f3a' }}>{item.date_formatted}</div>
+                    <div style={{ fontSize: '0.78rem', color: '#0f294d', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                       <Clock size={12} /> {item.check_in_exact || item.check_in_formatted}
                     </div>
                   </td>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#f8fafc' }}>
+                    <div style={{ fontWeight: 600, color: '#0b1f3a' }}>
                       {item.full_name}
                       {!item.is_active_sales_person && (
-                        <span style={{ marginLeft: '6px', fontSize: '0.68rem', color: '#f59e0b', background: 'rgba(245, 158, 11, 0.14)', border: '1px solid rgba(245, 158, 11, 0.3)', padding: '1px 6px', borderRadius: '9999px' }}>
+                        <span style={{ marginLeft: '6px', fontSize: '0.68rem', color: '#f59e0b', background: '#fffbeb', border: '1px solid rgba(245, 158, 11, 0.3)', padding: '1px 6px', borderRadius: '9999px' }}>
                           Former Sales
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>{item.employee_code}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#475569', fontFamily: 'var(--font-mono)' }}>{item.employee_code}</div>
                   </td>
                   <td>
                     <button
@@ -745,9 +745,9 @@ export default function AdminSales() {
                         time: `${item.date_formatted} • ${item.check_in_exact || item.check_in_formatted}`
                       })}
                       style={{
-                        background: 'rgba(56, 189, 248, 0.12)',
-                        border: '1px solid rgba(56, 189, 248, 0.3)',
-                        color: '#38bdf8',
+                        background: 'rgba(15, 41, 77, 0.07)',
+                        border: '1px solid rgba(15, 41, 77, 0.26)',
+                        color: '#0f294d',
                         padding: '5px 9px',
                         borderRadius: '8px',
                         fontSize: '0.75rem',
@@ -776,9 +776,9 @@ export default function AdminSales() {
                           employeeName: item.full_name
                         })}
                         style={{
-                          background: 'rgba(16, 185, 129, 0.12)',
+                          background: '#ecfdf5',
                           border: '1px solid rgba(16, 185, 129, 0.3)',
-                          color: '#34d399',
+                          color: '#047857',
                           padding: '5px 9px',
                           borderRadius: '8px',
                           fontSize: '0.75rem',
@@ -797,10 +797,10 @@ export default function AdminSales() {
                   </td>
                   <td style={{ maxWidth: '220px' }}>
                     {item.location_note && (
-                      <div style={{ fontSize: '0.83rem', fontWeight: 600, color: '#e2e8f0' }}>{item.location_note}</div>
+                      <div style={{ fontSize: '0.83rem', fontWeight: 600, color: '#1e293b' }}>{item.location_note}</div>
                     )}
                     {item.remarks && (
-                      <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '2px' }}>{item.remarks}</div>
+                      <div style={{ fontSize: '0.76rem', color: '#475569', marginTop: '2px' }}>{item.remarks}</div>
                     )}
                     {!item.location_note && !item.remarks && (
                       <span style={{ color: '#64748b' }}>—</span>
@@ -811,9 +811,9 @@ export default function AdminSales() {
                       type="button"
                       onClick={() => setSelectedVisit(item)}
                       style={{
-                        background: 'rgba(255, 255, 255, 0.08)',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                        color: '#e2e8f0',
+                        background: '#f1f5f9',
+                        border: '1px solid #cbd5e1',
+                        color: '#1e293b',
                         padding: '6px 10px',
                         borderRadius: '8px',
                         fontSize: '0.78rem',
@@ -845,7 +845,7 @@ export default function AdminSales() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: 'rgba(0, 0, 0, 0.82)',
+            backgroundColor: 'rgba(11, 31, 58, 0.55)',
             backdropFilter: 'blur(8px)',
             padding: '16px'
           }}
@@ -853,38 +853,38 @@ export default function AdminSales() {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: '#ffffff',
+              border: '1px solid #cbd5e1',
               borderRadius: '20px',
               width: '100%',
               maxWidth: '640px',
               maxHeight: '90vh',
               overflowY: 'auto',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.75)'
+              boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)'
             }}
           >
             <div style={{
               padding: '16px 22px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              borderBottom: '1px solid #e2e8f0',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               position: 'sticky',
               top: 0,
-              background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+              background: '#ffffff',
               zIndex: 1
             }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#0b1f3a' }}>
                   Visit Details #{selectedVisit.id}
                 </h3>
-                <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+                <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: '#475569' }}>
                   {selectedVisit.full_name} ({selectedVisit.employee_code})
                 </p>
               </div>
               <button
                 onClick={() => setSelectedVisit(null)}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '6px' }}
+                style={{ background: 'transparent', border: 'none', color: '#475569', cursor: 'pointer', padding: '6px' }}
               >
                 <X size={20} />
               </button>
@@ -892,17 +892,17 @@ export default function AdminSales() {
 
             <div style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '12px' }}>
-                <div style={{ background: 'rgba(15, 23, 42, 0.7)', borderRadius: '12px', padding: '12px' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Date</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc', marginTop: '2px' }}>{selectedVisit.date_formatted}</div>
+                <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '12px' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#475569' }}>Date</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0b1f3a', marginTop: '2px' }}>{selectedVisit.date_formatted}</div>
                 </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.7)', borderRadius: '12px', padding: '12px' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Exact Time (IST)</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#38bdf8', marginTop: '2px' }}>{selectedVisit.check_in_exact || selectedVisit.check_in_formatted}</div>
+                <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '12px' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#475569' }}>Exact Time (IST)</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f294d', marginTop: '2px' }}>{selectedVisit.check_in_exact || selectedVisit.check_in_formatted}</div>
                 </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.7)', borderRadius: '12px', padding: '12px' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>GPS Accuracy</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#34d399', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '12px' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#475569' }}>GPS Accuracy</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#047857', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <ShieldCheck size={14} />
                     {selectedVisit.accuracy ? `±${Math.round(selectedVisit.accuracy)}m` : 'Recorded'}
                   </div>
@@ -910,18 +910,18 @@ export default function AdminSales() {
               </div>
 
               {(selectedVisit.location_note || selectedVisit.remarks) && (
-                <div style={{ background: 'rgba(15, 23, 42, 0.7)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   {selectedVisit.location_note && (
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc' }}>{selectedVisit.location_note}</div>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0b1f3a' }}>{selectedVisit.location_note}</div>
                   )}
                   {selectedVisit.remarks && (
-                    <div style={{ fontSize: '0.84rem', color: '#cbd5e1' }}>{selectedVisit.remarks}</div>
+                    <div style={{ fontSize: '0.84rem', color: '#334155' }}>{selectedVisit.remarks}</div>
                   )}
                 </div>
               )}
 
               {selectedVisit.photo_filename && (
-                <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(148, 163, 184, 0.16)', background: '#030712' }}>
+                <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid #cbd5e1', background: '#030712' }}>
                   <img
                     src={getSalesPhotoUrl(selectedVisit.photo_filename)}
                     alt="Sales visit photograph"
@@ -937,7 +937,7 @@ export default function AdminSales() {
               />
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: '#cbd5e1' }}>
+                <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: '#334155' }}>
                   Lat: {Number(selectedVisit.latitude).toFixed(6)} | Lng: {Number(selectedVisit.longitude).toFixed(6)}
                 </span>
                 <a

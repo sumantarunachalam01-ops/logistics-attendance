@@ -217,18 +217,18 @@ export default function AdminSettings() {
   return (
     <div className="admin-page-container" style={{ maxWidth: '840px' }}>
       <div>
-        <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc' }}>
+        <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a' }}>
           System Settings
         </h1>
-        <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: '#94a3b8' }}>
+        <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: '#475569' }}>
           Manage working hour thresholds, company localization, cloud storage, and administrator security
         </p>
       </div>
 
       {/* 1. Working Hours & Company Profile */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -242,8 +242,8 @@ export default function AdminSettings() {
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: 'rgba(56, 189, 248, 0.15)',
-              color: '#38bdf8',
+              background: 'rgba(15, 41, 77, 0.08)',
+              color: '#0f294d',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -251,10 +251,10 @@ export default function AdminSettings() {
               <Building size={20} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
                 Company Profile & Work Hours
               </h2>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: '#475569' }}>
                 Operational parameters and standard daily work calculation
               </p>
             </div>
@@ -268,9 +268,9 @@ export default function AdminSettings() {
             fontWeight: 700,
             padding: '4px 12px',
             borderRadius: '9999px',
-            background: 'rgba(56, 189, 248, 0.12)',
-            color: '#38bdf8',
-            border: '1px solid rgba(56, 189, 248, 0.25)'
+            background: 'rgba(15, 41, 77, 0.07)',
+            color: '#0f294d',
+            border: '1px solid rgba(15, 41, 77, 0.22)'
           }}>
             <Clock size={13} /> Active Standard Rule
           </span>
@@ -278,7 +278,7 @@ export default function AdminSettings() {
 
         {settingsMsg.text && (
           <div style={{
-            background: settingsMsg.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+            background: settingsMsg.type === 'success' ? '#ecfdf5' : '#fef2f2',
             border: `1px solid ${settingsMsg.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
             borderRadius: '10px',
             padding: '10px 14px',
@@ -295,7 +295,7 @@ export default function AdminSettings() {
 
         <form onSubmit={handleSaveGeneralSettings} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
               Company / Organization Name
             </label>
             <input
@@ -308,9 +308,9 @@ export default function AdminSettings() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: 'rgba(20, 30, 52, 0.86)',
-                border: '1px solid rgba(148, 163, 184, 0.16)',
-                color: '#f8fafc',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0b1f3a',
                 fontSize: '0.92rem',
                 fontWeight: 600
               }}
@@ -319,7 +319,7 @@ export default function AdminSettings() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
                 Standard Daily Working Hours
               </label>
               <input
@@ -333,9 +333,9 @@ export default function AdminSettings() {
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  background: 'rgba(20, 30, 52, 0.86)',
-                  border: '1px solid rgba(148, 163, 184, 0.16)',
-                  color: '#f8fafc',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  color: '#0b1f3a',
                   fontSize: '0.92rem',
                   fontWeight: 600
                 }}
@@ -346,15 +346,15 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
                 Overtime Calculation Rule
               </label>
               <div style={{
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: 'rgba(8, 13, 25, 0.85)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
-                color: '#34d399',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                color: '#047857',
                 fontSize: '0.88rem',
                 fontWeight: 600,
                 minHeight: '42px',
@@ -376,7 +376,7 @@ export default function AdminSettings() {
               alignSelf: 'flex-start',
               padding: '10px 20px',
               borderRadius: '10px',
-              background: '#2563eb',
+              background: '#0f294d',
               color: '#ffffff',
               border: 'none',
               fontSize: '0.88rem',
@@ -397,8 +397,8 @@ export default function AdminSettings() {
 
       {/* 2. Localization & Timezone */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -411,8 +411,8 @@ export default function AdminSettings() {
             width: '38px',
             height: '38px',
             borderRadius: '10px',
-            background: 'rgba(16, 185, 129, 0.15)',
-            color: '#34d399',
+            background: '#ecfdf5',
+            color: '#047857',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -420,16 +420,16 @@ export default function AdminSettings() {
             <Globe size={20} />
           </div>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+            <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
               Localization & Server Timezone
             </h2>
-            <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>Strict Indian Standard Time enforcement</p>
+            <p style={{ margin: 0, fontSize: '0.82rem', color: '#475569' }}>Strict Indian Standard Time enforcement</p>
           </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
               Official Timezone
             </label>
             <input
@@ -440,9 +440,9 @@ export default function AdminSettings() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: 'rgba(8, 13, 25, 0.85)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
-                color: '#38bdf8',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                color: '#0f294d',
                 fontSize: '0.92rem',
                 fontWeight: 600
               }}
@@ -451,7 +451,7 @@ export default function AdminSettings() {
 
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-              <label style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+              <label style={{ fontSize: '0.82rem', color: '#475569' }}>
                 Backend API Status
               </label>
               <button
@@ -461,7 +461,7 @@ export default function AdminSettings() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#38bdf8',
+                  color: '#0f294d',
                   fontSize: '0.78rem',
                   cursor: 'pointer',
                   display: 'flex',
@@ -478,8 +478,8 @@ export default function AdminSettings() {
             <div style={{
               padding: '10px 14px',
               borderRadius: '10px',
-              background: 'rgba(8, 13, 25, 0.85)',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
               color: healthStatus?.status === 'UP' ? '#34d399' : '#f87171',
               fontSize: '0.88rem',
               fontWeight: 600,
@@ -496,8 +496,8 @@ export default function AdminSettings() {
 
       {/* 3. Cloud Storage & Auto-Cleanup */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -511,8 +511,8 @@ export default function AdminSettings() {
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: 'rgba(168, 85, 247, 0.15)',
-              color: '#c084fc',
+              background: '#f5f3ff',
+              color: '#6d28d9',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -520,10 +520,10 @@ export default function AdminSettings() {
               <HardDrive size={20} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
                 Cloud Storage & Auto-Cleanup
               </h2>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: '#475569' }}>
                 Manage 5 GB cloud storage quota and automatic retention pruning
               </p>
             </div>
@@ -537,8 +537,8 @@ export default function AdminSettings() {
             fontWeight: 700,
             padding: '4px 12px',
             borderRadius: '9999px',
-            background: 'rgba(16, 185, 129, 0.15)',
-            color: '#34d399',
+            background: '#ecfdf5',
+            color: '#047857',
             border: '1px solid rgba(16, 185, 129, 0.3)'
           }}>
             <CheckCircle size={14} /> Clean Only When Storage Full Active
@@ -547,7 +547,7 @@ export default function AdminSettings() {
 
         {cleanupMsg.text && (
           <div style={{
-            background: cleanupMsg.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+            background: cleanupMsg.type === 'success' ? '#ecfdf5' : '#fef2f2',
             border: `1px solid ${cleanupMsg.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
             borderRadius: '10px',
             padding: '10px 14px',
@@ -565,7 +565,7 @@ export default function AdminSettings() {
           borderRadius: '12px',
           padding: '12px 16px',
           fontSize: '0.82rem',
-          color: '#cbd5e1',
+          color: '#334155',
           lineHeight: 1.5
         }}>
           🛡️ <strong>Permanent Cloud Retention Rule:</strong> All employee attendance records and selfie photos are <strong>preserved permanently</strong> without scheduled deletion. Old data is <em>only</em> automatically deleted if cloud storage reaches <strong>90% capacity (4,608 MB of 5,120 MB)</strong>. When triggered, it prunes the oldest recorded date across <strong>all staff simultaneously</strong>, freeing 500 MB headroom so new attendance and photos can always be input smoothly.
@@ -573,9 +573,9 @@ export default function AdminSettings() {
 
         {/* Storage Metric Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
-          <div style={{ background: 'rgba(8, 13, 25, 0.85)', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Total Records</div>
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', marginTop: '4px' }}>
+          <div style={{ background: '#f8fafc', padding: '14px 16px', borderRadius: '12px', border: '1px solid #f1f5f9' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Total Records</div>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0b1f3a', marginTop: '4px' }}>
               {storageStats ? storageStats.total_records.toLocaleString() : '—'}
             </div>
             <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -583,9 +583,9 @@ export default function AdminSettings() {
             </div>
           </div>
 
-          <div style={{ background: 'rgba(8, 13, 25, 0.85)', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Selfie Photos</div>
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>
+          <div style={{ background: '#f8fafc', padding: '14px 16px', borderRadius: '12px', border: '1px solid #f1f5f9' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Selfie Photos</div>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f294d', marginTop: '4px' }}>
               {storageStats ? storageStats.selfie_files_count.toLocaleString() : '—'}
             </div>
             <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -593,9 +593,9 @@ export default function AdminSettings() {
             </div>
           </div>
 
-          <div style={{ background: 'rgba(8, 13, 25, 0.85)', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Quota Used</div>
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#34d399', marginTop: '4px' }}>
+          <div style={{ background: '#f8fafc', padding: '14px 16px', borderRadius: '12px', border: '1px solid #f1f5f9' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Quota Used</div>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#047857', marginTop: '4px' }}>
               {storageStats ? `${storageStats.storage_used_percentage}%` : '0%'}
             </div>
             <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -606,11 +606,11 @@ export default function AdminSettings() {
 
         {/* Progress Bar */}
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#94a3b8', marginBottom: '6px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#475569', marginBottom: '6px' }}>
             <span>Cloud Storage Usage</span>
             <span>{storageStats ? `${storageStats.selfies_storage_mb} MB / 5,120 MB (5 GB Free Plan)` : '0 MB / 5 GB'}</span>
           </div>
-          <div style={{ height: '8px', background: 'rgba(20, 30, 52, 0.86)', borderRadius: '9999px', overflow: 'hidden' }}>
+          <div style={{ height: '8px', background: '#f8fafc', borderRadius: '9999px', overflow: 'hidden' }}>
             <div style={{
               height: '100%',
               width: `${Math.max(1, storageStats?.storage_used_percentage || 1)}%`,
@@ -622,20 +622,20 @@ export default function AdminSettings() {
 
         {/* Action Controls */}
         <div style={{
-          background: 'rgba(8, 13, 25, 0.85)',
+          background: '#f8fafc',
           borderRadius: '12px',
           padding: '16px',
           display: 'flex',
           flexDirection: 'column',
           gap: '14px',
-          border: '1px solid rgba(255, 255, 255, 0.06)'
+          border: '1px solid #e2e8f0'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 600, color: '#f8fafc' }}>
+              <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 600, color: '#0b1f3a' }}>
                 Storage Pruning Engine Controls
               </label>
-              <p style={{ margin: '2px 0 0 0', fontSize: '0.76rem', color: '#94a3b8' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '0.76rem', color: '#475569' }}>
                 Auto-prune triggers automatically at 90% full. You can also manually test or prune below.
               </p>
             </div>
@@ -646,9 +646,9 @@ export default function AdminSettings() {
                 onClick={handleRunFullPrunerTest}
                 disabled={cleanupLoading}
                 style={{
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.35)',
-                  color: '#38bdf8',
+                  background: 'rgba(15, 41, 77, 0.08)',
+                  border: '1px solid rgba(212, 160, 23, 0.45)',
+                  color: '#0f294d',
                   borderRadius: '10px',
                   padding: '9px 16px',
                   fontSize: '0.85rem',
@@ -669,9 +669,9 @@ export default function AdminSettings() {
                 style={{
                   padding: '9px 12px',
                   borderRadius: '10px',
-                  background: 'rgba(20, 30, 52, 0.86)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#f8fafc',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  color: '#0b1f3a',
                   fontSize: '0.82rem',
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -688,9 +688,9 @@ export default function AdminSettings() {
                 onClick={handleRunCleanup}
                 disabled={cleanupLoading}
                 style={{
-                  background: 'rgba(239, 68, 68, 0.15)',
+                  background: '#fef2f2',
                   border: '1px solid rgba(239, 68, 68, 0.35)',
-                  color: '#f87171',
+                  color: '#b91c1c',
                   borderRadius: '10px',
                   padding: '9px 14px',
                   fontSize: '0.82rem',
@@ -715,8 +715,8 @@ export default function AdminSettings() {
 
       {/* 4. Admin Account Security */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         padding: '24px',
         display: 'flex',
@@ -730,8 +730,8 @@ export default function AdminSettings() {
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: 'rgba(99, 102, 241, 0.15)',
-              color: '#818cf8',
+              background: 'rgba(15, 41, 77, 0.08)',
+              color: '#1e4b8a',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -739,10 +739,10 @@ export default function AdminSettings() {
               <Lock size={20} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
                 Admin Account Security
               </h2>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>Update administrator credentials</p>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: '#475569' }}>Update administrator credentials</p>
             </div>
           </div>
 
@@ -750,21 +750,21 @@ export default function AdminSettings() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: 'rgba(255, 255, 255, 0.04)',
+            background: '#f1f5f9',
             padding: '6px 12px',
             borderRadius: '10px',
-            border: '1px solid rgba(148, 163, 184, 0.12)'
+            border: '1px solid #e2e8f0'
           }}>
-            <User size={15} style={{ color: '#818cf8' }} />
-            <span style={{ fontSize: '0.82rem', color: '#cbd5e1' }}>
-              Logged in as: <strong style={{ color: '#f8fafc' }}>{user?.email || 'Admin'}</strong>
+            <User size={15} style={{ color: '#1e4b8a' }} />
+            <span style={{ fontSize: '0.82rem', color: '#334155' }}>
+              Logged in as: <strong style={{ color: '#0b1f3a' }}>{user?.email || 'Admin'}</strong>
             </span>
           </div>
         </div>
 
         {passwordMsg.text && (
           <div style={{
-            background: passwordMsg.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+            background: passwordMsg.type === 'success' ? '#ecfdf5' : '#fef2f2',
             border: `1px solid ${passwordMsg.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
             borderRadius: '10px',
             padding: '10px 14px',
@@ -781,7 +781,7 @@ export default function AdminSettings() {
 
         <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
               Current Password
             </label>
             <input
@@ -794,9 +794,9 @@ export default function AdminSettings() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: 'rgba(20, 30, 52, 0.86)',
-                border: '1px solid rgba(148, 163, 184, 0.16)',
-                color: '#f8fafc',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0b1f3a',
                 fontSize: '0.9rem'
               }}
             />
@@ -804,7 +804,7 @@ export default function AdminSettings() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
                 New Password
               </label>
               <input
@@ -818,16 +818,16 @@ export default function AdminSettings() {
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  background: 'rgba(20, 30, 52, 0.86)',
-                  border: '1px solid rgba(148, 163, 184, 0.16)',
-                  color: '#f8fafc',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  color: '#0b1f3a',
                   fontSize: '0.9rem'
                 }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#94a3b8', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>
                 Confirm New Password
               </label>
               <input
@@ -841,9 +841,9 @@ export default function AdminSettings() {
                   width: '100%',
                   padding: '10px 14px',
                   borderRadius: '10px',
-                  background: 'rgba(20, 30, 52, 0.86)',
-                  border: '1px solid rgba(148, 163, 184, 0.16)',
-                  color: '#f8fafc',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  color: '#0b1f3a',
                   fontSize: '0.9rem'
                 }}
               />
@@ -857,7 +857,7 @@ export default function AdminSettings() {
               alignSelf: 'flex-start',
               padding: '10px 20px',
               borderRadius: '10px',
-              background: '#2563eb',
+              background: '#0f294d',
               color: '#ffffff',
               border: 'none',
               fontSize: '0.9rem',

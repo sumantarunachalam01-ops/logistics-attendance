@@ -126,8 +126,8 @@ export default function AdminAttendance() {
       case 'PRESENT':
         return (
           <span style={{
-            background: 'rgba(16, 185, 129, 0.15)',
-            color: '#34d399',
+            background: '#ecfdf5',
+            color: '#047857',
             border: '1px solid rgba(16, 185, 129, 0.3)',
             padding: '2px 8px',
             borderRadius: '9999px',
@@ -140,8 +140,8 @@ export default function AdminAttendance() {
       case 'ABSENT':
         return (
           <span style={{
-            background: 'rgba(239, 68, 68, 0.15)',
-            color: '#f87171',
+            background: '#fef2f2',
+            color: '#b91c1c',
             border: '1px solid rgba(239, 68, 68, 0.3)',
             padding: '2px 8px',
             borderRadius: '9999px',
@@ -154,8 +154,8 @@ export default function AdminAttendance() {
       case 'LEAVE':
         return (
           <span style={{
-            background: 'rgba(245, 158, 11, 0.15)',
-            color: '#fbbf24',
+            background: '#fffbeb',
+            color: '#b45309',
             border: '1px solid rgba(245, 158, 11, 0.3)',
             padding: '2px 8px',
             borderRadius: '9999px',
@@ -168,8 +168,8 @@ export default function AdminAttendance() {
       case 'OVERTIME_WORKING':
         return (
           <span style={{
-            background: 'rgba(168, 85, 247, 0.2)',
-            color: '#c084fc',
+            background: '#f5f3ff',
+            color: '#6d28d9',
             border: '1px solid rgba(168, 85, 247, 0.4)',
             padding: '2px 8px',
             borderRadius: '9999px',
@@ -183,7 +183,7 @@ export default function AdminAttendance() {
         return (
           <span style={{
             background: 'rgba(148, 163, 184, 0.15)',
-            color: '#94a3b8',
+            color: '#475569',
             border: '1px solid rgba(148, 163, 184, 0.3)',
             padding: '2px 8px',
             borderRadius: '9999px',
@@ -214,8 +214,8 @@ export default function AdminAttendance() {
     <div className="admin-page-container">
       {/* Top Filter Bar */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '18px',
         padding: '20px 24px',
         display: 'flex',
@@ -223,13 +223,13 @@ export default function AdminAttendance() {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: '16px',
-        boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+        boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
       }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#f8fafc' }}>
+          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b1f3a' }}>
             Monthly Attendance Verification
           </h1>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: '#94a3b8' }}>
+          <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
             Inspect daily clock times, GPS locations, and live selfie photos
           </p>
         </div>
@@ -238,14 +238,14 @@ export default function AdminAttendance() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           {/* Employee Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 600 }}>Employee:</label>
+            <label style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>Employee:</label>
             <select
               value={selectedEmpId || ''}
               onChange={handleEmployeeChange}
               style={{
-                background: 'rgba(20, 30, 52, 0.86)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#f8fafc',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0b1f3a',
                 padding: '9px 14px',
                 borderRadius: '10px',
                 fontSize: '0.9rem',
@@ -263,14 +263,14 @@ export default function AdminAttendance() {
 
           {/* Month Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 600 }}>Month:</label>
+            <label style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>Month:</label>
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
               style={{
-                background: 'rgba(20, 30, 52, 0.86)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#f8fafc',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0b1f3a',
                 padding: '9px 14px',
                 borderRadius: '10px',
                 fontSize: '0.9rem',
@@ -288,11 +288,11 @@ export default function AdminAttendance() {
 
       {/* Header Banner */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
-        <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc' }}>
+        <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#0b1f3a' }}>
           {selectedEmpName} — {attendanceData?.summary?.month_formatted || monthOptions.find(o => o.value === selectedMonth)?.label || 'Current Month'}
         </h2>
         {attendanceData?.summary?.employee?.department && (
-          <span style={{ fontSize: '0.9rem', color: '#38bdf8', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.9rem', color: '#0f294d', fontWeight: 600 }}>
             {attendanceData.summary.employee.department} • {attendanceData.summary.employee.designation}
           </span>
         )}
@@ -307,84 +307,84 @@ export default function AdminAttendance() {
         }}>
           {/* Present Days */}
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.12)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #10b981'
           }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Present Days</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#34d399', marginTop: '2px' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Present Days</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#047857', marginTop: '2px' }}>
               {attendanceData.summary.present_days}
             </div>
           </div>
 
           {/* Absent Days */}
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.12)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #ef4444'
           }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Absent Days</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f87171', marginTop: '2px' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Absent Days</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#b91c1c', marginTop: '2px' }}>
               {attendanceData.summary.absent_days}
             </div>
           </div>
 
           {/* Leave Days */}
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.12)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #f59e0b'
           }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Leave Days</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Leave Days</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#b45309', marginTop: '2px' }}>
               {attendanceData.summary.leave_days}
             </div>
           </div>
 
           {/* Total Hours */}
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.12)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #38bdf8'
           }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Total Hours</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38bdf8', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Total Hours</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f294d', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.total_hours_formatted}
             </div>
           </div>
 
           {/* Average Hours/Day */}
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.12)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #818cf8'
           }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Average Hours/Day</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#818cf8', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Average Hours/Day</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1e4b8a', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.average_hours_formatted}
             </div>
           </div>
 
           {/* Total Overtime */}
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.12)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '16px',
             borderLeft: '4px solid #a855f7'
           }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600 }}>Total Overtime</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#c084fc', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Total Overtime</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#6d28d9', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.total_overtime_formatted}
             </div>
           </div>
@@ -393,23 +393,23 @@ export default function AdminAttendance() {
 
       {/* Daily Breakdown Table */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
       }}>
         <div style={{
           padding: '18px 24px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#0b1f3a' }}>
             Daily Attendance Log
           </h3>
-          <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+          <span style={{ fontSize: '0.82rem', color: '#475569' }}>
             Click any row to open the complete Verification view with GPS map and full-resolution selfies
           </span>
         </div>
@@ -417,27 +417,27 @@ export default function AdminAttendance() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
             <thead>
-              <tr style={{ background: 'rgba(8, 13, 25, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Date</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Status</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>In Time</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Out Time</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Hours</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'center' }}>In Location</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'center' }}>Out Location</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'center' }}>Selfies</th>
+              <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Date</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>In Time</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Out Time</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Hours</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600, textAlign: 'center' }}>In Location</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600, textAlign: 'center' }}>Out Location</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600, textAlign: 'center' }}>Selfies</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="8" style={{ padding: '36px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan="8" style={{ padding: '36px', textAlign: 'center', color: '#475569' }}>
                     Loading monthly attendance log...
                   </td>
                 </tr>
               ) : attendanceData?.days?.length === 0 ? (
                 <tr>
-                  <td colSpan="8" style={{ padding: '36px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan="8" style={{ padding: '36px', textAlign: 'center', color: '#475569' }}>
                     No records found for this month.
                   </td>
                 </tr>
@@ -450,17 +450,17 @@ export default function AdminAttendance() {
                     <tr
                       key={day.date}
                       style={{
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                        borderBottom: '1px solid #f1f5f9',
                         cursor: hasRecord ? 'pointer' : 'default',
                         transition: 'background 0.15s ease'
                       }}
-                      onMouseEnter={(e) => hasRecord && (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)')}
+                      onMouseEnter={(e) => hasRecord && (e.currentTarget.style.background = '#f8fafc')}
                       onMouseLeave={(e) => hasRecord && (e.currentTarget.style.background = 'transparent')}
                       onClick={() => hasRecord && setDayDetails(day)}
                     >
                       {/* Date */}
                       <td style={{ padding: '14px 20px' }}>
-                        <div style={{ fontWeight: 600, color: '#f8fafc' }}>{day.date_short}</div>
+                        <div style={{ fontWeight: 600, color: '#0b1f3a' }}>{day.date_short}</div>
                         <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{day.day_name}</div>
                       </td>
 
@@ -470,20 +470,20 @@ export default function AdminAttendance() {
                       </td>
 
                       {/* In Time */}
-                      <td style={{ padding: '14px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                      <td style={{ padding: '14px 20px', color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                         <div>{day.check_in_time}</div>
                         {day.ot_check_in_time && day.ot_check_in_time !== '—' && (
-                          <div style={{ fontSize: '0.73rem', color: '#c084fc', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                          <div style={{ fontSize: '0.73rem', color: '#6d28d9', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '3px' }}>
                             <Moon size={11} /> OT: {day.ot_check_in_time}
                           </div>
                         )}
                       </td>
 
                       {/* Out Time */}
-                      <td style={{ padding: '14px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                      <td style={{ padding: '14px 20px', color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                         <div>{day.check_out_time}</div>
                         {day.ot_check_out_time && day.ot_check_out_time !== '—' && (
-                          <div style={{ fontSize: '0.73rem', color: '#c084fc', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                          <div style={{ fontSize: '0.73rem', color: '#6d28d9', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '3px' }}>
                             <Moon size={11} /> OT: {day.ot_check_out_time}
                           </div>
                         )}
@@ -493,7 +493,7 @@ export default function AdminAttendance() {
                       <td style={{ padding: '14px 20px', fontFamily: 'var(--font-mono)', fontWeight: 600, color: isPresent ? '#38bdf8' : '#94a3b8' }}>
                         <div>{day.duration_formatted}</div>
                         {day.ot_work_minutes > 0 && (
-                          <div style={{ fontSize: '0.73rem', color: '#fbbf24', marginTop: '3px' }}>
+                          <div style={{ fontSize: '0.73rem', color: '#b45309', marginTop: '3px' }}>
                             +OT: {day.ot_duration_formatted}
                           </div>
                         )}
@@ -513,9 +513,9 @@ export default function AdminAttendance() {
                                 time: day.check_in_time
                               })}
                               style={{
-                                background: 'rgba(56, 189, 248, 0.12)',
-                                border: '1px solid rgba(56, 189, 248, 0.3)',
-                                color: '#38bdf8',
+                                background: 'rgba(15, 41, 77, 0.07)',
+                                border: '1px solid rgba(15, 41, 77, 0.26)',
+                                color: '#0f294d',
                                 padding: '4px 8px',
                                 borderRadius: '6px',
                                 fontSize: '0.76rem',
@@ -541,9 +541,9 @@ export default function AdminAttendance() {
                                 time: day.ot_check_in_time
                               })}
                               style={{
-                                background: 'rgba(168, 85, 247, 0.15)',
+                                background: '#f5f3ff',
                                 border: '1px solid rgba(168, 85, 247, 0.3)',
-                                color: '#c084fc',
+                                color: '#6d28d9',
                                 padding: '3px 6px',
                                 borderRadius: '6px',
                                 fontSize: '0.72rem',
@@ -580,7 +580,7 @@ export default function AdminAttendance() {
                               style={{
                                 background: 'rgba(168, 85, 247, 0.12)',
                                 border: '1px solid rgba(168, 85, 247, 0.3)',
-                                color: '#c084fc',
+                                color: '#6d28d9',
                                 padding: '4px 8px',
                                 borderRadius: '6px',
                                 fontSize: '0.76rem',
@@ -606,9 +606,9 @@ export default function AdminAttendance() {
                                 time: day.ot_check_out_time
                               })}
                               style={{
-                                background: 'rgba(168, 85, 247, 0.15)',
+                                background: '#f5f3ff',
                                 border: '1px solid rgba(168, 85, 247, 0.3)',
-                                color: '#c084fc',
+                                color: '#6d28d9',
                                 padding: '3px 6px',
                                 borderRadius: '6px',
                                 fontSize: '0.72rem',
@@ -644,9 +644,9 @@ export default function AdminAttendance() {
                                 })}
                                 title="Check-In Selfie"
                                 style={{
-                                  background: 'rgba(16, 185, 129, 0.12)',
+                                  background: '#ecfdf5',
                                   border: '1px solid rgba(16, 185, 129, 0.3)',
-                                  color: '#34d399',
+                                  color: '#047857',
                                   padding: '4px 6px',
                                   borderRadius: '6px',
                                   fontSize: '0.74rem',
@@ -670,7 +670,7 @@ export default function AdminAttendance() {
                                 style={{
                                   background: 'rgba(168, 85, 247, 0.12)',
                                   border: '1px solid rgba(168, 85, 247, 0.3)',
-                                  color: '#c084fc',
+                                  color: '#6d28d9',
                                   padding: '4px 6px',
                                   borderRadius: '6px',
                                   fontSize: '0.74rem',
@@ -757,39 +757,39 @@ export default function AdminAttendance() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
+          backgroundColor: 'rgba(11, 31, 58, 0.55)',
           backdropFilter: 'blur(8px)',
           padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
             borderRadius: '22px',
             width: '100%',
             maxWidth: '680px',
             maxHeight: '90vh',
             overflowY: 'auto',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+            boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             {/* Modal Header */}
             <div style={{
               padding: '20px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid #cbd5e1',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               position: 'sticky',
               top: 0,
-              background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
+              background: '#ffffff',
               zIndex: 10
             }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#f8fafc' }}>
+                <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0b1f3a' }}>
                   {selectedEmpName} — {dayDetails.date_display}
                 </h2>
-                <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.82rem', color: '#475569' }}>
                   Attendance Verification Record
                 </span>
               </div>
@@ -798,7 +798,7 @@ export default function AdminAttendance() {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#94a3b8',
+                  color: '#475569',
                   cursor: 'pointer',
                   padding: '6px'
                 }}
@@ -811,8 +811,8 @@ export default function AdminAttendance() {
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
               {/* Overall Attendance Summary Box */}
               <div style={{
-                background: 'rgba(8, 13, 25, 0.85)',
-                border: '1px solid rgba(148, 163, 184, 0.12)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '16px',
                 padding: '18px 22px',
                 display: 'grid',
@@ -820,30 +820,30 @@ export default function AdminAttendance() {
                 gap: '14px'
               }}>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Status</div>
+                  <div style={{ fontSize: '0.75rem', color: '#475569' }}>Status</div>
                   <div style={{ marginTop: '4px' }}>{getStatusBadge(dayDetails.status)}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Check In</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#475569' }}>Check In</div>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_in_exact || dayDetails.check_in_time}
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Check Out</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#475569' }}>Check Out</div>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_out_exact || dayDetails.check_out_time}
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Total Worked</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#475569' }}>Total Worked</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f294d', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.duration_formatted}
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Overtime</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fbbf24', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#475569' }}>Overtime</div>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: '#b45309', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.overtime_formatted}
                   </div>
                 </div>
@@ -851,8 +851,8 @@ export default function AdminAttendance() {
 
               {/* Check-In Verification Section */}
               <div style={{
-                background: 'rgba(8, 13, 25, 0.85)',
-                border: '1px solid rgba(148, 163, 184, 0.12)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '16px',
                 padding: '20px',
                 display: 'flex',
@@ -860,10 +860,10 @@ export default function AdminAttendance() {
                 gap: '14px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#34d399', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#047857', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={18} /> Check-In Verification
                   </h3>
-                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '0.85rem', color: '#475569', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_in_exact || dayDetails.check_in_time}
                   </span>
                 </div>
@@ -871,10 +871,10 @@ export default function AdminAttendance() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                   {/* Location column */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>GPS Location</div>
+                    <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>GPS Location</div>
                     {dayDetails.check_in_latitude ? (
                       <>
-                        <div style={{ fontSize: '0.88rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                        <div style={{ fontSize: '0.88rem', color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                           Latitude: {Number(dayDetails.check_in_latitude).toFixed(6)}<br />
                           Longitude: {Number(dayDetails.check_in_longitude).toFixed(6)}<br />
                           Accuracy: {Number(dayDetails.check_in_accuracy).toFixed(0)} meters
@@ -891,7 +891,7 @@ export default function AdminAttendance() {
                           })}
                           style={{
                             alignSelf: 'flex-start',
-                            background: '#2563eb',
+                            background: '#0f294d',
                             color: '#ffffff',
                             border: 'none',
                             borderRadius: '8px',
@@ -915,7 +915,7 @@ export default function AdminAttendance() {
 
                   {/* Selfie column */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>Check-in Selfie</div>
+                    <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>Check-in Selfie</div>
                     {dayDetails.check_in_selfie ? (
                       <div
                         onClick={() => setSelfieModal({
@@ -952,7 +952,7 @@ export default function AdminAttendance() {
                         <div style={{
                           position: 'absolute',
                           inset: 0,
-                          background: 'rgba(0, 0, 0, 0.3)',
+                          background: '#f1f5f9',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -975,8 +975,8 @@ export default function AdminAttendance() {
 
               {/* Check-Out Verification Section */}
               <div style={{
-                background: 'rgba(8, 13, 25, 0.85)',
-                border: '1px solid rgba(148, 163, 184, 0.12)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '16px',
                 padding: '20px',
                 display: 'flex',
@@ -984,10 +984,10 @@ export default function AdminAttendance() {
                 gap: '14px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#c084fc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#6d28d9', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={18} /> Check-Out Verification
                   </h3>
-                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '0.85rem', color: '#475569', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.check_out_exact || dayDetails.check_out_time}
                   </span>
                 </div>
@@ -995,10 +995,10 @@ export default function AdminAttendance() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                   {/* Location column */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>GPS Location</div>
+                    <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>GPS Location</div>
                     {dayDetails.check_out_latitude ? (
                       <>
-                        <div style={{ fontSize: '0.88rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                        <div style={{ fontSize: '0.88rem', color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                           Latitude: {Number(dayDetails.check_out_latitude).toFixed(6)}<br />
                           Longitude: {Number(dayDetails.check_out_longitude).toFixed(6)}<br />
                           Accuracy: {Number(dayDetails.check_out_accuracy).toFixed(0)} meters
@@ -1039,7 +1039,7 @@ export default function AdminAttendance() {
 
                   {/* Selfie column */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>Check-out Selfie</div>
+                    <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>Check-out Selfie</div>
                     {dayDetails.check_out_selfie ? (
                       <div
                         onClick={() => setSelfieModal({
@@ -1076,7 +1076,7 @@ export default function AdminAttendance() {
                         <div style={{
                           position: 'absolute',
                           inset: 0,
-                          background: 'rgba(0, 0, 0, 0.3)',
+                          background: '#f1f5f9',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1100,7 +1100,7 @@ export default function AdminAttendance() {
               {/* Overtime / Night Shift Verification Section */}
               {(dayDetails.ot_check_in_time !== '—' || dayDetails.ot_work_minutes > 0 || dayDetails.ot_status === 'ACTIVE') && (
                 <div style={{
-                  background: 'rgba(8, 13, 25, 0.85)',
+                  background: '#f8fafc',
                   border: '1px solid rgba(168, 85, 247, 0.3)',
                   borderRadius: '16px',
                   padding: '20px',
@@ -1109,13 +1109,13 @@ export default function AdminAttendance() {
                   gap: '14px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#c084fc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#6d28d9', display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <Moon size={18} /> Overtime / Night Shift Verification
                     </h3>
                     <span style={{
-                      background: 'rgba(168, 85, 247, 0.15)',
+                      background: '#f5f3ff',
                       border: '1px solid rgba(168, 85, 247, 0.3)',
-                      color: '#c084fc',
+                      color: '#6d28d9',
                       padding: '2px 8px',
                       borderRadius: '9999px',
                       fontSize: '0.78rem',
@@ -1126,14 +1126,14 @@ export default function AdminAttendance() {
                   </div>
 
                   {/* Overtime Check-In */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', paddingBottom: '14px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>
+                      <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>
                         OT Check-In ({dayDetails.ot_check_in_exact || dayDetails.ot_check_in_time})
                       </div>
                       {dayDetails.ot_check_in_latitude ? (
                         <>
-                          <div style={{ fontSize: '0.85rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                          <div style={{ fontSize: '0.85rem', color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                             Latitude: {Number(dayDetails.ot_check_in_latitude).toFixed(6)}<br />
                             Longitude: {Number(dayDetails.ot_check_in_longitude).toFixed(6)}<br />
                             Accuracy: {Number(dayDetails.ot_check_in_accuracy).toFixed(0)} meters
@@ -1149,7 +1149,7 @@ export default function AdminAttendance() {
                             })}
                             style={{
                               alignSelf: 'flex-start',
-                              background: '#2563eb',
+                              background: '#0f294d',
                               color: '#ffffff',
                               border: 'none',
                               borderRadius: '8px',
@@ -1172,7 +1172,7 @@ export default function AdminAttendance() {
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>OT Check-In Selfie</div>
+                      <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>OT Check-In Selfie</div>
                       {dayDetails.ot_check_in_selfie ? (
                         <div
                           onClick={() => setSelfieModal({
@@ -1209,7 +1209,7 @@ export default function AdminAttendance() {
                           <div style={{
                             position: 'absolute',
                             inset: 0,
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: '#f1f5f9',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -1232,12 +1232,12 @@ export default function AdminAttendance() {
                   {/* Overtime Check-Out */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>
+                      <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>
                         OT Check-Out ({dayDetails.ot_check_out_exact || dayDetails.ot_check_out_time})
                       </div>
                       {dayDetails.ot_check_out_latitude ? (
                         <>
-                          <div style={{ fontSize: '0.85rem', color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+                          <div style={{ fontSize: '0.85rem', color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
                             Latitude: {Number(dayDetails.ot_check_out_latitude).toFixed(6)}<br />
                             Longitude: {Number(dayDetails.ot_check_out_longitude).toFixed(6)}<br />
                             Accuracy: {Number(dayDetails.ot_check_out_accuracy).toFixed(0)} meters
@@ -1276,7 +1276,7 @@ export default function AdminAttendance() {
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>OT Check-Out Selfie</div>
+                      <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 600 }}>OT Check-Out Selfie</div>
                       {dayDetails.ot_check_out_selfie ? (
                         <div
                           onClick={() => setSelfieModal({
@@ -1313,7 +1313,7 @@ export default function AdminAttendance() {
                           <div style={{
                             position: 'absolute',
                             inset: 0,
-                            background: 'rgba(0, 0, 0, 0.3)',
+                            background: '#f1f5f9',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',

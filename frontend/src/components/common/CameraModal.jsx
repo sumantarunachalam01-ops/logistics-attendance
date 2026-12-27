@@ -46,7 +46,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        await videoRef.current.play().catch(() => {});
+        await videoRef.current.play().catch(() => { });
       }
     } catch (err) {
       console.warn("Camera access error:", err);
@@ -130,25 +130,25 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: 'rgba(0, 0, 0, 0.85)',
+      backgroundColor: 'rgba(11, 31, 58, 0.55)',
       backdropFilter: 'blur(8px)',
       padding: '16px'
     }}>
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.15)',
+        background: '#ffffff',
+        border: '1px solid #cbd5e1',
         borderRadius: '20px',
         width: '100%',
         maxWidth: '460px',
         overflow: 'hidden',
-        boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+        boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
         display: 'flex',
         flexDirection: 'column'
       }}>
         {/* Header */}
         <div style={{
           padding: '16px 20px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          borderBottom: '1px solid #cbd5e1',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
@@ -162,13 +162,13 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#38bdf8'
+              color: '#0f294d'
             }}>
               <Camera size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#f8fafc' }}>{title}</h3>
-              <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>Live camera capture only</p>
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b1f3a' }}>{title}</h3>
+              <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>Live camera capture only</p>
             </div>
           </div>
           <button
@@ -176,7 +176,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: '#475569',
               cursor: 'pointer',
               padding: '6px',
               borderRadius: '8px'
@@ -221,7 +221,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
                 onClick={startCamera}
                 disabled={loadingCamera}
                 style={{
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                  background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '10px',
@@ -232,7 +232,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
                   alignItems: 'center',
                   gap: '8px',
                   cursor: loadingCamera ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)'
+                  boxShadow: '0 4px 12px rgba(11, 31, 58, 0.22)'
                 }}
               >
                 <RefreshCw size={16} style={{ animation: loadingCamera ? 'spin 1s linear infinite' : 'none' }} />
@@ -282,8 +282,8 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
         {/* Footer Actions */}
         <div style={{
           padding: '18px 20px',
-          background: 'rgba(8, 13, 25, 0.85)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#f8fafc',
+          borderTop: '1px solid #e2e8f0',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -296,9 +296,9 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
                 onClick={handleRetake}
                 style={{
                   flex: 1,
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  color: '#e2e8f0',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  background: '#f1f5f9',
+                  color: '#1e293b',
+                  border: '1px solid #cbd5e1',
                   borderRadius: '12px',
                   padding: '12px',
                   fontSize: '0.92rem',
@@ -342,7 +342,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
               disabled={loadingCamera || !!cameraError}
               style={{
                 width: '100%',
-                background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '12px',
@@ -355,7 +355,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
                 gap: '8px',
                 cursor: loadingCamera || cameraError ? 'not-allowed' : 'pointer',
                 opacity: loadingCamera || cameraError ? 0.5 : 1,
-                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)'
+                boxShadow: '0 4px 14px rgba(11, 31, 58, 0.28)'
               }}
             >
               <Camera size={20} />

@@ -72,25 +72,25 @@ export default function SelfieModal({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: 'rgba(0, 0, 0, 0.85)',
+      backgroundColor: 'rgba(11, 31, 58, 0.55)',
       backdropFilter: 'blur(8px)',
       padding: '16px'
     }}>
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.15)',
+        background: '#ffffff',
+        border: '1px solid #cbd5e1',
         borderRadius: '20px',
         width: '100%',
         maxWidth: '440px',
         overflow: 'hidden',
-        boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+        boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
         display: 'flex',
         flexDirection: 'column'
       }}>
         {/* Header */}
         <div style={{
           padding: '16px 20px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          borderBottom: '1px solid #cbd5e1',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
@@ -100,17 +100,17 @@ export default function SelfieModal({
               width: '36px',
               height: '36px',
               borderRadius: '10px',
-              background: 'rgba(56, 189, 248, 0.15)',
+              background: 'rgba(15, 41, 77, 0.08)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#38bdf8'
+              color: '#0f294d'
             }}>
               <Camera size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#f8fafc' }}>{title}</h3>
-              {employeeName && <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>{employeeName}</p>}
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b1f3a' }}>{title}</h3>
+              {employeeName && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>{employeeName}</p>}
             </div>
           </div>
           <button
@@ -118,7 +118,7 @@ export default function SelfieModal({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: '#475569',
               cursor: 'pointer',
               padding: '6px',
               borderRadius: '8px'
@@ -133,39 +133,39 @@ export default function SelfieModal({
           position: 'relative',
           width: '100%',
           aspectRatio: '1/1',
-          background: '#030712',
+          background: error || loading ? '#f8fafc' : '#030712',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           overflow: 'hidden'
         }}>
           {loading ? (
-            <div style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Loading secure selfie...</div>
+            <div style={{ color: '#475569', fontSize: '0.9rem' }}>Loading secure selfie...</div>
           ) : error ? (
-            <div style={{ padding: '28px 24px', textAlign: 'center', color: '#94a3b8', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+            <div style={{ padding: '28px 24px', textAlign: 'center', color: '#475569', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
               <div style={{
                 width: '56px',
                 height: '56px',
                 borderRadius: '50%',
-                background: 'rgba(16, 185, 129, 0.15)',
+                background: '#ecfdf5',
                 border: '1px solid rgba(16, 185, 129, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#34d399'
+                color: '#047857'
               }}>
                 <ShieldCheck size={28} />
               </div>
               <div>
-                <h4 style={{ margin: '0 0 4px 0', color: '#f8fafc', fontSize: '0.98rem', fontWeight: 600 }}>
+                <h4 style={{ margin: '0 0 4px 0', color: '#0b1f3a', fontSize: '0.98rem', fontWeight: 600 }}>
                   Verified Live Capture
                 </h4>
-                <p style={{ margin: '0 0 8px 0', fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.4 }}>
+                <p style={{ margin: '0 0 8px 0', fontSize: '0.82rem', color: '#475569', lineHeight: 1.4 }}>
                   {emptyNote} at {time || 'check-in'}.
                 </p>
                 <div style={{
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(148, 163, 184, 0.12)',
+                  background: '#f1f5f9',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '10px',
                   padding: '8px 12px',
                   fontSize: '0.75rem',
@@ -177,9 +177,9 @@ export default function SelfieModal({
               <button
                 onClick={() => setRetryKey(k => k + 1)}
                 style={{
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                  color: '#38bdf8',
+                  background: 'rgba(15, 41, 77, 0.08)',
+                  border: '1px solid rgba(15, 41, 77, 0.26)',
+                  color: '#0f294d',
                   padding: '6px 14px',
                   borderRadius: '8px',
                   fontSize: '0.8rem',
@@ -226,13 +226,13 @@ export default function SelfieModal({
         {/* Footer info */}
         <div style={{
           padding: '14px 20px',
-          background: 'rgba(8, 13, 25, 0.85)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#f8fafc',
+          borderTop: '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+          <span style={{ fontSize: '0.82rem', color: '#475569' }}>
             {time ? `Captured at ${time}` : 'Live device capture'}
           </span>
           <span style={{ fontSize: '0.8rem', color: '#64748b' }}>

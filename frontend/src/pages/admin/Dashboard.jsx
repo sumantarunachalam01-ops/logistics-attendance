@@ -65,8 +65,8 @@ export default function AdminDashboard() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            background: 'rgba(16, 185, 129, 0.15)',
-            color: '#34d399',
+            background: '#ecfdf5',
+            color: '#047857',
             border: '1px solid rgba(16, 185, 129, 0.3)',
             padding: '3px 10px',
             borderRadius: '9999px',
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
             alignItems: 'center',
             gap: '6px',
             background: 'rgba(59, 130, 246, 0.15)',
-            color: '#60a5fa',
+            color: '#1d4ed8',
             border: '1px solid rgba(59, 130, 246, 0.3)',
             padding: '3px 10px',
             borderRadius: '9999px',
@@ -99,8 +99,8 @@ export default function AdminDashboard() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            background: 'rgba(245, 158, 11, 0.15)',
-            color: '#fbbf24',
+            background: '#fffbeb',
+            color: '#b45309',
             border: '1px solid rgba(245, 158, 11, 0.3)',
             padding: '3px 10px',
             borderRadius: '9999px',
@@ -116,8 +116,8 @@ export default function AdminDashboard() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            background: 'rgba(168, 85, 247, 0.2)',
-            color: '#c084fc',
+            background: '#f5f3ff',
+            color: '#6d28d9',
             border: '1px solid rgba(168, 85, 247, 0.4)',
             padding: '3px 10px',
             borderRadius: '9999px',
@@ -133,8 +133,8 @@ export default function AdminDashboard() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            background: 'rgba(239, 68, 68, 0.15)',
-            color: '#f87171',
+            background: '#fef2f2',
+            color: '#b91c1c',
             border: '1px solid rgba(239, 68, 68, 0.3)',
             padding: '3px 10px',
             borderRadius: '9999px',
@@ -152,11 +152,11 @@ export default function AdminDashboard() {
       {/* Page Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.02em' }}>
+          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a', letterSpacing: '-0.02em' }}>
             Today's Attendance
           </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', fontSize: '0.9rem', marginTop: '4px' }}>
-            <Calendar size={15} style={{ color: '#38bdf8' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontSize: '0.9rem', marginTop: '4px' }}>
+            <Calendar size={15} style={{ color: '#0f294d' }} />
             <span>{stats?.today_formatted || new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
             <span>•</span>
             <span>Live IST Roster</span>
@@ -170,9 +170,9 @@ export default function AdminDashboard() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: 'rgba(20, 30, 52, 0.86)',
-            border: '1px solid rgba(148, 163, 184, 0.16)',
-            color: '#f1f5f9',
+            background: '#f8fafc',
+            border: '1px solid #cbd5e1',
+            color: '#0f172a',
             padding: '9px 16px',
             borderRadius: '10px',
             fontSize: '0.88rem',
@@ -193,30 +193,30 @@ export default function AdminDashboard() {
       }}>
         {/* Total Staff */}
         <div style={{
-          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-          border: '1px solid rgba(148, 163, 184, 0.12)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
         }}>
           <div style={{
             width: '48px',
             height: '48px',
             borderRadius: '12px',
-            background: 'rgba(99, 102, 241, 0.15)',
+            background: 'rgba(15, 41, 77, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#818cf8'
+            color: '#1e4b8a'
           }}>
             <Users size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Total Staff</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Total Staff</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a', lineHeight: 1.1 }}>
               {stats?.total_staff ?? '—'}
             </div>
           </div>
@@ -224,30 +224,30 @@ export default function AdminDashboard() {
 
         {/* Present */}
         <div style={{
-          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-          border: '1px solid rgba(148, 163, 184, 0.12)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
         }}>
           <div style={{
             width: '48px',
             height: '48px',
             borderRadius: '12px',
-            background: 'rgba(16, 185, 129, 0.15)',
+            background: '#ecfdf5',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#34d399'
+            color: '#047857'
           }}>
             <CheckCircle2 size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Present</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#34d399', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Present</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#047857', lineHeight: 1.1 }}>
               {stats?.present ?? '—'}
             </div>
           </div>
@@ -255,30 +255,30 @@ export default function AdminDashboard() {
 
         {/* Absent */}
         <div style={{
-          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-          border: '1px solid rgba(148, 163, 184, 0.12)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
         }}>
           <div style={{
             width: '48px',
             height: '48px',
             borderRadius: '12px',
-            background: 'rgba(239, 68, 68, 0.15)',
+            background: '#fef2f2',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#f87171'
+            color: '#b91c1c'
           }}>
             <XCircle size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Absent</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f87171', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Absent</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#b91c1c', lineHeight: 1.1 }}>
               {stats?.absent ?? '—'}
             </div>
           </div>
@@ -286,30 +286,30 @@ export default function AdminDashboard() {
 
         {/* Currently Working */}
         <div style={{
-          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-          border: '1px solid rgba(148, 163, 184, 0.12)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
         }}>
           <div style={{
             width: '48px',
             height: '48px',
             borderRadius: '12px',
-            background: 'rgba(56, 189, 248, 0.15)',
+            background: 'rgba(15, 41, 77, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#38bdf8'
+            color: '#0f294d'
           }}>
             <Clock size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Currently Working</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#38bdf8', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Currently Working</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f294d', lineHeight: 1.1 }}>
               {stats?.currently_working ?? '—'}
             </div>
           </div>
@@ -317,30 +317,30 @@ export default function AdminDashboard() {
 
         {/* Completed Attendance */}
         <div style={{
-          background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-          border: '1px solid rgba(148, 163, 184, 0.12)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '16px',
           padding: '20px',
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
         }}>
           <div style={{
             width: '48px',
             height: '48px',
             borderRadius: '12px',
-            background: 'rgba(168, 85, 247, 0.15)',
+            background: '#f5f3ff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#c084fc'
+            color: '#6d28d9'
           }}>
             <CheckCheck size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>Completed</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#c084fc', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Completed</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#6d28d9', lineHeight: 1.1 }}>
               {stats?.completed ?? '—'}
             </div>
           </div>
@@ -349,23 +349,23 @@ export default function AdminDashboard() {
 
       {/* Today's Roster Table */}
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(148, 163, 184, 0.12)',
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
         borderRadius: '20px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+        boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
       }}>
         <div style={{
           padding: '20px 24px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
             Staff Today's Roster
           </h2>
-          <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+          <span style={{ fontSize: '0.85rem', color: '#475569' }}>
             Click an employee to open their monthly attendance record
           </span>
         </div>
@@ -373,26 +373,26 @@ export default function AdminDashboard() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
             <thead>
-              <tr style={{ background: 'rgba(8, 13, 25, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Employee</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Status</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Check In</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Check Out</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600 }}>Hours</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'center' }}>Location</th>
-                <th style={{ padding: '14px 20px', color: '#94a3b8', fontWeight: 600, textAlign: 'center' }}>Selfie</th>
+              <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Employee</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Check In</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Check Out</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600 }}>Hours</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600, textAlign: 'center' }}>Location</th>
+                <th style={{ padding: '14px 20px', color: '#475569', fontWeight: 600, textAlign: 'center' }}>Selfie</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#475569' }}>
                     Loading today's attendance roster...
                   </td>
                 </tr>
               ) : roster.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#94a3b8' }}>
+                  <td colSpan="7" style={{ padding: '36px', textAlign: 'center', color: '#475569' }}>
                     No staff members found.
                   </td>
                 </tr>
@@ -401,11 +401,11 @@ export default function AdminDashboard() {
                   <tr
                     key={row.employee_id}
                     style={{
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                      borderBottom: '1px solid #f1f5f9',
                       transition: 'background 0.15s ease',
                       cursor: 'pointer'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)'}
+                    onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'}
                     onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     onClick={() => navigate(`/admin/attendance?employee_id=${row.employee_id}`)}
                   >
@@ -416,8 +416,8 @@ export default function AdminDashboard() {
                           width: '34px',
                           height: '34px',
                           borderRadius: '50%',
-                          background: 'rgba(37, 99, 235, 0.15)',
-                          color: '#38bdf8',
+                          background: 'rgba(15, 41, 77, 0.08)',
+                          color: '#0f294d',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -427,8 +427,8 @@ export default function AdminDashboard() {
                           {row.full_name.charAt(0)}
                         </div>
                         <div>
-                          <div style={{ fontWeight: 600, color: '#f1f5f9' }}>{row.full_name}</div>
-                          <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                          <div style={{ fontWeight: 600, color: '#0f172a' }}>{row.full_name}</div>
+                          <div style={{ fontSize: '0.78rem', color: '#475569' }}>
                             {row.employee_code} • {row.department}
                           </div>
                         </div>
@@ -441,20 +441,20 @@ export default function AdminDashboard() {
                     </td>
 
                     {/* Check In */}
-                    <td style={{ padding: '16px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
+                    <td style={{ padding: '16px 20px', color: '#0f172a', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                       <div>{row.check_in_formatted}</div>
                       {row.ot_check_in_formatted && row.ot_check_in_formatted !== '—' && (
-                        <div style={{ fontSize: '0.73rem', color: '#c084fc', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.73rem', color: '#6d28d9', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
                           <Moon size={10} /> OT: {row.ot_check_in_formatted}
                         </div>
                       )}
                     </td>
 
                     {/* Check Out */}
-                    <td style={{ padding: '16px 20px', color: '#f1f5f9', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
+                    <td style={{ padding: '16px 20px', color: '#0f172a', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                       <div>{row.check_out_formatted}</div>
                       {row.ot_check_out_formatted && row.ot_check_out_formatted !== '—' && (
-                        <div style={{ fontSize: '0.73rem', color: '#c084fc', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.73rem', color: '#6d28d9', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
                           <Moon size={10} /> OT: {row.ot_check_out_formatted}
                         </div>
                       )}
@@ -486,9 +486,9 @@ export default function AdminDashboard() {
                             })}
                             title="View Check-In Coordinates on Map"
                             style={{
-                              background: 'rgba(56, 189, 248, 0.12)',
-                              border: '1px solid rgba(56, 189, 248, 0.3)',
-                              color: '#38bdf8',
+                              background: 'rgba(15, 41, 77, 0.07)',
+                              border: '1px solid rgba(15, 41, 77, 0.26)',
+                              color: '#0f294d',
                               padding: '4px 7px',
                               borderRadius: '6px',
                               fontSize: '0.75rem',
@@ -516,7 +516,7 @@ export default function AdminDashboard() {
                             style={{
                               background: 'rgba(168, 85, 247, 0.12)',
                               border: '1px solid rgba(168, 85, 247, 0.3)',
-                              color: '#c084fc',
+                              color: '#6d28d9',
                               padding: '4px 7px',
                               borderRadius: '6px',
                               fontSize: '0.75rem',
@@ -606,9 +606,9 @@ export default function AdminDashboard() {
                             })}
                             title="View Verified Check-In Selfie"
                             style={{
-                              background: 'rgba(16, 185, 129, 0.12)',
+                              background: '#ecfdf5',
                               border: '1px solid rgba(16, 185, 129, 0.3)',
-                              color: '#34d399',
+                              color: '#047857',
                               padding: '4px 6px',
                               borderRadius: '6px',
                               fontSize: '0.74rem',
@@ -635,7 +635,7 @@ export default function AdminDashboard() {
                             style={{
                               background: 'rgba(168, 85, 247, 0.12)',
                               border: '1px solid rgba(168, 85, 247, 0.3)',
-                              color: '#c084fc',
+                              color: '#6d28d9',
                               padding: '4px 6px',
                               borderRadius: '6px',
                               fontSize: '0.74rem',

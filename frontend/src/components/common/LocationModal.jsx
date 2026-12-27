@@ -127,25 +127,25 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: 'rgba(0, 0, 0, 0.8)',
+      backgroundColor: 'rgba(11, 31, 58, 0.52)',
       backdropFilter: 'blur(8px)',
       padding: '16px'
     }}>
       <div style={{
-        background: 'linear-gradient(180deg, rgba(16, 24, 42, 0.92) 0%, rgba(10, 16, 30, 0.94) 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.15)',
+        background: '#ffffff',
+        border: '1px solid #cbd5e1',
         borderRadius: '20px',
         width: '100%',
         maxWidth: '560px',
         overflow: 'hidden',
-        boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+        boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
         display: 'flex',
         flexDirection: 'column'
       }}>
         {/* Header */}
         <div style={{
           padding: '16px 20px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          borderBottom: '1px solid #cbd5e1',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
@@ -159,13 +159,13 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#34d399'
+              color: '#047857'
             }}>
               <MapPin size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#f8fafc' }}>{title}</h3>
-              {time && <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>Recorded at {time}</p>}
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b1f3a' }}>{title}</h3>
+              {time && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>Recorded at {time}</p>}
             </div>
           </div>
           <button
@@ -173,7 +173,7 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: '#475569',
               cursor: 'pointer',
               padding: '6px',
               borderRadius: '8px'
@@ -189,15 +189,15 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
           style={{
             width: '100%',
             height: '360px',
-            background: 'rgba(8, 13, 25, 0.85)'
+            background: '#f8fafc'
           }}
         />
 
         {/* Coords & Accuracy Bar */}
         <div style={{
           padding: '16px 20px',
-          background: 'rgba(8, 13, 25, 0.85)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#f8fafc',
+          borderTop: '1px solid #e2e8f0',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -205,8 +205,8 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
           gap: '12px'
         }}>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '2px' }}>GPS Coordinates</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#f1f5f9', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.8rem', color: '#475569', marginBottom: '2px' }}>GPS Coordinates</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
               Lat: {isNaN(latNum) ? '—' : latNum.toFixed(6)} | Lng: {isNaN(lngNum) ? '—' : lngNum.toFixed(6)}
             </div>
           </div>
@@ -214,9 +214,9 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            background: 'rgba(16, 185, 129, 0.12)',
+            background: '#ecfdf5',
             border: '1px solid rgba(16, 185, 129, 0.25)',
-            color: '#34d399',
+            color: '#047857',
             padding: '6px 12px',
             borderRadius: '9999px',
             fontSize: '0.82rem',
