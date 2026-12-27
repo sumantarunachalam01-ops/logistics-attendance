@@ -286,29 +286,29 @@ export default function StaffDashboard() {
       <div style={{
         background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
         border: '1px solid #e2e8f0',
-        borderRadius: '20px',
+        borderRadius: '4px',
         padding: '24px',
-        boxShadow: '0 8px 24px -8px rgba(11, 31, 58, 0.12)'
+        boxShadow: '0 2px 6px -1px rgba(0, 32, 74, 0.08)'
       }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0b2239', marginBottom: '4px' }}>
+        <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#00204a', marginBottom: '4px' }}>
           {getGreeting()}, {user?.full_name || 'Staff'}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', fontSize: '0.9rem', marginBottom: '14px' }}>
-          <Calendar size={16} style={{ color: '#0b58a8' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#4a5568', fontSize: '0.9rem', marginBottom: '14px' }}>
+          <Calendar size={16} style={{ color: '#0056b3' }} />
           <span>{liveDate || 'Loading date...'}</span>
         </div>
 
         <div style={{
           background: '#f1f5f9',
           border: '1px solid #e2e8f0',
-          borderRadius: '12px',
+          borderRadius: '4px',
           padding: '10px 16px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <span style={{ fontSize: '0.85rem', color: '#475569' }}>Current IST Time</span>
-          <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0b58a8', letterSpacing: '0.02em', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Current IST Time</span>
+          <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0056b3', letterSpacing: '0.02em', fontFamily: 'var(--font-mono)' }}>
             {liveTime || '—'}
           </span>
         </div>
@@ -319,7 +319,7 @@ export default function StaffDashboard() {
         <div style={{
           background: '#fef2f2',
           border: '1px solid rgba(239, 68, 68, 0.3)',
-          borderRadius: '14px',
+          borderRadius: '4px',
           padding: '14px 16px',
           color: '#b91c1c',
           display: 'flex',
@@ -337,7 +337,7 @@ export default function StaffDashboard() {
         <div style={{
           background: 'linear-gradient(135deg, #ecfdf5 0%, rgba(5, 150, 105, 0.1) 100%)',
           border: '1px solid rgba(16, 185, 129, 0.4)',
-          borderRadius: '18px',
+          borderRadius: '4px',
           padding: '20px',
           display: 'flex',
           flexDirection: 'column',
@@ -347,31 +347,31 @@ export default function StaffDashboard() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <CheckCircle2 size={24} style={{ color: confirmation.type?.startsWith('OVERTIME') ? '#c084fc' : '#34d399' }} />
             <div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#00204a' }}>
                 {confirmation.type === 'START' ? 'Attendance Started Successfully' :
                  confirmation.type === 'OVERTIME_START' ? 'Overtime Started Successfully' :
                  confirmation.type === 'OVERTIME_END' ? 'Overtime Completed Successfully' :
                  'Attendance Completed Successfully'}
               </div>
-              <div style={{ fontSize: '0.82rem', color: '#475569' }}>Official server timestamp recorded in IST</div>
+              <div style={{ fontSize: '0.82rem', color: '#4a5568' }}>Official server timestamp recorded in IST</div>
             </div>
           </div>
 
           {confirmation.type === 'START' ? (
             <div style={{
               background: '#f8fafc',
-              borderRadius: '12px',
+              borderRadius: '4px',
               padding: '14px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
               fontSize: '0.92rem'
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0f172a', fontWeight: 600 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0b1526', fontWeight: 600 }}>
                 <span>Start Time:</span>
                 <span style={{ color: '#047857' }}>{confirmation.time}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0b58a8', fontSize: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0056b3', fontSize: '0.85rem' }}>
                 <MapPin size={15} /> <span>Location Captured (±{confirmation.acc}m)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#047857', fontSize: '0.85rem' }}>
@@ -384,18 +384,18 @@ export default function StaffDashboard() {
           ) : confirmation.type === 'OVERTIME_START' ? (
             <div style={{
               background: '#f8fafc',
-              borderRadius: '12px',
+              borderRadius: '4px',
               padding: '14px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
               fontSize: '0.92rem'
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0f172a', fontWeight: 600 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0b1526', fontWeight: 600 }}>
                 <span>Overtime Start Time:</span>
                 <span style={{ color: '#6d28d9' }}>{confirmation.time}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0b58a8', fontSize: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0056b3', fontSize: '0.85rem' }}>
                 <MapPin size={15} /> <span>OT Location Captured (±{confirmation.acc}m)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6d28d9', fontSize: '0.85rem' }}>
@@ -408,20 +408,20 @@ export default function StaffDashboard() {
           ) : confirmation.type === 'OVERTIME_END' ? (
             <div style={{
               background: '#f8fafc',
-              borderRadius: '12px',
+              borderRadius: '4px',
               padding: '14px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
               fontSize: '0.92rem'
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4a5568' }}>
                 <span>OT Check In:</span>
-                <span style={{ color: '#0f172a', fontWeight: 600 }}>{confirmation.checkIn}</span>
+                <span style={{ color: '#0b1526', fontWeight: 600 }}>{confirmation.checkIn}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4a5568' }}>
                 <span>OT Check Out:</span>
-                <span style={{ color: '#0f172a', fontWeight: 600 }}>{confirmation.checkOut}</span>
+                <span style={{ color: '#0b1526', fontWeight: 600 }}>{confirmation.checkOut}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6d28d9', fontSize: '0.85rem' }}>
                 <MapPin size={15} /> <span>OT Out Location Captured (±{confirmation.acc || 15}m)</span>
@@ -442,7 +442,7 @@ export default function StaffDashboard() {
                 <span>{confirmation.duration}</span>
               </div>
               {confirmation.totalDayWork && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0b58a8', fontWeight: 700, fontSize: '0.95rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0056b3', fontWeight: 700, fontSize: '0.95rem' }}>
                   <span>Total Day Work:</span>
                   <span>{confirmation.totalDayWork}</span>
                 </div>
@@ -451,20 +451,20 @@ export default function StaffDashboard() {
           ) : (
             <div style={{
               background: '#f8fafc',
-              borderRadius: '12px',
+              borderRadius: '4px',
               padding: '14px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
               fontSize: '0.92rem'
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4a5568' }}>
                 <span>Check In:</span>
-                <span style={{ color: '#0f172a', fontWeight: 600 }}>{confirmation.checkIn}</span>
+                <span style={{ color: '#0b1526', fontWeight: 600 }}>{confirmation.checkIn}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4a5568' }}>
                 <span>Check Out:</span>
-                <span style={{ color: '#0f172a', fontWeight: 600 }}>{confirmation.checkOut}</span>
+                <span style={{ color: '#0b1526', fontWeight: 600 }}>{confirmation.checkOut}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6d28d9', fontSize: '0.85rem' }}>
                 <MapPin size={15} /> <span>Out Location Captured (±{confirmation.acc || 15}m)</span>
@@ -493,7 +493,7 @@ export default function StaffDashboard() {
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '20px',
+        borderRadius: '4px',
         padding: '24px',
         display: 'flex',
         flexDirection: 'column',
@@ -502,7 +502,7 @@ export default function StaffDashboard() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
-            <span style={{ fontSize: '0.78rem', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.78rem', color: '#4a5568', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
               Today's Attendance
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
@@ -558,7 +558,7 @@ export default function StaffDashboard() {
                   gap: '6px',
                   background: 'rgba(148, 163, 184, 0.15)',
                   border: '1px solid rgba(148, 163, 184, 0.3)',
-                  color: '#334155',
+                  color: '#2d3748',
                   padding: '4px 12px',
                   borderRadius: '9999px',
                   fontWeight: 700,
@@ -573,7 +573,7 @@ export default function StaffDashboard() {
           <div style={{
             width: '44px',
             height: '44px',
-            borderRadius: '12px',
+            borderRadius: '4px',
             background: isOtWorking ? '#f5f3ff' : isWorking ? '#ecfdf5' : 'rgba(15, 41, 77, 0.08)',
             display: 'flex',
             alignItems: 'center',
@@ -587,7 +587,7 @@ export default function StaffDashboard() {
         {/* STATE 1: NOT STARTED (Neither regular shift nor overtime is active) */}
         {isNotStarted && !isOtWorking && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <p style={{ margin: 0, fontSize: '0.9rem', color: '#475569', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: '#4a5568', lineHeight: 1.5 }}>
               Ready to begin your work day? Press below to verify your GPS location and live camera selfie.
             </p>
 
@@ -597,7 +597,7 @@ export default function StaffDashboard() {
               style={{
                 width: '100%',
                 padding: '20px',
-                borderRadius: '16px',
+                borderRadius: '4px',
                 background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                 color: '#ffffff',
                 border: 'none',
@@ -634,7 +634,7 @@ export default function StaffDashboard() {
               style={{
                 width: '100%',
                 padding: '12px',
-                borderRadius: '12px',
+                borderRadius: '4px',
                 background: '#f5f3ff',
                 border: '1px solid rgba(139, 92, 246, 0.3)',
                 color: '#6d28d9',
@@ -660,30 +660,30 @@ export default function StaffDashboard() {
             <div style={{
               background: '#f8fafc',
               border: '1px solid #e2e8f0',
-              borderRadius: '14px',
+              borderRadius: '4px',
               padding: '16px',
               display: 'flex',
               flexDirection: 'column',
               gap: '10px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#475569' }}>Started:</span>
-                <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0f172a' }}>
+                <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Started:</span>
+                <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0b1526' }}>
                   {todayData.check_in_formatted}
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#475569' }}>Current working time:</span>
+                <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Current working time:</span>
                 <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#047857', fontFamily: 'var(--font-mono)' }}>
                   {formatHm(liveWorkMinutes)}
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#475569' }}>Location:</span>
+                <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Location:</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#0b58a8', fontWeight: 500 }}>
+                  <span style={{ fontSize: '0.85rem', color: '#0056b3', fontWeight: 500 }}>
                     Location captured (±{todayData.check_in_accuracy || 15}m)
                   </span>
                   <button
@@ -698,7 +698,7 @@ export default function StaffDashboard() {
                     style={{
                       background: 'rgba(15, 41, 77, 0.08)',
                       border: 'none',
-                      color: '#0b58a8',
+                      color: '#0056b3',
                       padding: '4px 8px',
                       borderRadius: '6px',
                       cursor: 'pointer',
@@ -716,7 +716,7 @@ export default function StaffDashboard() {
 
               {todayData.check_in_selfie && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#475569' }}>Selfie:</span>
+                  <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Selfie:</span>
                   <button
                     onClick={() => setSelfieModal({
                       open: true,
@@ -750,7 +750,7 @@ export default function StaffDashboard() {
               style={{
                 width: '100%',
                 padding: '20px',
-                borderRadius: '16px',
+                borderRadius: '4px',
                 background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
                 color: '#ffffff',
                 border: 'none',
@@ -788,19 +788,19 @@ export default function StaffDashboard() {
             <div style={{
               background: '#f8fafc',
               border: '1px solid #e2e8f0',
-              borderRadius: '14px',
+              borderRadius: '4px',
               padding: '18px',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#475569' }}>Check In:</span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{todayData.check_in_formatted}</span>
+                <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Check In:</span>
+                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0b1526' }}>{todayData.check_in_formatted}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#475569' }}>Check Out:</span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{todayData.check_out_formatted}</span>
+                <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Check Out:</span>
+                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0b1526' }}>{todayData.check_out_formatted}</span>
               </div>
               <div style={{
                 display: 'flex',
@@ -809,8 +809,8 @@ export default function StaffDashboard() {
                 paddingTop: '8px',
                 borderTop: '1px solid #e2e8f0'
               }}>
-                <span style={{ fontSize: '0.9rem', color: '#475569' }}>Total Worked:</span>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: '0.9rem', color: '#4a5568' }}>Total Worked:</span>
+                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0056b3', fontFamily: 'var(--font-mono)' }}>
                   {formatHm(todayData.total_work_minutes)}
                 </span>
               </div>
@@ -846,9 +846,9 @@ export default function StaffDashboard() {
                       minWidth: '100px',
                       background: 'rgba(15, 41, 77, 0.06)',
                       border: '1px solid rgba(15, 41, 77, 0.22)',
-                      color: '#0b58a8',
+                      color: '#0056b3',
                       padding: '8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       display: 'flex',
@@ -879,7 +879,7 @@ export default function StaffDashboard() {
                       border: '1px solid rgba(168, 85, 247, 0.25)',
                       color: '#6d28d9',
                       padding: '8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       display: 'flex',
@@ -908,7 +908,7 @@ export default function StaffDashboard() {
                       border: '1px solid rgba(16, 185, 129, 0.25)',
                       color: '#047857',
                       padding: '8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       display: 'flex',
@@ -937,7 +937,7 @@ export default function StaffDashboard() {
                       border: '1px solid rgba(168, 85, 247, 0.25)',
                       color: '#6d28d9',
                       padding: '8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       display: 'flex',
@@ -956,7 +956,7 @@ export default function StaffDashboard() {
             <div style={{
               background: 'rgba(16, 185, 129, 0.1)',
               border: '1px solid rgba(16, 185, 129, 0.25)',
-              borderRadius: '12px',
+              borderRadius: '4px',
               padding: '12px 16px',
               color: '#047857',
               fontSize: '0.85rem',
@@ -973,7 +973,7 @@ export default function StaffDashboard() {
               <div style={{
                 background: 'linear-gradient(135deg, rgba(88, 28, 135, 0.3) 0%, rgba(30, 27, 75, 0.4) 100%)',
                 border: '1px solid rgba(168, 85, 247, 0.4)',
-                borderRadius: '16px',
+                borderRadius: '4px',
                 padding: '20px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -983,7 +983,7 @@ export default function StaffDashboard() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Moon size={20} style={{ color: '#6d28d9' }} />
-                    <span style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>Overtime / Night Duty Active</span>
+                    <span style={{ fontSize: '1rem', fontWeight: 700, color: '#0b1526' }}>Overtime / Night Duty Active</span>
                   </div>
                   <span style={{
                     background: '#f5f3ff',
@@ -999,8 +999,8 @@ export default function StaffDashboard() {
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#475569' }}>Overtime Started:</span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{todayData.ot_check_in_formatted}</span>
+                  <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Overtime Started:</span>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0b1526' }}>{todayData.ot_check_in_formatted}</span>
                 </div>
 
                 <div style={{
@@ -1009,7 +1009,7 @@ export default function StaffDashboard() {
                   alignItems: 'center',
                   background: '#f1f5f9',
                   padding: '12px 14px',
-                  borderRadius: '12px',
+                  borderRadius: '4px',
                   border: '1px solid #f5f3ff'
                 }}>
                   <span style={{ fontSize: '0.88rem', color: '#6d28d9', fontWeight: 600 }}>Overtime Worked So Far:</span>
@@ -1035,9 +1035,9 @@ export default function StaffDashboard() {
                         minWidth: '100px',
                         background: 'rgba(15, 41, 77, 0.06)',
                         border: '1px solid rgba(15, 41, 77, 0.22)',
-                        color: '#0b58a8',
+                        color: '#0056b3',
                         padding: '8px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.78rem',
                         fontWeight: 600,
                         display: 'flex',
@@ -1065,7 +1065,7 @@ export default function StaffDashboard() {
                         border: '1px solid rgba(168, 85, 247, 0.3)',
                         color: '#6d28d9',
                         padding: '8px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.78rem',
                         fontWeight: 600,
                         display: 'flex',
@@ -1087,7 +1087,7 @@ export default function StaffDashboard() {
                   style={{
                     width: '100%',
                     padding: '16px',
-                    borderRadius: '14px',
+                    borderRadius: '4px',
                     background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',
                     color: '#ffffff',
                     border: 'none',
@@ -1121,7 +1121,7 @@ export default function StaffDashboard() {
               <div style={{
                 background: '#f8fafc',
                 border: '1px solid rgba(168, 85, 247, 0.3)',
-                borderRadius: '16px',
+                borderRadius: '4px',
                 padding: '18px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1130,7 +1130,7 @@ export default function StaffDashboard() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Moon size={18} style={{ color: '#6d28d9' }} />
-                    <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a' }}>Overtime / Night Duty</span>
+                    <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0b1526' }}>Overtime / Night Duty</span>
                   </div>
                   <span style={{
                     background: '#ecfdf5',
@@ -1146,12 +1146,12 @@ export default function StaffDashboard() {
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#475569' }}>OT Check In:</span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{todayData.ot_check_in_formatted}</span>
+                  <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>OT Check In:</span>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0b1526' }}>{todayData.ot_check_in_formatted}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#475569' }}>OT Check Out:</span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{todayData.ot_check_out_formatted}</span>
+                  <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>OT Check Out:</span>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0b1526' }}>{todayData.ot_check_out_formatted}</span>
                 </div>
 
                 <div style={{
@@ -1184,9 +1184,9 @@ export default function StaffDashboard() {
                         minWidth: '100px',
                         background: 'rgba(15, 41, 77, 0.06)',
                         border: '1px solid rgba(15, 41, 77, 0.22)',
-                        color: '#0b58a8',
+                        color: '#0056b3',
                         padding: '8px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.78rem',
                         fontWeight: 600,
                         display: 'flex',
@@ -1216,7 +1216,7 @@ export default function StaffDashboard() {
                         border: '1px solid rgba(168, 85, 247, 0.25)',
                         color: '#6d28d9',
                         padding: '8px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.78rem',
                         fontWeight: 600,
                         display: 'flex',
@@ -1244,7 +1244,7 @@ export default function StaffDashboard() {
                         border: '1px solid rgba(16, 185, 129, 0.25)',
                         color: '#047857',
                         padding: '8px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.78rem',
                         fontWeight: 600,
                         display: 'flex',
@@ -1272,7 +1272,7 @@ export default function StaffDashboard() {
                         border: '1px solid rgba(168, 85, 247, 0.25)',
                         color: '#6d28d9',
                         padding: '8px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.78rem',
                         fontWeight: 600,
                         display: 'flex',
@@ -1294,7 +1294,7 @@ export default function StaffDashboard() {
                   style={{
                     width: '100%',
                     padding: '12px',
-                    borderRadius: '12px',
+                    borderRadius: '4px',
                     background: 'rgba(168, 85, 247, 0.12)',
                     border: '1px solid rgba(168, 85, 247, 0.35)',
                     color: '#d8b4fe',
@@ -1316,7 +1316,7 @@ export default function StaffDashboard() {
               <div style={{
                 background: 'linear-gradient(135deg, rgba(88, 28, 135, 0.2) 0%, rgba(30, 27, 75, 0.25) 100%)',
                 border: '1px solid rgba(168, 85, 247, 0.3)',
-                borderRadius: '16px',
+                borderRadius: '4px',
                 padding: '18px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1326,7 +1326,7 @@ export default function StaffDashboard() {
                   <div style={{
                     width: '36px',
                     height: '36px',
-                    borderRadius: '10px',
+                    borderRadius: '3px',
                     background: '#f5f3ff',
                     display: 'flex',
                     alignItems: 'center',
@@ -1336,10 +1336,10 @@ export default function StaffDashboard() {
                     <Moon size={20} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0b1526' }}>
                       Add Overtime / Night Duty
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#475569' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#4a5568' }}>
                       Returning for night work? Press below to start your overtime session.
                     </div>
                   </div>
@@ -1351,7 +1351,7 @@ export default function StaffDashboard() {
                   style={{
                     width: '100%',
                     padding: '16px',
-                    borderRadius: '14px',
+                    borderRadius: '4px',
                     background: 'linear-gradient(135deg, #9333ea 0%, #6b21a8 100%)',
                     color: '#ffffff',
                     border: 'none',
@@ -1390,7 +1390,7 @@ export default function StaffDashboard() {
             <div style={{
               background: 'linear-gradient(135deg, rgba(88, 28, 135, 0.3) 0%, rgba(30, 27, 75, 0.4) 100%)',
               border: '1px solid rgba(168, 85, 247, 0.4)',
-              borderRadius: '16px',
+              borderRadius: '4px',
               padding: '20px',
               display: 'flex',
               flexDirection: 'column',
@@ -1400,7 +1400,7 @@ export default function StaffDashboard() {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Moon size={20} style={{ color: '#6d28d9' }} />
-                  <span style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>Overtime / Night Duty Active</span>
+                  <span style={{ fontSize: '1rem', fontWeight: 700, color: '#0b1526' }}>Overtime / Night Duty Active</span>
                 </div>
                 <span style={{
                   background: '#f5f3ff',
@@ -1416,8 +1416,8 @@ export default function StaffDashboard() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#475569' }}>Overtime Started:</span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{todayData?.ot_check_in_formatted}</span>
+                <span style={{ fontSize: '0.85rem', color: '#4a5568' }}>Overtime Started:</span>
+                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0b1526' }}>{todayData?.ot_check_in_formatted}</span>
               </div>
 
               <div style={{
@@ -1426,7 +1426,7 @@ export default function StaffDashboard() {
                 alignItems: 'center',
                 background: '#f1f5f9',
                 padding: '12px 14px',
-                borderRadius: '12px',
+                borderRadius: '4px',
                 border: '1px solid #f5f3ff'
               }}>
                 <span style={{ fontSize: '0.88rem', color: '#6d28d9', fontWeight: 600 }}>Overtime Worked So Far:</span>
@@ -1452,9 +1452,9 @@ export default function StaffDashboard() {
                       minWidth: '100px',
                       background: 'rgba(15, 41, 77, 0.06)',
                       border: '1px solid rgba(15, 41, 77, 0.22)',
-                      color: '#0b58a8',
+                      color: '#0056b3',
                       padding: '8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       display: 'flex',
@@ -1482,7 +1482,7 @@ export default function StaffDashboard() {
                       border: '1px solid rgba(168, 85, 247, 0.3)',
                       color: '#6d28d9',
                       padding: '8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       display: 'flex',
@@ -1504,7 +1504,7 @@ export default function StaffDashboard() {
                 style={{
                   width: '100%',
                   padding: '16px',
-                  borderRadius: '14px',
+                  borderRadius: '4px',
                   background: 'linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)',
                   color: '#ffffff',
                   border: 'none',

@@ -200,11 +200,11 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '20px',
+        borderRadius: '4px',
         width: '100%',
         maxWidth: '460px',
         overflow: 'hidden',
-        boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)'
+        boxShadow: '0 8px 20px -4px rgba(0, 32, 74, 0.16), 0 4px 8px -2px rgba(0, 32, 74, 0.06)'
       }}>
         <div style={{
           padding: '16px 20px',
@@ -214,10 +214,10 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
           justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Camera size={20} style={{ color: '#0b58a8' }} />
+            <Camera size={20} style={{ color: '#0056b3' }} />
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: '#0b2239' }}>Take Visit Photo</h3>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: '#475569' }}>Capture location or meeting proof</p>
+              <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: '#00204a' }}>Take Visit Photo</h3>
+              <p style={{ margin: 0, fontSize: '0.78rem', color: '#4a5568' }}>Capture location or meeting proof</p>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -229,9 +229,9 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
                 style={{
                   background: '#f1f5f9',
                   border: '1px solid #cbd5e1',
-                  color: '#334155',
+                  color: '#2d3748',
                   padding: '6px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   cursor: 'pointer',
                   display: 'flex'
                 }}
@@ -245,7 +245,7 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#475569',
+                color: '#4a5568',
                 cursor: 'pointer',
                 padding: '6px'
               }}
@@ -270,7 +270,7 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
           ) : error ? (
             <div style={{ padding: '24px', textAlign: 'center', color: '#cbd5e1' }}>
               <AlertCircle size={40} style={{ color: '#b91c1c', marginBottom: '10px' }} />
-              <p style={{ margin: '0 0 14px 0', fontSize: '0.86rem', color: '#334155' }}>{error}</p>
+              <p style={{ margin: '0 0 14px 0', fontSize: '0.86rem', color: '#2d3748' }}>{error}</p>
               <button
                 type="button"
                 onClick={() => startStream(facingMode)}
@@ -521,20 +521,20 @@ export default function StaffSales() {
       <div style={{
         background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
         border: '1px solid rgba(56, 189, 248, 0.2)',
-        borderRadius: '20px',
+        borderRadius: '4px',
         padding: '22px',
-        boxShadow: '0 8px 24px -8px rgba(11, 31, 58, 0.12)'
+        boxShadow: '0 2px 6px -1px rgba(0, 32, 74, 0.08)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '12px' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0b58a8', fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0056b3', fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
               <Briefcase size={13} /> Sales Field Tracking
             </div>
-            <h1 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0b2239' }}>
+            <h1 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#00204a' }}>
               {user?.full_name || 'Sales Executive'}
             </h1>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', fontSize: '0.84rem', marginTop: '4px' }}>
-              <Calendar size={14} style={{ color: '#0b58a8' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#4a5568', fontSize: '0.84rem', marginTop: '4px' }}>
+              <Calendar size={14} style={{ color: '#0056b3' }} />
               <span>{liveDate || 'Loading date...'}</span>
             </div>
           </div>
@@ -542,27 +542,27 @@ export default function StaffSales() {
           <div style={{
             background: 'rgba(11, 88, 168, 0.1)',
             border: '1px solid rgba(15, 41, 77, 0.26)',
-            borderRadius: '14px',
+            borderRadius: '4px',
             padding: '10px 14px',
             textAlign: 'center',
             flexShrink: 0
           }}>
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0b58a8', lineHeight: 1 }}>{todayCount}</div>
-            <div style={{ fontSize: '0.7rem', color: '#475569', fontWeight: 600, marginTop: '3px' }}>Today</div>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0056b3', lineHeight: 1 }}>{todayCount}</div>
+            <div style={{ fontSize: '0.7rem', color: '#4a5568', fontWeight: 600, marginTop: '3px' }}>Today</div>
           </div>
         </div>
 
         <div style={{
           background: '#f1f5f9',
           border: '1px solid #e2e8f0',
-          borderRadius: '12px',
+          borderRadius: '4px',
           padding: '10px 14px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <span style={{ fontSize: '0.82rem', color: '#475569' }}>Current IST Time</span>
-          <span style={{ fontSize: '1.08rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ fontSize: '0.82rem', color: '#4a5568' }}>Current IST Time</span>
+          <span style={{ fontSize: '1.08rem', fontWeight: 800, color: '#0056b3', fontFamily: 'var(--font-mono)' }}>
             {liveTime || '—'}
           </span>
         </div>
@@ -573,7 +573,7 @@ export default function StaffSales() {
         <div style={{
           background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.1) 100%)',
           border: '1px solid rgba(16, 185, 129, 0.4)',
-          borderRadius: '16px',
+          borderRadius: '4px',
           padding: '16px 18px',
           display: 'flex',
           flexDirection: 'column',
@@ -586,7 +586,7 @@ export default function StaffSales() {
             <span>
               <strong>Date & Time:</strong> {confirmation.date_formatted} at {confirmation.check_in_exact || confirmation.check_in_formatted} IST
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0e7ac4' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0066cc' }}>
               GPS: {Number(confirmation.latitude).toFixed(6)}, {Number(confirmation.longitude).toFixed(6)}
               {confirmation.accuracy ? ` (±${Math.round(confirmation.accuracy)}m)` : ''}
             </span>
@@ -602,7 +602,7 @@ export default function StaffSales() {
         <div style={{
           background: '#fef2f2',
           border: '1px solid rgba(239, 68, 68, 0.35)',
-          borderRadius: '14px',
+          borderRadius: '4px',
           padding: '13px 15px',
           color: '#b91c1c',
           display: 'flex',
@@ -632,7 +632,7 @@ export default function StaffSales() {
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '20px',
+        borderRadius: '4px',
         padding: '22px',
         display: 'flex',
         flexDirection: 'column',
@@ -640,10 +640,10 @@ export default function StaffSales() {
         boxShadow: '0 18px 42px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 #e2e8f0'
       }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#0b2239' }}>
+          <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#00204a' }}>
             New Sales Visit Check-In
           </h2>
-          <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#475569' }}>
+          <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#4a5568' }}>
             Capture your current GPS location and optionally attach a visit photo.
           </p>
         </div>
@@ -652,7 +652,7 @@ export default function StaffSales() {
         <div style={{
           background: '#f8fafc',
           border: `1px solid ${locationState ? 'rgba(16, 185, 129, 0.35)' : gpsError ? 'rgba(239, 68, 68, 0.35)' : '#e2e8f0'}`,
-          borderRadius: '14px',
+          borderRadius: '4px',
           padding: '12px 14px',
           display: 'flex',
           alignItems: 'center',
@@ -664,7 +664,7 @@ export default function StaffSales() {
             <div style={{
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               background: locationState ? '#ecfdf5' : 'rgba(56, 189, 248, 0.12)',
               display: 'flex',
               alignItems: 'center',
@@ -682,7 +682,7 @@ export default function StaffSales() {
                     ? 'GPS Location Ready'
                     : 'Location Not Captured Yet'}
               </div>
-              <div style={{ fontSize: '0.76rem', color: '#475569', fontFamily: locationState ? 'monospace' : 'inherit' }}>
+              <div style={{ fontSize: '0.76rem', color: '#4a5568', fontFamily: locationState ? 'monospace' : 'inherit' }}>
                 {locationState
                   ? `${locationState.latitude.toFixed(6)}, ${locationState.longitude.toFixed(6)}${locationState.accuracy ? ` (±${Math.round(locationState.accuracy)}m)` : ''}`
                   : 'Automatically requested when you check in'}
@@ -697,9 +697,9 @@ export default function StaffSales() {
             style={{
               background: 'rgba(15, 41, 77, 0.07)',
               border: '1px solid rgba(15, 41, 77, 0.26)',
-              color: '#0b58a8',
+              color: '#0056b3',
               padding: '7px 11px',
-              borderRadius: '9px',
+              borderRadius: '3px',
               fontSize: '0.78rem',
               fontWeight: 600,
               cursor: gpsLoading ? 'wait' : 'pointer',
@@ -717,7 +717,7 @@ export default function StaffSales() {
         {/* Optional Visit Note & Remarks */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', color: '#475569', marginBottom: '5px', fontWeight: 600 }}>
+            <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
               Client / Location Name (Optional)
             </label>
             <input
@@ -732,7 +732,7 @@ export default function StaffSales() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', color: '#475569', marginBottom: '5px', fontWeight: 600 }}>
+            <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
               Remarks (Optional)
             </label>
             <input
@@ -749,7 +749,7 @@ export default function StaffSales() {
 
         {/* Photo Upload Section */}
         <div>
-          <label style={{ display: 'block', fontSize: '0.78rem', color: '#475569', marginBottom: '8px', fontWeight: 600 }}>
+          <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '8px', fontWeight: 600 }}>
             Visit Photograph (Camera or Gallery)
           </label>
 
@@ -764,7 +764,7 @@ export default function StaffSales() {
           {photoDataUrl ? (
             <div style={{
               position: 'relative',
-              borderRadius: '14px',
+              borderRadius: '4px',
               overflow: 'hidden',
               border: '1px solid rgba(11, 88, 168, 0.35)',
               background: '#030712'
@@ -795,7 +795,7 @@ export default function StaffSales() {
                       border: '1px solid #cbd5e1',
                       color: '#1e293b',
                       padding: '5px 10px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       cursor: 'pointer'
@@ -811,7 +811,7 @@ export default function StaffSales() {
                       border: '1px solid rgba(239, 68, 68, 0.3)',
                       color: '#b91c1c',
                       padding: '5px 8px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       cursor: 'pointer',
                       display: 'inline-flex',
                       alignItems: 'center'
@@ -829,10 +829,10 @@ export default function StaffSales() {
                 onClick={() => setCameraOpen(true)}
                 style={{
                   padding: '12px',
-                  borderRadius: '12px',
+                  borderRadius: '4px',
                   background: 'rgba(15, 41, 77, 0.06)',
                   border: '1px dashed rgba(15, 41, 77, 0.35)',
-                  color: '#0b58a8',
+                  color: '#0056b3',
                   fontWeight: 600,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -849,10 +849,10 @@ export default function StaffSales() {
                 onClick={() => galleryInputRef.current?.click()}
                 style={{
                   padding: '12px',
-                  borderRadius: '12px',
+                  borderRadius: '4px',
                   background: '#f1f5f9',
                   border: '1px dashed #cbd5e1',
-                  color: '#334155',
+                  color: '#2d3748',
                   fontWeight: 600,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -876,8 +876,8 @@ export default function StaffSales() {
           style={{
             width: '100%',
             padding: '18px',
-            borderRadius: '15px',
-            background: 'linear-gradient(135deg, #0b2239 0%, #08478a 100%)',
+            borderRadius: '4px',
+            background: '#0056b3',
             color: '#ffffff',
             border: 'none',
             fontSize: '1.08rem',
@@ -889,7 +889,7 @@ export default function StaffSales() {
             gap: '10px',
             cursor: submitting || gpsLoading ? 'not-allowed' : 'pointer',
             opacity: submitting || gpsLoading ? 0.72 : 1,
-            boxShadow: '0 8px 24px rgba(11, 31, 58, 0.28)'
+            boxShadow: '0 2px 6px rgba(0, 32, 74, 0.15)'
           }}
         >
           {submitting ? (
@@ -910,7 +910,7 @@ export default function StaffSales() {
       <div style={{
         background: '#ffffff',
         border: '1px solid #e2e8f0',
-        borderRadius: '20px',
+        borderRadius: '4px',
         padding: '20px',
         display: 'flex',
         flexDirection: 'column',
@@ -918,10 +918,10 @@ export default function StaffSales() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
+            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#00204a' }}>
               My Check-In History
             </h2>
-            <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: '#475569' }}>
+            <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: '#4a5568' }}>
               {totalCount} total recorded {totalCount === 1 ? 'visit' : 'visits'}
             </p>
           </div>
@@ -932,10 +932,10 @@ export default function StaffSales() {
               onChange={(e) => setFilterDate(e.target.value)}
               style={{
                 padding: '6px 10px',
-                borderRadius: '9px',
+                borderRadius: '3px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b2239',
+                color: '#00204a',
                 fontSize: '0.8rem'
               }}
             />
@@ -946,9 +946,9 @@ export default function StaffSales() {
                 style={{
                   background: '#f1f5f9',
                   border: 'none',
-                  color: '#334155',
+                  color: '#2d3748',
                   padding: '6px 9px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   fontSize: '0.76rem',
                   cursor: 'pointer'
                 }}
@@ -960,7 +960,7 @@ export default function StaffSales() {
         </div>
 
         {historyLoading ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#475569', fontSize: '0.88rem' }}>
+          <div style={{ padding: '24px', textAlign: 'center', color: '#4a5568', fontSize: '0.88rem' }}>
             Loading your visits...
           </div>
         ) : history.length === 0 ? (
@@ -970,7 +970,7 @@ export default function StaffSales() {
             color: '#64748b',
             fontSize: '0.86rem',
             background: '#f8fafc',
-            borderRadius: '12px',
+            borderRadius: '4px',
             border: '1px dashed #e2e8f0'
           }}>
             {filterDate ? 'No visits found for the selected date.' : 'No sales check-ins recorded yet. Tap CHECK IN to record your first visit!'}
@@ -983,7 +983,7 @@ export default function StaffSales() {
                 style={{
                   background: '#f8fafc',
                   border: '1px solid #e2e8f0',
-                  borderRadius: '14px',
+                  borderRadius: '4px',
                   padding: '13px 14px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -992,12 +992,12 @@ export default function StaffSales() {
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
                   <div>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0b2239' }}>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#00204a' }}>
                       {item.location_note || `Visit #${item.id}`}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.77rem', color: '#475569', marginTop: '2px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.77rem', color: '#4a5568', marginTop: '2px' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <Calendar size={12} style={{ color: '#0b58a8' }} /> {item.date_formatted}
+                        <Calendar size={12} style={{ color: '#0056b3' }} /> {item.date_formatted}
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                         <Clock size={12} style={{ color: '#047857' }} /> {item.check_in_formatted}
@@ -1018,9 +1018,9 @@ export default function StaffSales() {
                       style={{
                         background: 'rgba(15, 41, 77, 0.08)',
                         border: '1px solid rgba(15, 41, 77, 0.26)',
-                        color: '#0b58a8',
+                        color: '#0056b3',
                         padding: '5px 9px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         fontSize: '0.74rem',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -1045,7 +1045,7 @@ export default function StaffSales() {
                           border: '1px solid rgba(16, 185, 129, 0.3)',
                           color: '#047857',
                           padding: '5px 9px',
-                          borderRadius: '8px',
+                          borderRadius: '3px',
                           fontSize: '0.74rem',
                           fontWeight: 600,
                           cursor: 'pointer',
@@ -1061,7 +1061,7 @@ export default function StaffSales() {
                 </div>
 
                 {item.remarks && (
-                  <div style={{ fontSize: '0.8rem', color: '#334155', background: '#f8fafc', padding: '6px 10px', borderRadius: '8px' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#2d3748', background: '#f8fafc', padding: '6px 10px', borderRadius: '3px' }}>
                     {item.remarks}
                   </div>
                 )}

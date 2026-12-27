@@ -49,15 +49,14 @@ export default function BottomNav() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '3px',
-              color: isActive ? '#ffffff' : '#475569',
+              color: isActive ? '#ffffff' : '#4a5568',
               textDecoration: 'none',
               padding: '6px 6px',
-              borderRadius: '10px',
-              background: isActive ? '#0b58a8' : 'transparent',
-              border: isActive ? '1px solid #08478a' : '1px solid transparent',
+              borderRadius: '3px',
+              background: isActive ? '#0056b3' : 'transparent',
               fontSize: '0.67rem',
               fontWeight: isActive ? 700 : 500,
-              transition: 'all 0.16s ease',
+              transition: 'all 0.15s ease',
               minWidth: '48px'
             })}
           >

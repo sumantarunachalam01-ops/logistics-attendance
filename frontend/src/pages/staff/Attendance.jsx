@@ -96,10 +96,10 @@ export default function StaffAttendance() {
         gap: '12px'
       }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b2239' }}>
+          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#00204a' }}>
             My Attendance
           </h1>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
+          <p style={{ margin: 0, fontSize: '0.85rem', color: '#4a5568' }}>
             Personal monthly attendance & GPS logs
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function StaffAttendance() {
           gap: '8px',
           background: '#f8fafc',
           border: '1px solid #e2e8f0',
-          borderRadius: '12px',
+          borderRadius: '4px',
           padding: '4px 8px'
         }}>
           <button
@@ -120,7 +120,7 @@ export default function StaffAttendance() {
             style={{
               background: 'transparent',
               border: 'none',
-              color: isEarliestMonth ? '#475569' : '#94a3b8',
+              color: isEarliestMonth ? '#4a5568' : '#94a3b8',
               cursor: isEarliestMonth ? 'not-allowed' : 'pointer',
               opacity: isEarliestMonth ? 0.35 : 1,
               padding: '6px'
@@ -129,7 +129,7 @@ export default function StaffAttendance() {
           >
             <ChevronLeft size={18} />
           </button>
-          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#0f172a', minWidth: '130px', textAlign: 'center' }}>
+          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#0b1526', minWidth: '130px', textAlign: 'center' }}>
             {getMonthDisplayName(currentMonth)}
           </span>
           <button
@@ -138,7 +138,7 @@ export default function StaffAttendance() {
             style={{
               background: 'transparent',
               border: 'none',
-              color: isLatestMonth ? '#475569' : '#94a3b8',
+              color: isLatestMonth ? '#4a5568' : '#94a3b8',
               cursor: isLatestMonth ? 'not-allowed' : 'pointer',
               opacity: isLatestMonth ? 0.35 : 1,
               padding: '6px'
@@ -155,7 +155,7 @@ export default function StaffAttendance() {
         <div style={{
           background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
           border: '1px solid #cbd5e1',
-          borderRadius: '18px',
+          borderRadius: '4px',
           padding: '20px',
           display: 'flex',
           flexDirection: 'column',
@@ -163,10 +163,10 @@ export default function StaffAttendance() {
           boxShadow: '0 14px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 #f1f5f9'
         }}>
           <div>
-            <div style={{ fontSize: '0.78rem', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+            <div style={{ fontSize: '0.78rem', color: '#4a5568', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
               Total Worked ({getMonthDisplayName(currentMonth)})
             </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)', marginTop: '2px' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0056b3', fontFamily: 'var(--font-mono)', marginTop: '2px' }}>
               {summary.total_work_formatted}
             </div>
           </div>
@@ -180,29 +180,29 @@ export default function StaffAttendance() {
           }}>
             <div style={{
               background: 'rgba(16, 185, 129, 0.1)',
-              borderRadius: '10px',
+              borderRadius: '3px',
               padding: '8px 10px',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '0.72rem', color: '#475569' }}>Present</div>
+              <div style={{ fontSize: '0.72rem', color: '#4a5568' }}>Present</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#047857' }}>{summary.present_days}</div>
             </div>
             <div style={{
               background: '#fef2f2',
-              borderRadius: '10px',
+              borderRadius: '3px',
               padding: '8px 10px',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '0.72rem', color: '#475569' }}>Absent</div>
+              <div style={{ fontSize: '0.72rem', color: '#4a5568' }}>Absent</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#b91c1c' }}>{summary.absent_days}</div>
             </div>
             <div style={{
               background: 'rgba(245, 158, 11, 0.1)',
-              borderRadius: '10px',
+              borderRadius: '3px',
               padding: '8px 10px',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '0.72rem', color: '#475569' }}>Overtime</div>
+              <div style={{ fontSize: '0.72rem', color: '#4a5568' }}>Overtime</div>
               <div style={{ fontSize: '1rem', fontWeight: 700, color: '#b45309' }}>{summary.total_overtime_formatted}</div>
             </div>
           </div>
@@ -211,25 +211,25 @@ export default function StaffAttendance() {
 
       {/* Daily Records List */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
+        <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#00204a' }}>
           Daily Records
         </h2>
 
         {loading ? (
-          <div style={{ padding: '30px', textAlign: 'center', color: '#475569' }}>
+          <div style={{ padding: '30px', textAlign: 'center', color: '#4a5568' }}>
             Loading attendance records...
           </div>
         ) : errorMsg ? (
-          <div style={{ padding: '20px', color: '#b91c1c', background: '#fef2f2', borderRadius: '12px' }}>
+          <div style={{ padding: '20px', color: '#b91c1c', background: '#fef2f2', borderRadius: '4px' }}>
             {errorMsg}
           </div>
         ) : records.length === 0 ? (
           <div style={{
             padding: '36px 20px',
             textAlign: 'center',
-            color: '#475569',
+            color: '#4a5568',
             background: '#ffffff',
-            borderRadius: '16px',
+            borderRadius: '4px',
             border: '1px solid #e2e8f0'
           }}>
             No attendance records found for {getMonthDisplayName(currentMonth)}.
@@ -246,7 +246,7 @@ export default function StaffAttendance() {
                 style={{
                   background: '#ffffff',
                   border: '1px solid #e2e8f0',
-                  borderRadius: '16px',
+                  borderRadius: '4px',
                   padding: '16px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -257,10 +257,10 @@ export default function StaffAttendance() {
                 {/* Card Top: Date & Status */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div>
-                    <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0b2239' }}>
+                    <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#00204a' }}>
                       {rec.date_short}
                     </span>
-                    <span style={{ fontSize: '0.8rem', color: '#475569', marginLeft: '6px' }}>
+                    <span style={{ fontSize: '0.8rem', color: '#4a5568', marginLeft: '6px' }}>
                       ({rec.day_name})
                     </span>
                   </div>
@@ -285,16 +285,16 @@ export default function StaffAttendance() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '8px 12px',
-                    borderRadius: '10px',
+                    borderRadius: '3px',
                     background: '#f8fafc',
                     fontSize: '0.88rem'
                   }}>
-                    <div style={{ color: '#334155' }}>
+                    <div style={{ color: '#2d3748' }}>
                       <span>{rec.check_in_formatted}</span>
                       <span style={{ margin: '0 6px', color: '#64748b' }}>→</span>
                       <span>{rec.check_out_formatted || 'Working'}</span>
                     </div>
-                    <div style={{ fontWeight: 700, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
+                    <div style={{ fontWeight: 700, color: '#0056b3', fontFamily: 'var(--font-mono)' }}>
                       {rec.duration_formatted}
                     </div>
                   </div>
@@ -316,9 +316,9 @@ export default function StaffAttendance() {
                         style={{
                           background: 'rgba(15, 41, 77, 0.06)',
                           border: '1px solid rgba(15, 41, 77, 0.22)',
-                          color: '#0b58a8',
+                          color: '#0056b3',
                           padding: '6px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '3px',
                           fontSize: '0.78rem',
                           fontWeight: 600,
                           display: 'inline-flex',
@@ -346,7 +346,7 @@ export default function StaffAttendance() {
                           border: '1px solid rgba(168, 85, 247, 0.25)',
                           color: '#6d28d9',
                           padding: '6px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '3px',
                           fontSize: '0.78rem',
                           fontWeight: 600,
                           display: 'inline-flex',
@@ -372,7 +372,7 @@ export default function StaffAttendance() {
                           border: '1px solid rgba(16, 185, 129, 0.25)',
                           color: '#047857',
                           padding: '6px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '3px',
                           fontSize: '0.78rem',
                           fontWeight: 600,
                           display: 'inline-flex',
@@ -398,7 +398,7 @@ export default function StaffAttendance() {
                           border: '1px solid rgba(168, 85, 247, 0.25)',
                           color: '#6d28d9',
                           padding: '6px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '3px',
                           fontSize: '0.78rem',
                           fontWeight: 600,
                           display: 'inline-flex',
@@ -418,7 +418,7 @@ export default function StaffAttendance() {
                   <div style={{
                     marginTop: '4px',
                     padding: '10px 12px',
-                    borderRadius: '10px',
+                    borderRadius: '3px',
                     background: 'rgba(168, 85, 247, 0.08)',
                     border: '1px solid rgba(168, 85, 247, 0.25)',
                     display: 'flex',
@@ -450,7 +450,7 @@ export default function StaffAttendance() {
                           style={{
                             background: 'rgba(15, 41, 77, 0.06)',
                             border: '1px solid rgba(15, 41, 77, 0.22)',
-                            color: '#0b58a8',
+                            color: '#0056b3',
                             padding: '4px 8px',
                             borderRadius: '6px',
                             fontSize: '0.74rem',

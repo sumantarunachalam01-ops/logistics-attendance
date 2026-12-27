@@ -44,27 +44,37 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '4px 12px 14px 12px'
+          padding: '2px 10px 16px 10px',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          marginBottom: '14px'
         }}>
-          <span style={{
-            fontSize: '0.68rem',
-            fontWeight: 700,
-            color: '#38bdf8',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em'
-          }}>
-            {isAdmin ? 'Administration' : 'Staff Portal'}
-          </span>
+          {isMobile ? (
+            <img
+              src="/ssl-logo-white.svg"
+              alt="Seven Stars Logistics"
+              style={{ height: '30px', width: 'auto', maxWidth: '190px', objectFit: 'contain' }}
+            />
+          ) : (
+            <span style={{
+              fontSize: '0.69rem',
+              fontWeight: 700,
+              color: '#93c5fd',
+              textTransform: 'uppercase',
+              letterSpacing: '0.12em'
+            }}>
+              {isAdmin ? 'Administration' : 'Staff Portal'}
+            </span>
+          )}
           {isMobile && (
             <button
               onClick={onClose}
               style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.14)',
-                color: '#e2e8f0',
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: '#ffffff',
                 cursor: 'pointer',
                 padding: '5px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -75,7 +85,7 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           )}
         </div>
 
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
           {links.map((link) => {
             const Icon = link.icon;
             return (
@@ -85,7 +95,7 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
                 onClick={isMobile ? onClose : undefined}
                 className={({ isActive }) => `sidebar-nav-link${isActive ? ' active' : ''}`}
               >
-                <Icon size={18} />
+                <Icon size={17} />
                 <span>{link.label}</span>
               </NavLink>
             );
@@ -96,42 +106,40 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
       {/* Bottom User Card & Logout */}
       <div style={{
         paddingTop: '14px',
-        borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+        borderTop: '1px solid rgba(255, 255, 255, 0.12)',
         display: 'flex',
         flexDirection: 'column',
         gap: '8px'
       }}>
         <div style={{
           padding: '10px 12px',
-          borderRadius: '12px',
-          background: 'rgba(255, 255, 255, 0.06)',
-          border: '1px solid rgba(11, 88, 168, 0.22)',
+          borderRadius: '3px',
+          background: '#002b5e',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
           display: 'flex',
           alignItems: 'center',
           gap: '10px'
         }}>
           <div style={{
-            width: '34px',
-            height: '34px',
-            borderRadius: '50%',
-            background: isAdmin
-              ? 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)'
-              : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+            width: '32px',
+            height: '32px',
+            borderRadius: '3px',
+            background: '#0056b3',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: '#ffffff',
-            fontWeight: 800,
-            fontSize: '0.84rem',
+            fontWeight: 700,
+            fontSize: '0.82rem',
             flexShrink: 0
           }}>
             {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
           </div>
           <div style={{ overflow: 'hidden' }}>
-            <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#ffffff', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#ffffff', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
               {user?.full_name || user?.email}
             </div>
-            <div style={{ fontSize: '0.7rem', color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.68rem', color: '#93c5fd', fontFamily: 'var(--font-mono)' }}>
               {user?.employee_code || user?.role}
             </div>
           </div>
@@ -144,18 +152,18 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             alignItems: 'center',
             gap: '10px',
             padding: '10px 12px',
-            borderRadius: '10px',
+            borderRadius: '3px',
             background: 'transparent',
             border: '1px solid transparent',
             color: '#fca5a5',
-            fontSize: '0.86rem',
+            fontSize: '0.85rem',
             fontWeight: 600,
             cursor: 'pointer',
             textAlign: 'left',
             transition: 'all 0.15s ease'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'rgba(239, 68, 68, 0.16)';
+            e.currentTarget.style.background = 'rgba(220, 38, 38, 0.18)';
             e.currentTarget.style.borderColor = 'rgba(248, 113, 113, 0.35)';
           }}
           onMouseLeave={(e) => {
@@ -183,8 +191,8 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             position: 'fixed',
             inset: 0,
             zIndex: 1000,
-            background: 'rgba(11, 31, 58, 0.55)',
-            backdropFilter: 'blur(6px)',
+            background: 'rgba(0, 21, 46, 0.6)',
+            backdropFilter: 'blur(4px)',
             display: 'flex',
             animation: 'fadeIn 0.15s ease'
           }}
@@ -195,14 +203,14 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
               width: '280px',
               maxWidth: '85vw',
               height: '100%',
-              background: 'linear-gradient(180deg, #0b2239 0%, #0b58a8 100%)',
-              borderRight: '2px solid rgba(56, 189, 248, 0.38)',
-              boxShadow: '0 25px 60px -12px rgba(11, 31, 58, 0.65)',
+              background: '#00204a',
+              borderRight: '1px solid #00152e',
+              boxShadow: '0 12px 32px rgba(0, 21, 46, 0.5)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              padding: '22px 16px',
-              animation: 'slideInLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1)'
+              padding: '20px 16px',
+              animation: 'slideInLeft 0.22s ease-out'
             }}
           >
             {renderNavContent(true)}

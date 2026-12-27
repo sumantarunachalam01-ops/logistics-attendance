@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { LogOut, Clock, Menu, X, MapPin } from 'lucide-react';
+import { LogOut, Clock, Menu, X } from 'lucide-react';
 
 export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
   const { user, logout } = useAuth();
@@ -26,7 +26,7 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
 
   return (
     <header className="app-navbar">
-      {/* Left: Mobile Toggle + Brand */}
+      {/* Left: Mobile Toggle + Authentic Seven Stars Logistics Logo */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
         {onToggleMobileMenu && (
           <button
@@ -36,10 +36,10 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
             style={{
               background: '#f8fafc',
               border: '1px solid #cbd5e1',
-              color: '#0b2239',
+              color: '#00204a',
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -51,48 +51,17 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
           </button>
         )}
 
-        <div style={{
-          width: '36px',
-          height: '36px',
-          borderRadius: '10px',
-          background: 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 4px 12px -4px rgba(11, 88, 168, 0.45)',
-          color: '#ffffff',
-          flexShrink: 0
-        }}>
-          <MapPin size={18} strokeWidth={2.4} />
-        </div>
-        <div style={{ overflow: 'hidden' }}>
-          <span style={{
-            display: 'block',
-            fontFamily: 'var(--font-heading)',
-            fontSize: '0.98rem',
-            fontWeight: 800,
-            color: '#0b58a8',
-            letterSpacing: '0.01em',
-            whiteSpace: 'nowrap',
-            lineHeight: 1.15
-          }}>
-            SEVEN STARS LOGISTICS
-          </span>
-          <span
-            className="desktop-only"
-            style={{
-              display: 'block',
-              fontSize: '0.64rem',
-              color: '#475569',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            Attendance • GPS • Field Sales
-          </span>
-        </div>
+        <img
+          src="/ssl-logo.svg"
+          alt="Seven Stars Logistics Private Limited"
+          style={{
+            height: '38px',
+            width: 'auto',
+            maxWidth: '260px',
+            objectFit: 'contain',
+            display: 'block'
+          }}
+        />
       </div>
 
       {/* Right Items */}
@@ -104,40 +73,37 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: '#f8fafc',
-            border: '1px solid #e2e8f0',
-            borderRadius: '9999px',
-            padding: '6px 13px',
-            fontSize: '0.8rem',
+            background: '#f4f8fe',
+            border: '1px solid #cbd5e1',
+            borderRadius: '3px',
+            padding: '6px 12px',
+            fontSize: '0.78rem',
             fontFamily: 'var(--font-mono)',
             fontVariantNumeric: 'tabular-nums'
           }}
         >
           <span className="live-indicator" />
-          <Clock size={13} style={{ color: '#0b58a8' }} />
-          <span style={{ fontWeight: 700, color: '#0b2239' }}>{currentTime || '—'}</span>
-          <span style={{ fontSize: '0.68rem', color: '#0b58a8', fontFamily: 'var(--font-body)', fontWeight: 700 }}>IST</span>
+          <Clock size={13} style={{ color: '#0056b3' }} />
+          <span style={{ fontWeight: 700, color: '#00204a' }}>{currentTime || '—'}</span>
+          <span style={{ fontSize: '0.68rem', color: '#0056b3', fontFamily: 'var(--font-body)', fontWeight: 700 }}>IST</span>
         </div>
 
-        {/* User Badge */}
+        {/* User Info */}
         {user && (
           <div style={{
             display: 'flex',
             alignItems: 'center',
             gap: '9px',
             padding: '4px 10px 4px 4px',
-            borderRadius: '9999px',
+            borderRadius: '3px',
             background: '#f8fafc',
             border: '1px solid #e2e8f0'
           }}>
             <div style={{
               width: '30px',
               height: '30px',
-              borderRadius: '50%',
-              background: user.role === 'ADMIN'
-                ? 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)'
-                : 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-              border: user.role === 'ADMIN' ? '1.5px solid #bae6fd' : '1.5px solid #a7f3d0',
+              borderRadius: '3px',
+              background: user.role === 'ADMIN' ? '#00204a' : '#0056b3',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -149,15 +115,12 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
               {user.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
             </div>
 
-            <div className="desktop-only" style={{ paddingRight: '4px' }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', lineHeight: 1.2, maxWidth: '145px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div className="desktop-only" style={{ paddingRight: '2px' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0b1526', lineHeight: 1.2, maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {user.full_name || user.email}
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#64748b' }}>
-                <span style={{
-                  color: user.role === 'ADMIN' ? '#0b58a8' : '#047857',
-                  fontWeight: 700
-                }}>
+              <div style={{ fontSize: '0.68rem', color: '#4a5568' }}>
+                <span style={{ color: '#0056b3', fontWeight: 700 }}>
                   {user.role}
                 </span>
                 {user.employee_code && ` • ${user.employee_code}`}
@@ -171,10 +134,10 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
           onClick={logout}
           title="Logout"
           style={{
-            background: '#fef2f2',
-            border: '1px solid #fecaca',
+            background: '#ffffff',
+            border: '1px solid #cbd5e1',
             color: '#b91c1c',
-            borderRadius: '10px',
+            borderRadius: '3px',
             padding: '8px 12px',
             fontSize: '0.8rem',
             fontWeight: 600,
@@ -182,16 +145,16 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
             alignItems: 'center',
             gap: '6px',
             cursor: 'pointer',
-            transition: 'all 0.16s ease',
+            transition: 'all 0.15s ease',
             flexShrink: 0
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = '#fee2e2';
-            e.currentTarget.style.borderColor = '#fca5a5';
-          }}
-          onMouseLeave={(e) => {
             e.currentTarget.style.background = '#fef2f2';
             e.currentTarget.style.borderColor = '#fecaca';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = '#ffffff';
+            e.currentTarget.style.borderColor = '#cbd5e1';
           }}
         >
           <LogOut size={15} />

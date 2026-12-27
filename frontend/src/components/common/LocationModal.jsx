@@ -81,7 +81,7 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
     const marker = L.marker([lat, lng], { icon: customIcon }).addTo(map);
     marker.bindPopup(`
       <div style="font-family: sans-serif; font-size: 13px; line-height: 1.4;">
-        <strong style="color: #0f172a;">${title}</strong><br/>
+        <strong style="color: #0b1526;">${title}</strong><br/>
         ${time ? `<span style="color: #64748b;">Time: ${time}</span><br/>` : ''}
         <span>Lat: ${lat.toFixed(6)}</span><br/>
         <span>Lng: ${lng.toFixed(6)}</span><br/>
@@ -134,11 +134,11 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '20px',
+        borderRadius: '4px',
         width: '100%',
         maxWidth: '560px',
         overflow: 'hidden',
-        boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
+        boxShadow: '0 8px 20px -4px rgba(0, 32, 74, 0.16), 0 4px 8px -2px rgba(0, 32, 74, 0.06)',
         display: 'flex',
         flexDirection: 'column'
       }}>
@@ -154,7 +154,7 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
             <div style={{
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               background: 'rgba(16, 185, 129, 0.2)',
               display: 'flex',
               alignItems: 'center',
@@ -164,8 +164,8 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
               <MapPin size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b2239' }}>{title}</h3>
-              {time && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>Recorded at {time}</p>}
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#00204a' }}>{title}</h3>
+              {time && <p style={{ margin: 0, fontSize: '0.8rem', color: '#4a5568' }}>Recorded at {time}</p>}
             </div>
           </div>
           <button
@@ -173,10 +173,10 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#475569',
+              color: '#4a5568',
               cursor: 'pointer',
               padding: '6px',
-              borderRadius: '8px'
+              borderRadius: '3px'
             }}
           >
             <X size={20} />
@@ -205,8 +205,8 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
           gap: '12px'
         }}>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#475569', marginBottom: '2px' }}>GPS Coordinates</div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#0f172a', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.8rem', color: '#4a5568', marginBottom: '2px' }}>GPS Coordinates</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#0b1526', fontFamily: 'var(--font-mono)' }}>
               Lat: {isNaN(latNum) ? '—' : latNum.toFixed(6)} | Lng: {isNaN(lngNum) ? '—' : lngNum.toFixed(6)}
             </div>
           </div>

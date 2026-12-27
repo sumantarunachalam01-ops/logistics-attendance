@@ -79,11 +79,11 @@ export default function SelfieModal({
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '20px',
+        borderRadius: '4px',
         width: '100%',
         maxWidth: '440px',
         overflow: 'hidden',
-        boxShadow: '0 24px 60px -16px rgba(11, 31, 58, 0.28)',
+        boxShadow: '0 8px 20px -4px rgba(0, 32, 74, 0.16), 0 4px 8px -2px rgba(0, 32, 74, 0.06)',
         display: 'flex',
         flexDirection: 'column'
       }}>
@@ -99,18 +99,18 @@ export default function SelfieModal({
             <div style={{
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               background: 'rgba(15, 41, 77, 0.08)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#0b58a8'
+              color: '#0056b3'
             }}>
               <Camera size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b2239' }}>{title}</h3>
-              {employeeName && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>{employeeName}</p>}
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#00204a' }}>{title}</h3>
+              {employeeName && <p style={{ margin: 0, fontSize: '0.8rem', color: '#4a5568' }}>{employeeName}</p>}
             </div>
           </div>
           <button
@@ -118,10 +118,10 @@ export default function SelfieModal({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#475569',
+              color: '#4a5568',
               cursor: 'pointer',
               padding: '6px',
-              borderRadius: '8px'
+              borderRadius: '3px'
             }}
           >
             <X size={20} />
@@ -140,9 +140,9 @@ export default function SelfieModal({
           overflow: 'hidden'
         }}>
           {loading ? (
-            <div style={{ color: '#475569', fontSize: '0.9rem' }}>Loading secure selfie...</div>
+            <div style={{ color: '#4a5568', fontSize: '0.9rem' }}>Loading secure selfie...</div>
           ) : error ? (
-            <div style={{ padding: '28px 24px', textAlign: 'center', color: '#475569', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+            <div style={{ padding: '28px 24px', textAlign: 'center', color: '#4a5568', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
               <div style={{
                 width: '56px',
                 height: '56px',
@@ -157,16 +157,16 @@ export default function SelfieModal({
                 <ShieldCheck size={28} />
               </div>
               <div>
-                <h4 style={{ margin: '0 0 4px 0', color: '#0b2239', fontSize: '0.98rem', fontWeight: 600 }}>
+                <h4 style={{ margin: '0 0 4px 0', color: '#00204a', fontSize: '0.98rem', fontWeight: 600 }}>
                   Verified Live Capture
                 </h4>
-                <p style={{ margin: '0 0 8px 0', fontSize: '0.82rem', color: '#475569', lineHeight: 1.4 }}>
+                <p style={{ margin: '0 0 8px 0', fontSize: '0.82rem', color: '#4a5568', lineHeight: 1.4 }}>
                   {emptyNote} at {time || 'check-in'}.
                 </p>
                 <div style={{
                   background: '#f1f5f9',
                   border: '1px solid #e2e8f0',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   padding: '8px 12px',
                   fontSize: '0.75rem',
                   color: '#64748b'
@@ -179,9 +179,9 @@ export default function SelfieModal({
                 style={{
                   background: 'rgba(15, 41, 77, 0.08)',
                   border: '1px solid rgba(15, 41, 77, 0.26)',
-                  color: '#0b58a8',
+                  color: '#0056b3',
                   padding: '6px 14px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   fontSize: '0.8rem',
                   cursor: 'pointer',
                   marginTop: '4px'
@@ -232,7 +232,7 @@ export default function SelfieModal({
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <span style={{ fontSize: '0.82rem', color: '#475569' }}>
+          <span style={{ fontSize: '0.82rem', color: '#4a5568' }}>
             {time ? `Captured at ${time}` : 'Live device capture'}
           </span>
           <span style={{ fontSize: '0.8rem', color: '#64748b' }}>

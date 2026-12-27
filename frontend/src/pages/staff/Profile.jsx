@@ -58,10 +58,10 @@ export default function StaffProfile() {
       gap: '20px'
     }}>
       <div>
-        <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b2239' }}>
+        <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#00204a' }}>
           My Profile
         </h1>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
+        <p style={{ margin: 0, fontSize: '0.85rem', color: '#4a5568' }}>
           Staff employee information and security settings
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function StaffProfile() {
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '18px',
+        borderRadius: '4px',
         padding: '24px',
         display: 'flex',
         flexDirection: 'column',
@@ -94,7 +94,7 @@ export default function StaffProfile() {
             {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'S'}
           </div>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#0b2239' }}>
+            <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#00204a' }}>
               {user?.full_name || 'Staff Member'}
             </h2>
             <span style={{
@@ -105,7 +105,7 @@ export default function StaffProfile() {
               padding: '2px 8px',
               borderRadius: '6px',
               background: 'rgba(15, 41, 77, 0.08)',
-              color: '#0b58a8'
+              color: '#0056b3'
             }}>
               {user?.employee_code || 'EMP-000'}
             </span>
@@ -121,11 +121,11 @@ export default function StaffProfile() {
           fontSize: '0.9rem'
         }}>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#475569' }}>Email Address</div>
-            <div style={{ fontWeight: 600, color: '#0f172a' }}>{user?.email}</div>
+            <div style={{ fontSize: '0.75rem', color: '#4a5568' }}>Email Address</div>
+            <div style={{ fontWeight: 600, color: '#0b1526' }}>{user?.email}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#475569' }}>Role</div>
+            <div style={{ fontSize: '0.75rem', color: '#4a5568' }}>Role</div>
             <div style={{ fontWeight: 600, color: '#047857', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <span>{user?.role}</span>
               {user?.is_sales_person && (
@@ -136,7 +136,7 @@ export default function StaffProfile() {
                   padding: '2px 7px',
                   borderRadius: '9999px',
                   background: 'rgba(11, 88, 168, 0.12)',
-                  color: '#0b58a8',
+                  color: '#0056b3',
                   border: '1px solid rgba(11, 88, 168, 0.35)'
                 }}>
                   Sales Person
@@ -145,12 +145,12 @@ export default function StaffProfile() {
             </div>
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#475569' }}>Department</div>
-            <div style={{ fontWeight: 600, color: '#0f172a' }}>{user?.department || 'Operations'}</div>
+            <div style={{ fontSize: '0.75rem', color: '#4a5568' }}>Department</div>
+            <div style={{ fontWeight: 600, color: '#0b1526' }}>{user?.department || 'Operations'}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#475569' }}>Designation</div>
-            <div style={{ fontWeight: 600, color: '#0f172a' }}>{user?.designation || 'Field Executive'}</div>
+            <div style={{ fontSize: '0.75rem', color: '#4a5568' }}>Designation</div>
+            <div style={{ fontWeight: 600, color: '#0b1526' }}>{user?.designation || 'Field Executive'}</div>
           </div>
         </div>
       </div>
@@ -159,15 +159,15 @@ export default function StaffProfile() {
       <div style={{
         background: '#ffffff',
         border: '1px solid #cbd5e1',
-        borderRadius: '18px',
+        borderRadius: '4px',
         padding: '24px',
         display: 'flex',
         flexDirection: 'column',
         gap: '16px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Lock size={20} style={{ color: '#0b58a8' }} />
-          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
+          <Lock size={20} style={{ color: '#0056b3' }} />
+          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#00204a' }}>
             Change Password
           </h3>
         </div>
@@ -176,7 +176,7 @@ export default function StaffProfile() {
           <div style={{
             background: '#ecfdf5',
             border: '1px solid rgba(16, 185, 129, 0.3)',
-            borderRadius: '10px',
+            borderRadius: '3px',
             padding: '10px 14px',
             color: '#047857',
             fontSize: '0.85rem',
@@ -192,7 +192,7 @@ export default function StaffProfile() {
           <div style={{
             background: '#fef2f2',
             border: '1px solid rgba(239, 68, 68, 0.3)',
-            borderRadius: '10px',
+            borderRadius: '3px',
             padding: '10px 14px',
             color: '#b91c1c',
             fontSize: '0.85rem',
@@ -206,7 +206,7 @@ export default function StaffProfile() {
 
         <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Current Password</label>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#4a5568', marginBottom: '6px' }}>Current Password</label>
             <input
               type="password"
               value={oldPassword}
@@ -216,17 +216,17 @@ export default function StaffProfile() {
               style={{
                 width: '100%',
                 padding: '10px 14px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b2239',
+                color: '#00204a',
                 fontSize: '0.9rem'
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>New Password</label>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#4a5568', marginBottom: '6px' }}>New Password</label>
             <input
               type="password"
               value={newPassword}
@@ -236,17 +236,17 @@ export default function StaffProfile() {
               style={{
                 width: '100%',
                 padding: '10px 14px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b2239',
+                color: '#00204a',
                 fontSize: '0.9rem'
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#475569', marginBottom: '6px' }}>Confirm New Password</label>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#4a5568', marginBottom: '6px' }}>Confirm New Password</label>
             <input
               type="password"
               value={confirmPassword}
@@ -256,10 +256,10 @@ export default function StaffProfile() {
               style={{
                 width: '100%',
                 padding: '10px 14px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b2239',
+                color: '#00204a',
                 fontSize: '0.9rem'
               }}
             />
@@ -270,8 +270,8 @@ export default function StaffProfile() {
             disabled={loading}
             style={{
               padding: '12px',
-              borderRadius: '10px',
-              background: '#0b58a8',
+              borderRadius: '3px',
+              background: '#0056b3',
               color: '#ffffff',
               border: 'none',
               fontSize: '0.92rem',
@@ -292,7 +292,7 @@ export default function StaffProfile() {
         style={{
           width: '100%',
           padding: '14px',
-          borderRadius: '12px',
+          borderRadius: '4px',
           background: '#fef2f2',
           border: '1px solid rgba(239, 68, 68, 0.3)',
           color: '#b91c1c',
