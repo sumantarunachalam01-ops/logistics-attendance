@@ -53,9 +53,9 @@ export default function Login() {
   const features = [
     {
       icon: MapPin,
-      color: '#f0c451',
-      bg: 'rgba(212, 160, 23, 0.16)',
-      border: 'rgba(212, 160, 23, 0.35)',
+      color: '#38bdf8',
+      bg: 'rgba(11, 88, 168, 0.12)',
+      border: 'rgba(56, 189, 248, 0.38)',
       title: 'Live GPS Verification',
       desc: 'Accurate check-in coordinates captured directly from employee devices.'
     },
@@ -89,8 +89,8 @@ export default function Login() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '48px 56px',
-          background: 'linear-gradient(155deg, #081529 0%, #0b1f3a 52%, #12315c 100%)',
-          borderRight: '3px solid #d4a017'
+          background: 'linear-gradient(155deg, #081529 0%, #0b2239 52%, #12315c 100%)',
+          borderRight: '3px solid #0b58a8'
         }}
       >
         <div className="login-grid-bg" />
@@ -103,7 +103,7 @@ export default function Login() {
           width: '380px',
           height: '380px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(212, 160, 23, 0.22) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(11, 88, 168, 0.22) 0%, transparent 70%)',
           pointerEvents: 'none'
         }} />
 
@@ -113,12 +113,12 @@ export default function Login() {
             width: '44px',
             height: '44px',
             borderRadius: '13px',
-            background: 'linear-gradient(135deg, #e5b73b 0%, #b48312 100%)',
+            background: 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#0b1f3a',
-            boxShadow: '0 8px 24px -6px rgba(212, 160, 23, 0.55)'
+            color: '#ffffff',
+            boxShadow: '0 8px 24px -6px rgba(27, 142, 209, 0.55)'
           }}>
             <MapPin size={22} strokeWidth={2.5} />
           </div>
@@ -126,7 +126,7 @@ export default function Login() {
             <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.16rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em' }}>
               Seven Stars Logistics
             </div>
-            <div style={{ fontSize: '0.72rem', color: '#f0c451', fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase' }}>
               Workforce Operations Platform
             </div>
           </div>
@@ -141,9 +141,9 @@ export default function Login() {
               gap: '8px',
               padding: '6px 14px',
               borderRadius: '9999px',
-              background: 'rgba(212, 160, 23, 0.14)',
-              border: '1px solid rgba(240, 196, 81, 0.35)',
-              color: '#f7d97e',
+              background: 'rgba(11, 88, 168, 0.1)',
+              border: '1px solid rgba(56, 189, 248, 0.4)',
+              color: '#bae6fd',
               fontSize: '0.76rem',
               fontWeight: 600,
               marginBottom: '18px'
@@ -160,7 +160,7 @@ export default function Login() {
               margin: 0
             }}>
               Reliable attendance &amp;{' '}
-              <span style={{ color: '#f0c451' }}>
+              <span style={{ color: '#38bdf8' }}>
                 field tracking
               </span>{' '}
               built for logistics.
@@ -213,7 +213,7 @@ export default function Login() {
 
         {/* Bottom Legal Line */}
         <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', color: '#94a3b8' }}>
-          <ShieldCheck size={15} style={{ color: '#f0c451' }} />
+          <ShieldCheck size={15} style={{ color: '#38bdf8' }} />
           <span>Seven Stars Logistics Private Limited • Asia/Kolkata (IST)</span>
         </div>
       </section>
@@ -226,14 +226,14 @@ export default function Login() {
         alignItems: 'center',
         justifyContent: 'center',
         padding: '32px 20px',
-        background: 'radial-gradient(ellipse at top right, rgba(212, 160, 23, 0.09), transparent 55%), #f4f6fb'
+        background: 'radial-gradient(ellipse at top right, rgba(11, 88, 168, 0.07), transparent 55%), #f3f6fa'
       }}>
         <div style={{
           width: '100%',
           maxWidth: '430px',
           background: '#ffffff',
           border: '1px solid #e2e8f0',
-          borderTop: '4px solid #0b1f3a',
+          borderTop: '4px solid #0b58a8',
           borderRadius: '20px',
           padding: '36px 32px',
           boxShadow: '0 20px 50px -18px rgba(11, 31, 58, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04)',
@@ -245,22 +245,21 @@ export default function Login() {
               width: '54px',
               height: '54px',
               borderRadius: '15px',
-              background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
+              background: 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#f0c451',
-              boxShadow: '0 10px 24px -6px rgba(11, 31, 58, 0.38)',
-              border: '2px solid rgba(212, 160, 23, 0.5)',
+              color: '#ffffff',
+              boxShadow: '0 10px 24px -6px rgba(11, 88, 168, 0.42)',
               marginBottom: '14px'
             }}>
               <MapPin size={25} strokeWidth={2.4} />
             </div>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '-0.03em', color: '#0b1f3a', margin: 0 }}>
-              Welcome back
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#0b58a8', margin: 0 }}>
+              SEVEN STARS LOGISTICS
             </h2>
-            <p style={{ fontSize: '0.86rem', color: '#64748b', marginTop: '6px' }}>
-              Sign in to the Seven Stars Attendance Portal
+            <p style={{ fontSize: '0.84rem', color: '#475569', marginTop: '6px' }}>
+              Complete Freight Solutions • Attendance &amp; Field Sales Portal
             </p>
           </div>
 
@@ -364,7 +363,7 @@ export default function Login() {
               ) : (
                 <>
                   <span>Sign In to Portal</span>
-                  <ArrowRight size={18} style={{ color: '#f0c451' }} />
+                  <ArrowRight size={18} style={{ color: '#ffffff' }} />
                 </>
               )}
             </button>

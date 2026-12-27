@@ -96,7 +96,7 @@ export default function StaffAttendance() {
         gap: '12px'
       }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b1f3a' }}>
+          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b2239' }}>
             My Attendance
           </h1>
           <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
@@ -166,7 +166,7 @@ export default function StaffAttendance() {
             <div style={{ fontSize: '0.78rem', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
               Total Worked ({getMonthDisplayName(currentMonth)})
             </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0f294d', fontFamily: 'var(--font-mono)', marginTop: '2px' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)', marginTop: '2px' }}>
               {summary.total_work_formatted}
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function StaffAttendance() {
 
       {/* Daily Records List */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b1f3a' }}>
+        <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
           Daily Records
         </h2>
 
@@ -257,7 +257,7 @@ export default function StaffAttendance() {
                 {/* Card Top: Date & Status */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div>
-                    <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0b1f3a' }}>
+                    <span style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0b2239' }}>
                       {rec.date_short}
                     </span>
                     <span style={{ fontSize: '0.8rem', color: '#475569', marginLeft: '6px' }}>
@@ -294,7 +294,7 @@ export default function StaffAttendance() {
                       <span style={{ margin: '0 6px', color: '#64748b' }}>→</span>
                       <span>{rec.check_out_formatted || 'Working'}</span>
                     </div>
-                    <div style={{ fontWeight: 700, color: '#0f294d', fontFamily: 'var(--font-mono)' }}>
+                    <div style={{ fontWeight: 700, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
                       {rec.duration_formatted}
                     </div>
                   </div>
@@ -316,7 +316,7 @@ export default function StaffAttendance() {
                         style={{
                           background: 'rgba(15, 41, 77, 0.06)',
                           border: '1px solid rgba(15, 41, 77, 0.22)',
-                          color: '#0f294d',
+                          color: '#0b58a8',
                           padding: '6px 12px',
                           borderRadius: '8px',
                           fontSize: '0.78rem',
@@ -450,7 +450,7 @@ export default function StaffAttendance() {
                           style={{
                             background: 'rgba(15, 41, 77, 0.06)',
                             border: '1px solid rgba(15, 41, 77, 0.22)',
-                            color: '#0f294d',
+                            color: '#0b58a8',
                             padding: '4px 8px',
                             borderRadius: '6px',
                             fontSize: '0.74rem',

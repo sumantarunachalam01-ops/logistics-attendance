@@ -226,7 +226,7 @@ export default function AdminAttendance() {
         boxShadow: '0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 #f1f5f9'
       }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b1f3a' }}>
+          <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b2239' }}>
             Monthly Attendance Verification
           </h1>
           <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
@@ -245,7 +245,7 @@ export default function AdminAttendance() {
               style={{
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 padding: '9px 14px',
                 borderRadius: '10px',
                 fontSize: '0.9rem',
@@ -270,7 +270,7 @@ export default function AdminAttendance() {
               style={{
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 padding: '9px 14px',
                 borderRadius: '10px',
                 fontSize: '0.9rem',
@@ -288,11 +288,11 @@ export default function AdminAttendance() {
 
       {/* Header Banner */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
-        <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#0b1f3a' }}>
+        <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#0b2239' }}>
           {selectedEmpName} — {attendanceData?.summary?.month_formatted || monthOptions.find(o => o.value === selectedMonth)?.label || 'Current Month'}
         </h2>
         {attendanceData?.summary?.employee?.department && (
-          <span style={{ fontSize: '0.9rem', color: '#0f294d', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.9rem', color: '#0b58a8', fontWeight: 600 }}>
             {attendanceData.summary.employee.department} • {attendanceData.summary.employee.designation}
           </span>
         )}
@@ -356,7 +356,7 @@ export default function AdminAttendance() {
             borderLeft: '4px solid #38bdf8'
           }}>
             <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Total Hours</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f294d', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0b58a8', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.total_hours_formatted}
             </div>
           </div>
@@ -370,7 +370,7 @@ export default function AdminAttendance() {
             borderLeft: '4px solid #818cf8'
           }}>
             <div style={{ fontSize: '0.75rem', color: '#475569', textTransform: 'uppercase', fontWeight: 600 }}>Average Hours/Day</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1e4b8a', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0e7ac4', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
               {attendanceData.summary.average_hours_formatted}
             </div>
           </div>
@@ -406,7 +406,7 @@ export default function AdminAttendance() {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#0b1f3a' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#0b2239' }}>
             Daily Attendance Log
           </h3>
           <span style={{ fontSize: '0.82rem', color: '#475569' }}>
@@ -460,7 +460,7 @@ export default function AdminAttendance() {
                     >
                       {/* Date */}
                       <td style={{ padding: '14px 20px' }}>
-                        <div style={{ fontWeight: 600, color: '#0b1f3a' }}>{day.date_short}</div>
+                        <div style={{ fontWeight: 600, color: '#0b2239' }}>{day.date_short}</div>
                         <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{day.day_name}</div>
                       </td>
 
@@ -515,7 +515,7 @@ export default function AdminAttendance() {
                               style={{
                                 background: 'rgba(15, 41, 77, 0.07)',
                                 border: '1px solid rgba(15, 41, 77, 0.26)',
-                                color: '#0f294d',
+                                color: '#0b58a8',
                                 padding: '4px 8px',
                                 borderRadius: '6px',
                                 fontSize: '0.76rem',
@@ -786,7 +786,7 @@ export default function AdminAttendance() {
               zIndex: 10
             }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0b1f3a' }}>
+                <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0b2239' }}>
                   {selectedEmpName} — {dayDetails.date_display}
                 </h2>
                 <span style={{ fontSize: '0.82rem', color: '#475569' }}>
@@ -837,7 +837,7 @@ export default function AdminAttendance() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: '#475569' }}>Total Worked</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f294d', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
                     {dayDetails.duration_formatted}
                   </div>
                 </div>
@@ -891,7 +891,7 @@ export default function AdminAttendance() {
                           })}
                           style={{
                             alignSelf: 'flex-start',
-                            background: '#0f294d',
+                            background: '#0b58a8',
                             color: '#ffffff',
                             border: 'none',
                             borderRadius: '8px',
@@ -1149,7 +1149,7 @@ export default function AdminAttendance() {
                             })}
                             style={{
                               alignSelf: 'flex-start',
-                              background: '#0f294d',
+                              background: '#0b58a8',
                               color: '#ffffff',
                               border: 'none',
                               borderRadius: '8px',

@@ -8,21 +8,21 @@
 
   /* Brand Palette */
   --navy-950: #081529;
-  --navy-900: #0b1f3a;
-  --navy-800: #0f294d;
-  --navy-700: #173a6b;
-  --navy-600: #1e4b8a;
+  --navy-900: #0b2239;
+  --navy-800: #0b58a8;
+  --navy-700: #08478a;
+  --navy-600: #0e7ac4;
 
-  --gold-600: #a67611;
-  --gold-500: #c9931b;
-  --gold-400: #d4a017;
-  --gold-300: #f0c451;
-  --gold-soft: rgba(212, 160, 23, 0.14);
-  --gold-border: rgba(212, 160, 23, 0.38);
+  --gold-600: #0b58a8;
+  --gold-500: #08478a;
+  --gold-400: #0b58a8;
+  --gold-300: #38bdf8;
+  --gold-soft: rgba(11, 88, 168, 0.1);
+  --gold-border: rgba(11, 88, 168, 0.3);
 
   /* Surface Hierarchy */
-  --bg-primary: #f4f6fb;
-  --bg-secondary: #edf1f7;
+  --bg-primary: #f3f6fa;
+  --bg-secondary: #eaf0f6;
   --bg-elevated: rgba(255, 255, 255, 0.94);
   --bg-card: #ffffff;
   --bg-card-solid: #ffffff;
@@ -31,13 +31,13 @@
   --bg-muted: #f1f5f9;
 
   /* Primary Actions */
-  --primary: #0f294d;
-  --primary-hover: #173a6b;
+  --primary: #0b58a8;
+  --primary-hover: #08478a;
   --primary-light: rgba(15, 41, 77, 0.08);
   --primary-glow: rgba(15, 41, 77, 0.22);
 
-  --accent-cyan: #1e4b8a;
-  --accent-indigo: #0f294d;
+  --accent-cyan: #0e7ac4;
+  --accent-indigo: #0b58a8;
 
   /* High-Contrast Semantic Status Tokens */
   --status-present: #059669;
@@ -78,7 +78,7 @@
   /* Borders & Soft Corporate Shadows */
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
-  --border-focus: #1e4b8a;
+  --border-focus: #0e7ac4;
 
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 6px 22px -6px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -118,7 +118,7 @@ html, body {
 
 body {
   background-image:
-    radial-gradient(ellipse 75% 45% at 100% 0%, rgba(212, 160, 23, 0.07), transparent 55%),
+    radial-gradient(ellipse 75% 45% at 100% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
     radial-gradient(ellipse 70% 45% at 0% 100%, rgba(15, 41, 77, 0.05), transparent 55%);
   background-attachment: fixed;
   display: flex;
@@ -132,8 +132,8 @@ body {
 }
 
 ::selection {
-  background: rgba(212, 160, 23, 0.28);
-  color: #0b1f3a;
+  background: rgba(11, 88, 168, 0.2);
+  color: #0b2239;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -225,8 +225,8 @@ select {
 /* Executive Deep Navy Sidebar with Gold Active States */
 .app-sidebar {
   width: 248px;
-  background: linear-gradient(180deg, #0b1f3a 0%, #0f294d 65%, #0c2342 100%);
-  border-right: 1px solid rgba(212, 160, 23, 0.16);
+  background: linear-gradient(180deg, #0b2239 0%, #0b58a8 65%, #0d2945 100%);
+  border-right: 1px solid rgba(11, 88, 168, 0.12);
   box-shadow: 4px 0 24px -10px rgba(11, 31, 58, 0.25);
   flex-direction: column;
   justify-content: space-between;
@@ -260,13 +260,13 @@ select {
 .sidebar-nav-link.active {
   color: #ffffff;
   font-weight: 600;
-  background: linear-gradient(90deg, rgba(212, 160, 23, 0.22) 0%, rgba(212, 160, 23, 0.08) 100%);
-  border-color: rgba(212, 160, 23, 0.36);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, #0b58a8 0%, #0e7ac4 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 6px 16px -6px rgba(11, 88, 168, 0.65);
 }
 
 .sidebar-nav-link.active svg {
-  color: #f0c451;
+  color: #ffffff;
 }
 
 .sidebar-nav-link.active::before {
@@ -277,8 +277,8 @@ select {
   bottom: 18%;
   width: 3.5px;
   border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, #f0c451, #c9931b);
-  box-shadow: 0 0 10px rgba(240, 196, 81, 0.55);
+  background: linear-gradient(180deg, #38bdf8, #08478a);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
 }
 
 /* Panels & Cards */
@@ -317,23 +317,23 @@ select {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0f294d 0%, #173a6b 100%);
+  background: linear-gradient(135deg, #0b58a8 0%, #08478a 100%);
   color: #ffffff;
-  border-color: rgba(11, 31, 58, 0.1);
-  box-shadow: 0 6px 18px -6px rgba(11, 31, 58, 0.45);
+  border-color: rgba(8, 71, 138, 0.25);
+  box-shadow: 0 4px 14px -4px rgba(11, 88, 168, 0.48);
 }
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #173a6b 0%, #1e4b8a 100%);
-  box-shadow: 0 10px 24px -6px rgba(11, 31, 58, 0.52);
+  background: linear-gradient(135deg, #0e6cc8 0%, #0b58a8 100%);
+  box-shadow: 0 8px 20px -4px rgba(11, 88, 168, 0.56);
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #d4a017 0%, #b48312 100%);
+  background: linear-gradient(135deg, #0b58a8 0%, #0b58a8 100%);
   color: #ffffff;
   box-shadow: 0 6px 18px -6px rgba(180, 131, 18, 0.5);
 }
 .btn-gold:hover:not(:disabled) {
-  background: linear-gradient(135deg, #e0af24 0%, #c9931b 100%);
+  background: linear-gradient(135deg, #0e7ac4 0%, #08478a 100%);
 }
 
 .btn-success {
@@ -356,7 +356,7 @@ select {
 
 .btn-secondary {
   background: #ffffff;
-  color: #0f294d;
+  color: #0b58a8;
   border: 1px solid #cbd5e1;
   box-shadow: var(--shadow-sm);
 }
@@ -463,7 +463,7 @@ select {
 }
 .stat-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(212, 160, 23, 0.45);
+  border-color: rgba(11, 88, 168, 0.35);
   box-shadow: var(--shadow-lg);
 }
 .stat-card::before {
@@ -473,7 +473,7 @@ select {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #0b1f3a 0%, #1e4b8a 55%, #d4a017 100%);
+  background: linear-gradient(90deg, #0b2239 0%, #0e7ac4 55%, #0b58a8 100%);
 }
 
 /* Data Table */
@@ -548,7 +548,7 @@ select {
 .admin-page-container input:not([type="checkbox"]):not([type="radio"]):focus,
 .admin-page-container select:focus,
 .admin-page-container textarea:focus {
-  border-color: #1e4b8a !important;
+  border-color: #0e7ac4 !important;
   box-shadow: 0 0 0 3px rgba(30, 75, 138, 0.12);
 }
 
@@ -559,15 +559,15 @@ select {
   grid-template-columns: 1.15fr 1fr;
   position: relative;
   overflow: hidden;
-  background: #f4f6fb;
+  background: #f3f6fa;
 }
 
 .login-grid-bg {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(212, 160, 23, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 160, 23, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: radial-gradient(ellipse 80% 80% at 35% 45%, #000 15%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse 80% 80% at 35% 45%, #000 15%, transparent 80%);

@@ -104,12 +104,12 @@ export default function SelfieModal({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#0f294d'
+              color: '#0b58a8'
             }}>
               <Camera size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b1f3a' }}>{title}</h3>
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b2239' }}>{title}</h3>
               {employeeName && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>{employeeName}</p>}
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function SelfieModal({
                 <ShieldCheck size={28} />
               </div>
               <div>
-                <h4 style={{ margin: '0 0 4px 0', color: '#0b1f3a', fontSize: '0.98rem', fontWeight: 600 }}>
+                <h4 style={{ margin: '0 0 4px 0', color: '#0b2239', fontSize: '0.98rem', fontWeight: 600 }}>
                   Verified Live Capture
                 </h4>
                 <p style={{ margin: '0 0 8px 0', fontSize: '0.82rem', color: '#475569', lineHeight: 1.4 }}>
@@ -179,7 +179,7 @@ export default function SelfieModal({
                 style={{
                   background: 'rgba(15, 41, 77, 0.08)',
                   border: '1px solid rgba(15, 41, 77, 0.26)',
-                  color: '#0f294d',
+                  color: '#0b58a8',
                   padding: '6px 14px',
                   borderRadius: '8px',
                   fontSize: '0.8rem',

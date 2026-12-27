@@ -94,7 +94,7 @@ function ServerWarmingBanner() {
       transform: 'translateX(-50%)',
       zIndex: 99999,
       background: 'rgba(11, 31, 58, 0.96)',
-      border: '1px solid rgba(212, 160, 23, 0.65)',
+      border: '1px solid rgba(56, 189, 248, 0.65)',
       boxShadow: '0 10px 25px -5px rgba(11, 31, 58, 0.45)',
       backdropFilter: 'blur(12px)',
       color: '#ffffff',
@@ -111,8 +111,8 @@ function ServerWarmingBanner() {
         width: 14,
         height: 14,
         borderRadius: '50%',
-        border: '2px solid rgba(240, 196, 81, 0.3)',
-        borderTopColor: '#f0c451',
+        border: '2px solid rgba(56, 189, 248, 0.3)',
+        borderTopColor: '#38bdf8',
         animation: 'spin 0.8s linear infinite'
       }} />
       <span>⚡ Connecting to cloud server... Waking up service.</span>

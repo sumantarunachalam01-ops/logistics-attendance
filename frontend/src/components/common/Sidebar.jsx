@@ -49,7 +49,7 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           <span style={{
             fontSize: '0.68rem',
             fontWeight: 700,
-            color: '#f0c451',
+            color: '#38bdf8',
             textTransform: 'uppercase',
             letterSpacing: '0.1em'
           }}>
@@ -105,7 +105,7 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
           padding: '10px 12px',
           borderRadius: '12px',
           background: 'rgba(255, 255, 255, 0.06)',
-          border: '1px solid rgba(212, 160, 23, 0.22)',
+          border: '1px solid rgba(11, 88, 168, 0.22)',
           display: 'flex',
           alignItems: 'center',
           gap: '10px'
@@ -115,12 +115,12 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             height: '34px',
             borderRadius: '50%',
             background: isAdmin
-              ? 'linear-gradient(135deg, #e5b73b 0%, #b48312 100%)'
+              ? 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)'
               : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: isAdmin ? '#0b1f3a' : '#ffffff',
+            color: '#ffffff',
             fontWeight: 800,
             fontSize: '0.84rem',
             flexShrink: 0
@@ -131,7 +131,7 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
             <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#ffffff', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
               {user?.full_name || user?.email}
             </div>
-            <div style={{ fontSize: '0.7rem', color: '#f0c451', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: '0.7rem', color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
               {user?.employee_code || user?.role}
             </div>
           </div>
@@ -195,8 +195,8 @@ export default function Sidebar({ isMobileOpen = false, onClose = () => {} }) {
               width: '280px',
               maxWidth: '85vw',
               height: '100%',
-              background: 'linear-gradient(180deg, #0b1f3a 0%, #0f294d 100%)',
-              borderRight: '2px solid rgba(212, 160, 23, 0.35)',
+              background: 'linear-gradient(180deg, #0b2239 0%, #0b58a8 100%)',
+              borderRight: '2px solid rgba(56, 189, 248, 0.38)',
               boxShadow: '0 25px 60px -12px rgba(11, 31, 58, 0.65)',
               display: 'flex',
               flexDirection: 'column',

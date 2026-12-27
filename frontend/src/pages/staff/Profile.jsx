@@ -58,7 +58,7 @@ export default function StaffProfile() {
       gap: '20px'
     }}>
       <div>
-        <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b1f3a' }}>
+        <h1 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0b2239' }}>
           My Profile
         </h1>
         <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
@@ -94,7 +94,7 @@ export default function StaffProfile() {
             {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'S'}
           </div>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#0b1f3a' }}>
+            <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#0b2239' }}>
               {user?.full_name || 'Staff Member'}
             </h2>
             <span style={{
@@ -105,7 +105,7 @@ export default function StaffProfile() {
               padding: '2px 8px',
               borderRadius: '6px',
               background: 'rgba(15, 41, 77, 0.08)',
-              color: '#0f294d'
+              color: '#0b58a8'
             }}>
               {user?.employee_code || 'EMP-000'}
             </span>
@@ -135,9 +135,9 @@ export default function StaffProfile() {
                   textTransform: 'uppercase',
                   padding: '2px 7px',
                   borderRadius: '9999px',
-                  background: 'rgba(212, 160, 23, 0.16)',
-                  color: '#0f294d',
-                  border: '1px solid rgba(212, 160, 23, 0.45)'
+                  background: 'rgba(11, 88, 168, 0.12)',
+                  color: '#0b58a8',
+                  border: '1px solid rgba(11, 88, 168, 0.35)'
                 }}>
                   Sales Person
                 </span>
@@ -166,8 +166,8 @@ export default function StaffProfile() {
         gap: '16px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Lock size={20} style={{ color: '#0f294d' }} />
-          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b1f3a' }}>
+          <Lock size={20} style={{ color: '#0b58a8' }} />
+          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
             Change Password
           </h3>
         </div>
@@ -219,7 +219,7 @@ export default function StaffProfile() {
                 borderRadius: '10px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 fontSize: '0.9rem'
               }}
             />
@@ -239,7 +239,7 @@ export default function StaffProfile() {
                 borderRadius: '10px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 fontSize: '0.9rem'
               }}
             />
@@ -259,7 +259,7 @@ export default function StaffProfile() {
                 borderRadius: '10px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 fontSize: '0.9rem'
               }}
             />
@@ -271,7 +271,7 @@ export default function StaffProfile() {
             style={{
               padding: '12px',
               borderRadius: '10px',
-              background: '#0f294d',
+              background: '#0b58a8',
               color: '#ffffff',
               border: 'none',
               fontSize: '0.92rem',

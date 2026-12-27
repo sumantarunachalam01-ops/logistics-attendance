@@ -152,11 +152,11 @@ export default function AdminDashboard() {
       {/* Page Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a', letterSpacing: '-0.02em' }}>
+          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b2239', letterSpacing: '-0.02em' }}>
             Today's Attendance
           </h1>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontSize: '0.9rem', marginTop: '4px' }}>
-            <Calendar size={15} style={{ color: '#0f294d' }} />
+            <Calendar size={15} style={{ color: '#0b58a8' }} />
             <span>{stats?.today_formatted || new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
             <span>•</span>
             <span>Live IST Roster</span>
@@ -210,13 +210,13 @@ export default function AdminDashboard() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#1e4b8a'
+            color: '#0e7ac4'
           }}>
             <Users size={24} />
           </div>
           <div>
             <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Total Staff</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0b2239', lineHeight: 1.1 }}>
               {stats?.total_staff ?? '—'}
             </div>
           </div>
@@ -303,13 +303,13 @@ export default function AdminDashboard() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#0f294d'
+            color: '#0b58a8'
           }}>
             <Clock size={24} />
           </div>
           <div>
             <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600, textTransform: 'uppercase' }}>Currently Working</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f294d', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0b58a8', lineHeight: 1.1 }}>
               {stats?.currently_working ?? '—'}
             </div>
           </div>
@@ -362,7 +362,7 @@ export default function AdminDashboard() {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b2239' }}>
             Staff Today's Roster
           </h2>
           <span style={{ fontSize: '0.85rem', color: '#475569' }}>
@@ -417,7 +417,7 @@ export default function AdminDashboard() {
                           height: '34px',
                           borderRadius: '50%',
                           background: 'rgba(15, 41, 77, 0.08)',
-                          color: '#0f294d',
+                          color: '#0b58a8',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -488,7 +488,7 @@ export default function AdminDashboard() {
                             style={{
                               background: 'rgba(15, 41, 77, 0.07)',
                               border: '1px solid rgba(15, 41, 77, 0.26)',
-                              color: '#0f294d',
+                              color: '#0b58a8',
                               padding: '4px 7px',
                               borderRadius: '6px',
                               fontSize: '0.75rem',

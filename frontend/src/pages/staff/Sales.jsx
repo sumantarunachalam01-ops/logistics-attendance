@@ -214,9 +214,9 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
           justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Camera size={20} style={{ color: '#0f294d' }} />
+            <Camera size={20} style={{ color: '#0b58a8' }} />
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: '#0b1f3a' }}>Take Visit Photo</h3>
+              <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: '#0b2239' }}>Take Visit Photo</h3>
               <p style={{ margin: 0, fontSize: '0.78rem', color: '#475569' }}>Capture location or meeting proof</p>
             </div>
           </div>
@@ -527,27 +527,27 @@ export default function StaffSales() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '12px' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0f294d', fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0b58a8', fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
               <Briefcase size={13} /> Sales Field Tracking
             </div>
-            <h1 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0b1f3a' }}>
+            <h1 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: '#0b2239' }}>
               {user?.full_name || 'Sales Executive'}
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', fontSize: '0.84rem', marginTop: '4px' }}>
-              <Calendar size={14} style={{ color: '#0f294d' }} />
+              <Calendar size={14} style={{ color: '#0b58a8' }} />
               <span>{liveDate || 'Loading date...'}</span>
             </div>
           </div>
 
           <div style={{
-            background: 'rgba(212, 160, 23, 0.14)',
+            background: 'rgba(11, 88, 168, 0.1)',
             border: '1px solid rgba(15, 41, 77, 0.26)',
             borderRadius: '14px',
             padding: '10px 14px',
             textAlign: 'center',
             flexShrink: 0
           }}>
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f294d', lineHeight: 1 }}>{todayCount}</div>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0b58a8', lineHeight: 1 }}>{todayCount}</div>
             <div style={{ fontSize: '0.7rem', color: '#475569', fontWeight: 600, marginTop: '3px' }}>Today</div>
           </div>
         </div>
@@ -562,7 +562,7 @@ export default function StaffSales() {
           justifyContent: 'space-between'
         }}>
           <span style={{ fontSize: '0.82rem', color: '#475569' }}>Current IST Time</span>
-          <span style={{ fontSize: '1.08rem', fontWeight: 800, color: '#0f294d', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ fontSize: '1.08rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
             {liveTime || '—'}
           </span>
         </div>
@@ -586,7 +586,7 @@ export default function StaffSales() {
             <span>
               <strong>Date & Time:</strong> {confirmation.date_formatted} at {confirmation.check_in_exact || confirmation.check_in_formatted} IST
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#1e4b8a' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#0e7ac4' }}>
               GPS: {Number(confirmation.latitude).toFixed(6)}, {Number(confirmation.longitude).toFixed(6)}
               {confirmation.accuracy ? ` (±${Math.round(confirmation.accuracy)}m)` : ''}
             </span>
@@ -640,7 +640,7 @@ export default function StaffSales() {
         boxShadow: '0 18px 42px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 #e2e8f0'
       }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#0b1f3a' }}>
+          <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#0b2239' }}>
             New Sales Visit Check-In
           </h2>
           <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#475569' }}>
@@ -697,7 +697,7 @@ export default function StaffSales() {
             style={{
               background: 'rgba(15, 41, 77, 0.07)',
               border: '1px solid rgba(15, 41, 77, 0.26)',
-              color: '#0f294d',
+              color: '#0b58a8',
               padding: '7px 11px',
               borderRadius: '9px',
               fontSize: '0.78rem',
@@ -766,7 +766,7 @@ export default function StaffSales() {
               position: 'relative',
               borderRadius: '14px',
               overflow: 'hidden',
-              border: '1px solid rgba(212, 160, 23, 0.45)',
+              border: '1px solid rgba(11, 88, 168, 0.35)',
               background: '#030712'
             }}>
               <img
@@ -832,7 +832,7 @@ export default function StaffSales() {
                   borderRadius: '12px',
                   background: 'rgba(15, 41, 77, 0.06)',
                   border: '1px dashed rgba(15, 41, 77, 0.35)',
-                  color: '#0f294d',
+                  color: '#0b58a8',
                   fontWeight: 600,
                   fontSize: '0.86rem',
                   cursor: 'pointer',
@@ -877,7 +877,7 @@ export default function StaffSales() {
             width: '100%',
             padding: '18px',
             borderRadius: '15px',
-            background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
+            background: 'linear-gradient(135deg, #0b2239 0%, #08478a 100%)',
             color: '#ffffff',
             border: 'none',
             fontSize: '1.08rem',
@@ -918,7 +918,7 @@ export default function StaffSales() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b1f3a' }}>
+            <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
               My Check-In History
             </h2>
             <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: '#475569' }}>
@@ -935,7 +935,7 @@ export default function StaffSales() {
                 borderRadius: '9px',
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 fontSize: '0.8rem'
               }}
             />
@@ -992,12 +992,12 @@ export default function StaffSales() {
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
                   <div>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0b1f3a' }}>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0b2239' }}>
                       {item.location_note || `Visit #${item.id}`}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.77rem', color: '#475569', marginTop: '2px' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <Calendar size={12} style={{ color: '#0f294d' }} /> {item.date_formatted}
+                        <Calendar size={12} style={{ color: '#0b58a8' }} /> {item.date_formatted}
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                         <Clock size={12} style={{ color: '#047857' }} /> {item.check_in_formatted}
@@ -1018,7 +1018,7 @@ export default function StaffSales() {
                       style={{
                         background: 'rgba(15, 41, 77, 0.08)',
                         border: '1px solid rgba(15, 41, 77, 0.26)',
-                        color: '#0f294d',
+                        color: '#0b58a8',
                         padding: '5px 9px',
                         borderRadius: '8px',
                         fontSize: '0.74rem',

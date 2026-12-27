@@ -77,7 +77,7 @@ export default function AdminReports() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b1f3a' }}>
+          <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#0b2239' }}>
             Monthly Company Attendance Report
           </h1>
           <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
@@ -88,14 +88,14 @@ export default function AdminReports() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           {/* Month Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Calendar size={18} style={{ color: '#0f294d' }} />
+            <Calendar size={18} style={{ color: '#0b58a8' }} />
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
               style={{
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
-                color: '#0b1f3a',
+                color: '#0b2239',
                 padding: '9px 14px',
                 borderRadius: '10px',
                 fontSize: '0.9rem',
@@ -146,7 +146,7 @@ export default function AdminReports() {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b1f3a' }}>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0b2239' }}>
             Company Overview — {getMonthDisplayName(selectedMonth)}
           </h2>
           <span style={{ fontSize: '0.82rem', color: '#475569' }}>
@@ -201,7 +201,7 @@ export default function AdminReports() {
                           height: '34px',
                           borderRadius: '50%',
                           background: 'rgba(15, 41, 77, 0.08)',
-                          color: '#0f294d',
+                          color: '#0b58a8',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -235,7 +235,7 @@ export default function AdminReports() {
                     </td>
 
                     {/* Total Hours */}
-                    <td style={{ padding: '16px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 800, color: '#0f294d' }}>
+                    <td style={{ padding: '16px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 800, color: '#0b58a8' }}>
                       {row.total_hours_formatted}
                     </td>
 
@@ -250,7 +250,7 @@ export default function AdminReports() {
                         style={{
                           background: 'transparent',
                           border: 'none',
-                          color: '#0f294d',
+                          color: '#0b58a8',
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',

@@ -162,12 +162,12 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#0f294d'
+              color: '#0b58a8'
             }}>
               <Camera size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b1f3a' }}>{title}</h3>
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b2239' }}>{title}</h3>
               <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>Live camera capture only</p>
             </div>
           </div>
@@ -221,7 +221,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
                 onClick={startCamera}
                 disabled={loadingCamera}
                 style={{
-                  background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
+                  background: 'linear-gradient(135deg, #0b2239 0%, #08478a 100%)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '10px',
@@ -342,7 +342,7 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
               disabled={loadingCamera || !!cameraError}
               style={{
                 width: '100%',
-                background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
+                background: 'linear-gradient(135deg, #0b2239 0%, #08478a 100%)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '12px',

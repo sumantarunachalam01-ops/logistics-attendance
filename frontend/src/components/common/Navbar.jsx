@@ -36,7 +36,7 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
             style={{
               background: '#f8fafc',
               border: '1px solid #cbd5e1',
-              color: '#0b1f3a',
+              color: '#0b2239',
               width: '36px',
               height: '36px',
               borderRadius: '10px',
@@ -55,13 +55,12 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
           width: '36px',
           height: '36px',
           borderRadius: '10px',
-          background: 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)',
-          border: '1.5px solid #d4a017',
+          background: 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 12px -4px rgba(11, 31, 58, 0.35)',
-          color: '#f0c451',
+          boxShadow: '0 4px 12px -4px rgba(11, 88, 168, 0.45)',
+          color: '#ffffff',
           flexShrink: 0
         }}>
           <MapPin size={18} strokeWidth={2.4} />
@@ -70,24 +69,24 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
           <span style={{
             display: 'block',
             fontFamily: 'var(--font-heading)',
-            fontSize: '1.04rem',
+            fontSize: '0.98rem',
             fontWeight: 800,
-            color: '#0b1f3a',
-            letterSpacing: '-0.02em',
+            color: '#0b58a8',
+            letterSpacing: '0.01em',
             whiteSpace: 'nowrap',
             lineHeight: 1.15
           }}>
-            Seven Stars Portal
+            SEVEN STARS LOGISTICS
           </span>
           <span
             className="desktop-only"
             style={{
               display: 'block',
-              fontSize: '0.67rem',
-              color: '#a67611',
+              fontSize: '0.64rem',
+              color: '#475569',
               fontWeight: 700,
               textTransform: 'uppercase',
-              letterSpacing: '0.07em',
+              letterSpacing: '0.08em',
               whiteSpace: 'nowrap'
             }}
           >
@@ -115,9 +114,9 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
           }}
         >
           <span className="live-indicator" />
-          <Clock size={13} style={{ color: '#0f294d' }} />
-          <span style={{ fontWeight: 700, color: '#0b1f3a' }}>{currentTime || '—'}</span>
-          <span style={{ fontSize: '0.68rem', color: '#a67611', fontFamily: 'var(--font-body)', fontWeight: 700 }}>IST</span>
+          <Clock size={13} style={{ color: '#0b58a8' }} />
+          <span style={{ fontWeight: 700, color: '#0b2239' }}>{currentTime || '—'}</span>
+          <span style={{ fontSize: '0.68rem', color: '#0b58a8', fontFamily: 'var(--font-body)', fontWeight: 700 }}>IST</span>
         </div>
 
         {/* User Badge */}
@@ -136,13 +135,13 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
               height: '30px',
               borderRadius: '50%',
               background: user.role === 'ADMIN'
-                ? 'linear-gradient(135deg, #0b1f3a 0%, #173a6b 100%)'
+                ? 'linear-gradient(135deg, #0b58a8 0%, #1b8ed1 100%)'
                 : 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-              border: user.role === 'ADMIN' ? '1.5px solid #d4a017' : '1.5px solid #a7f3d0',
+              border: user.role === 'ADMIN' ? '1.5px solid #bae6fd' : '1.5px solid #a7f3d0',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: user.role === 'ADMIN' ? '#f0c451' : '#ffffff',
+              color: '#ffffff',
               fontWeight: 700,
               fontSize: '0.8rem',
               flexShrink: 0
@@ -156,7 +155,7 @@ export default function Navbar({ onToggleMobileMenu, isMobileMenuOpen }) {
               </div>
               <div style={{ fontSize: '0.68rem', color: '#64748b' }}>
                 <span style={{
-                  color: user.role === 'ADMIN' ? '#0f294d' : '#047857',
+                  color: user.role === 'ADMIN' ? '#0b58a8' : '#047857',
                   fontWeight: 700
                 }}>
                   {user.role}

@@ -290,11 +290,11 @@ export default function StaffDashboard() {
         padding: '24px',
         boxShadow: '0 8px 24px -8px rgba(11, 31, 58, 0.12)'
       }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0b1f3a', marginBottom: '4px' }}>
+        <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0b2239', marginBottom: '4px' }}>
           {getGreeting()}, {user?.full_name || 'Staff'}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#475569', fontSize: '0.9rem', marginBottom: '14px' }}>
-          <Calendar size={16} style={{ color: '#0f294d' }} />
+          <Calendar size={16} style={{ color: '#0b58a8' }} />
           <span>{liveDate || 'Loading date...'}</span>
         </div>
 
@@ -308,7 +308,7 @@ export default function StaffDashboard() {
           justifyContent: 'space-between'
         }}>
           <span style={{ fontSize: '0.85rem', color: '#475569' }}>Current IST Time</span>
-          <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f294d', letterSpacing: '0.02em', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0b58a8', letterSpacing: '0.02em', fontFamily: 'var(--font-mono)' }}>
             {liveTime || '—'}
           </span>
         </div>
@@ -347,7 +347,7 @@ export default function StaffDashboard() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <CheckCircle2 size={24} style={{ color: confirmation.type?.startsWith('OVERTIME') ? '#c084fc' : '#34d399' }} />
             <div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0b1f3a' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0b2239' }}>
                 {confirmation.type === 'START' ? 'Attendance Started Successfully' :
                  confirmation.type === 'OVERTIME_START' ? 'Overtime Started Successfully' :
                  confirmation.type === 'OVERTIME_END' ? 'Overtime Completed Successfully' :
@@ -371,7 +371,7 @@ export default function StaffDashboard() {
                 <span>Start Time:</span>
                 <span style={{ color: '#047857' }}>{confirmation.time}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0f294d', fontSize: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0b58a8', fontSize: '0.85rem' }}>
                 <MapPin size={15} /> <span>Location Captured (±{confirmation.acc}m)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#047857', fontSize: '0.85rem' }}>
@@ -395,7 +395,7 @@ export default function StaffDashboard() {
                 <span>Overtime Start Time:</span>
                 <span style={{ color: '#6d28d9' }}>{confirmation.time}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0f294d', fontSize: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0b58a8', fontSize: '0.85rem' }}>
                 <MapPin size={15} /> <span>OT Location Captured (±{confirmation.acc}m)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6d28d9', fontSize: '0.85rem' }}>
@@ -442,7 +442,7 @@ export default function StaffDashboard() {
                 <span>{confirmation.duration}</span>
               </div>
               {confirmation.totalDayWork && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0f294d', fontWeight: 700, fontSize: '0.95rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0b58a8', fontWeight: 700, fontSize: '0.95rem' }}>
                   <span>Total Day Work:</span>
                   <span>{confirmation.totalDayWork}</span>
                 </div>
@@ -683,7 +683,7 @@ export default function StaffDashboard() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.85rem', color: '#475569' }}>Location:</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#0f294d', fontWeight: 500 }}>
+                  <span style={{ fontSize: '0.85rem', color: '#0b58a8', fontWeight: 500 }}>
                     Location captured (±{todayData.check_in_accuracy || 15}m)
                   </span>
                   <button
@@ -698,7 +698,7 @@ export default function StaffDashboard() {
                     style={{
                       background: 'rgba(15, 41, 77, 0.08)',
                       border: 'none',
-                      color: '#0f294d',
+                      color: '#0b58a8',
                       padding: '4px 8px',
                       borderRadius: '6px',
                       cursor: 'pointer',
@@ -810,7 +810,7 @@ export default function StaffDashboard() {
                 borderTop: '1px solid #e2e8f0'
               }}>
                 <span style={{ fontSize: '0.9rem', color: '#475569' }}>Total Worked:</span>
-                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f294d', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0b58a8', fontFamily: 'var(--font-mono)' }}>
                   {formatHm(todayData.total_work_minutes)}
                 </span>
               </div>
@@ -846,7 +846,7 @@ export default function StaffDashboard() {
                       minWidth: '100px',
                       background: 'rgba(15, 41, 77, 0.06)',
                       border: '1px solid rgba(15, 41, 77, 0.22)',
-                      color: '#0f294d',
+                      color: '#0b58a8',
                       padding: '8px',
                       borderRadius: '8px',
                       fontSize: '0.78rem',
@@ -1035,7 +1035,7 @@ export default function StaffDashboard() {
                         minWidth: '100px',
                         background: 'rgba(15, 41, 77, 0.06)',
                         border: '1px solid rgba(15, 41, 77, 0.22)',
-                        color: '#0f294d',
+                        color: '#0b58a8',
                         padding: '8px',
                         borderRadius: '8px',
                         fontSize: '0.78rem',
@@ -1184,7 +1184,7 @@ export default function StaffDashboard() {
                         minWidth: '100px',
                         background: 'rgba(15, 41, 77, 0.06)',
                         border: '1px solid rgba(15, 41, 77, 0.22)',
-                        color: '#0f294d',
+                        color: '#0b58a8',
                         padding: '8px',
                         borderRadius: '8px',
                         fontSize: '0.78rem',
@@ -1452,7 +1452,7 @@ export default function StaffDashboard() {
                       minWidth: '100px',
                       background: 'rgba(15, 41, 77, 0.06)',
                       border: '1px solid rgba(15, 41, 77, 0.22)',
-                      color: '#0f294d',
+                      color: '#0b58a8',
                       padding: '8px',
                       borderRadius: '8px',
                       fontSize: '0.78rem',

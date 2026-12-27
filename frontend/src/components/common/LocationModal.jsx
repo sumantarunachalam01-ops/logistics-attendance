@@ -164,7 +164,7 @@ export default function LocationModal({ isOpen, onClose, latitude, longitude, ac
               <MapPin size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b1f3a' }}>{title}</h3>
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#0b2239' }}>{title}</h3>
               {time && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>Recorded at {time}</p>}
             </div>
           </div>
