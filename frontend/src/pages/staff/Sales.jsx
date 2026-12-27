@@ -7,7 +7,6 @@ import {
   Briefcase,
   MapPin,
   Camera,
-  Image as ImageIcon,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -126,7 +125,7 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
     setLoading(true);
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('Live camera is not supported on this browser. Please use the Gallery/Upload button instead.');
+        throw new Error('Live camera is not supported on this browser. Please use a modern browser with camera access.');
       }
       let stream;
       try {
@@ -144,9 +143,9 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
       }
     } catch (err) {
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        setError('Camera permission was denied. Please allow camera access or upload a photo from your gallery.');
+        setError('Camera permission was denied. Please allow camera access in your browser settings to capture a live visit photo.');
       } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-        setError('No camera was detected on this device. You can upload a photo from your gallery instead.');
+        setError('No camera was detected on this device. Please use a device with a working camera.');
       } else {
         setError(err.message || 'Unable to access camera.');
       }
@@ -346,7 +345,6 @@ function SalesCameraModal({ isOpen, onClose, onCapture }) {
 
 export default function StaffSales() {
   const { user } = useAuth();
-  const galleryInputRef = useRef(null);
 
   const [liveTime, setLiveTime] = useState('');
   const [liveDate, setLiveDate] = useState('');
@@ -436,26 +434,6 @@ export default function StaffSales() {
       return null;
     } finally {
       setGpsLoading(false);
-    }
-  };
-
-  const handleGallerySelect = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setErrorMsg('');
-    if (!file.type.startsWith('image/')) {
-      setErrorMsg('Please select a valid image file (JPG, PNG, or WebP).');
-      e.target.value = '';
-      return;
-    }
-    try {
-      const dataUrl = await compressImageToDataUrl(file);
-      setPhotoDataUrl(dataUrl);
-      setPhotoName(file.name);
-    } catch (err) {
-      setErrorMsg(err.message || 'Could not load selected image.');
-    } finally {
-      e.target.value = '';
     }
   };
 
@@ -747,19 +725,11 @@ export default function StaffSales() {
           </div>
         </div>
 
-        {/* Photo Upload Section */}
+        {/* Live Camera Photo Capture Section */}
         <div>
           <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '8px', fontWeight: 600 }}>
-            Visit Photograph (Camera or Gallery)
+            Visit Photograph (Live Camera Only)
           </label>
-
-          <input
-            ref={galleryInputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleGallerySelect}
-            style={{ display: 'none' }}
-          />
 
           {photoDataUrl ? (
             <div style={{
@@ -823,48 +793,27 @@ export default function StaffSales() {
               </div>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              <button
-                type="button"
-                onClick={() => setCameraOpen(true)}
-                style={{
-                  padding: '12px',
-                  borderRadius: '4px',
-                  background: 'rgba(15, 41, 77, 0.06)',
-                  border: '1px dashed rgba(15, 41, 77, 0.35)',
-                  color: '#0056b3',
-                  fontWeight: 600,
-                  fontSize: '0.86rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '7px'
-                }}
-              >
-                <Camera size={17} /> Take Photo
-              </button>
-              <button
-                type="button"
-                onClick={() => galleryInputRef.current?.click()}
-                style={{
-                  padding: '12px',
-                  borderRadius: '4px',
-                  background: '#f1f5f9',
-                  border: '1px dashed #cbd5e1',
-                  color: '#2d3748',
-                  fontWeight: 600,
-                  fontSize: '0.86rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '7px'
-                }}
-              >
-                <ImageIcon size={17} /> From Gallery
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setCameraOpen(true)}
+              style={{
+                width: '100%',
+                padding: '13px',
+                borderRadius: '4px',
+                background: '#f4f8fe',
+                border: '1px dashed #0056b3',
+                color: '#0056b3',
+                fontWeight: 600,
+                fontSize: '0.88rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px'
+              }}
+            >
+              <Camera size={18} /> Take Live Photo
+            </button>
           )}
         </div>
 
