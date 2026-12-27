@@ -168,7 +168,6 @@ export default function CameraModal({ isOpen, onClose, onCapture, title = "Captu
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: '#00204a' }}>{title}</h3>
-              <p style={{ margin: 0, fontSize: '0.8rem', color: '#4a5568' }}>Live camera capture only</p>
             </div>
           </div>
           <button

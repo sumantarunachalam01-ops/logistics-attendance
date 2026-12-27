@@ -738,33 +738,33 @@ export default function StaffSales() {
             <div style={{ height: '1px', background: '#e2e8f0' }} />
 
             <p style={{ margin: 0, fontSize: '0.82rem', color: '#4a5568' }}>
-              To complete this visit, take a <strong style={{ color: '#00204a' }}>live check-out photograph</strong> and tap Check Out.
+              Take a check-out photo and tap Check Out.
             </p>
           </div>
         ) : (
           <div>
             <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 700, color: '#00204a' }}>
-              New Sales Visit Check-In
+              New Sales Visit
             </h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#4a5568' }}>
-              Capture your current GPS location and optionally attach a live visit photo.
+              Add a photo and tap Check In.
             </p>
           </div>
         )}
 
-        {/* Optional Visit Note & Remarks */}
+        {/* Visit Note & Remarks */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {!activeCheckin && (
             <div>
               <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
-                Client / Location Name (Optional)
+                Client / Location Name
               </label>
               <input
                 type="text"
                 maxLength={255}
                 value={locationNote}
                 onChange={(e) => setLocationNote(e.target.value)}
-                placeholder="e.g. ABC Exports, Guindy Industrial Estate"
+                placeholder="Enter client or location"
                 className="form-input"
                 style={{ padding: '10px 12px', fontSize: '0.88rem' }}
               />
@@ -773,24 +773,24 @@ export default function StaffSales() {
 
           <div>
             <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>
-              {activeCheckin ? 'Check-Out Remarks / Outcome (Optional)' : 'Remarks (Optional)'}
+              {activeCheckin ? 'Check-Out Remarks' : 'Remarks'}
             </label>
             <input
               type="text"
               maxLength={500}
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              placeholder={activeCheckin ? 'e.g. Meeting completed, proposal sent' : 'e.g. Initial quote discussion, follow-up Friday'}
+              placeholder={activeCheckin ? 'Enter meeting outcome' : 'Enter remarks'}
               className="form-input"
               style={{ padding: '10px 12px', fontSize: '0.88rem' }}
             />
           </div>
         </div>
 
-        {/* Live Camera Photo Capture Section */}
+        {/* Camera Photo Section */}
         <div>
-          <label style={{ display: 'block', fontSize: '0.78rem', color: activeCheckin ? '#00204a' : '#4a5568', marginBottom: '8px', fontWeight: 700 }}>
-            {activeCheckin ? 'Check-Out Photograph (Required • Live Camera Only) *' : 'Visit Photograph (Live Camera Only)'}
+          <label style={{ display: 'block', fontSize: '0.78rem', color: '#4a5568', marginBottom: '8px', fontWeight: 600 }}>
+            {activeCheckin ? 'Check-Out Photo' : 'Visit Photo'}
           </label>
 
           {photoDataUrl ? (
@@ -874,7 +874,7 @@ export default function StaffSales() {
                 gap: '8px'
               }}
             >
-              <Camera size={18} /> {activeCheckin ? 'Take Live Check-Out Photo' : 'Take Live Photo'}
+              <Camera size={18} /> {activeCheckin ? 'Take Check-Out Photo' : 'Take Photo'}
             </button>
           )}
         </div>

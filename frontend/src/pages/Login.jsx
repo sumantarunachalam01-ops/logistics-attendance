@@ -125,7 +125,7 @@ export default function Login() {
                 <Mail size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#718096', pointerEvents: 'none' }} />
                 <input
                   type="text"
-                  placeholder="e.g. arun@logistics.com or EMP-1001"
+                  placeholder="Email or Employee Code"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   disabled={submitting}

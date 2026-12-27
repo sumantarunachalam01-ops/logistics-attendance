@@ -617,7 +617,7 @@ export default function AdminEmployees() {
                     required
                     value={formData.full_name}
                     onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                    placeholder="e.g. Ramesh Kumar"
+                    placeholder="Full name"
                     style={{ width: '100%', padding: '9px 12px', borderRadius: '3px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#00204a', fontSize: '0.88rem' }}
                   />
                 </div>
@@ -628,7 +628,7 @@ export default function AdminEmployees() {
                     required
                     value={formData.employee_code}
                     onChange={(e) => setFormData({ ...formData, employee_code: e.target.value })}
-                    placeholder="e.g. EMP-1006"
+                    placeholder="EMP-1006"
                     style={{ width: '100%', padding: '9px 12px', borderRadius: '3px', background: '#f8fafc', border: '1px solid #cbd5e1', color: '#00204a', fontSize: '0.88rem' }}
                   />
                 </div>
