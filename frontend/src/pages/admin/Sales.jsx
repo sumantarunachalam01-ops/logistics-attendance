@@ -11,124 +11,11 @@ import {
   Camera,
   Calendar,
   Clock,
-  Search,
   RefreshCw,
   Eye,
   X,
-  ExternalLink,
-  RotateCcw,
-  Map as MapIcon,
-  ShieldCheck
+  ExternalLink
 } from 'lucide-react';
-
-function SalesVisitsMap({ checkins, onSelectVisit }) {
-  const containerRef = useRef(null);
-  const mapRef = useRef(null);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    if (mapRef.current) {
-      mapRef.current.remove();
-      mapRef.current = null;
-    }
-
-    const validVisits = (checkins || []).filter(
-      (c) => c.latitude !== null && c.longitude !== null && !Number.isNaN(Number(c.latitude)) && !Number.isNaN(Number(c.longitude))
-    );
-
-    const defaultCenter = validVisits.length > 0
-      ? [Number(validVisits[0].latitude), Number(validVisits[0].longitude)]
-      : [20.5937, 78.9629];
-
-    const map = L.map(containerRef.current, {
-      center: defaultCenter,
-      zoom: validVisits.length === 1 ? 15 : 5,
-      zoomControl: true
-    });
-
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 19
-    }).addTo(map);
-
-    const bounds = [];
-    validVisits.forEach((visit, idx) => {
-      const lat = Number(visit.latitude);
-      const lng = Number(visit.longitude);
-      bounds.push([lat, lng]);
-
-      const markerIcon = L.divIcon({
-        className: 'sales-map-pin',
-        html: `
-          <div style="
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: #2563eb;
-            border: 3px solid #ffffff;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.45);
-          ">${idx + 1}</div>
-        `,
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
-      });
-
-      const safeName = String(visit.full_name || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const safeNote = String(visit.location_note || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-      const marker = L.marker([lat, lng], { icon: markerIcon }).addTo(map);
-      marker.bindPopup(`
-        <div style="font-family: sans-serif; font-size: 12.5px; line-height: 1.45; min-width: 170px;">
-          <strong style="color: #0b1526;">${safeName}</strong><br/>
-          ${safeNote ? `<span style="color: #2d3748;">${safeNote}</span><br/>` : ''}
-          <span style="color: #64748b;">${visit.date_formatted} • ${visit.check_in_formatted}</span><br/>
-          <span style="font-family: monospace; font-size: 11px; color: #2563eb;">${lat.toFixed(5)}, ${lng.toFixed(5)}</span>
-        </div>
-      `);
-      marker.on('click', () => {
-        if (onSelectVisit) onSelectVisit(visit);
-      });
-    });
-
-    if (bounds.length > 1) {
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 15 });
-    } else if (bounds.length === 1) {
-      map.setView(bounds[0], 15);
-    }
-
-    mapRef.current = map;
-    setTimeout(() => map.invalidateSize(), 200);
-
-    return () => {
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
-    };
-  }, [checkins]);
-
-  return (
-    <div
-      ref={containerRef}
-      style={{
-        width: '100%',
-        height: '360px',
-        borderRadius: '4px',
-        overflow: 'hidden',
-        background: '#f8fafc',
-        border: '1px solid #e2e8f0'
-      }}
-    />
-  );
-}
 
 function MiniVisitMap({ latitude, longitude, accuracy, outLatitude, outLongitude, outAccuracy }) {
   const ref = useRef(null);
@@ -146,9 +33,8 @@ function MiniVisitMap({ latitude, longitude, accuracy, outLatitude, outLongitude
     }
 
     const map = L.map(ref.current, { center: [lat, lng], zoom: 16, zoomControl: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19
     }).addTo(map);
 
@@ -221,17 +107,12 @@ export default function AdminSales() {
   });
 
   const [selectedEmployeeId, setSelectedEmployeeId] = useState('');
-  const [filterDate, setFilterDate] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [search, setSearch] = useState('');
 
   const [loadingEmployees, setLoadingEmployees] = useState(true);
   const [loadingCheckins, setLoadingCheckins] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const [showMap, setShowMap] = useState(true);
   const [selectedVisit, setSelectedVisit] = useState(null);
   const [mapModal, setMapModal] = useState({ open: false, lat: null, lng: null, acc: null, title: '', time: '' });
   const [photoModal, setPhotoModal] = useState({ open: false, filename: null, title: '', time: '', employeeName: '' });
@@ -251,28 +132,13 @@ export default function AdminSales() {
     }
   };
 
-  const fetchCheckins = async (overrides = {}) => {
+  const fetchCheckins = async (empIdOverride) => {
     try {
       setLoadingCheckins(true);
       setErrorMsg('');
-      const empId = overrides.employeeId !== undefined ? overrides.employeeId : selectedEmployeeId;
-      const dateVal = overrides.date !== undefined ? overrides.date : filterDate;
-      const sDate = overrides.startDate !== undefined ? overrides.startDate : startDate;
-      const eDate = overrides.endDate !== undefined ? overrides.endDate : endDate;
-      const qSearch = overrides.search !== undefined ? overrides.search : search;
-
-      const params = new URLSearchParams();
-      if (empId) params.set('employee_id', empId);
-      if (dateVal) {
-        params.set('date', dateVal);
-      } else {
-        if (sDate) params.set('start_date', sDate);
-        if (eDate) params.set('end_date', eDate);
-      }
-      if (qSearch.trim()) params.set('search', qSearch.trim());
-
-      const qs = params.toString();
-      const res = await apiRequest(`/sales/checkins${qs ? `?${qs}` : ''}`);
+      const empId = empIdOverride !== undefined ? empIdOverride : selectedEmployeeId;
+      const qs = empId ? `?employee_id=${encodeURIComponent(empId)}` : '';
+      const res = await apiRequest(`/sales/checkins${qs}`);
       if (res.success && res.data) {
         setCheckins(res.data.checkins || []);
         if (res.data.summary) setSummary(res.data.summary);
@@ -292,46 +158,12 @@ export default function AdminSales() {
 
   useEffect(() => {
     fetchCheckins();
-  }, [selectedEmployeeId, filterDate, startDate, endDate]);
+  }, [selectedEmployeeId]);
 
   const handleRefresh = () => {
     setRefreshing(true);
     fetchSalesEmployees();
     fetchCheckins();
-  };
-
-  const handleClearFilters = () => {
-    setSelectedEmployeeId('');
-    setFilterDate('');
-    setStartDate('');
-    setEndDate('');
-    setSearch('');
-    fetchCheckins({ employeeId: '', date: '', startDate: '', endDate: '', search: '' });
-  };
-
-  const applyQuickPreset = (preset) => {
-    const today = new Date();
-    const fmt = (d) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-    if (preset === 'today') {
-      const t = fmt(today);
-      setFilterDate(t);
-      setStartDate('');
-      setEndDate('');
-    } else if (preset === '7d') {
-      const past = new Date(today.getTime() - 6 * 86400000);
-      setFilterDate('');
-      setStartDate(fmt(past));
-      setEndDate(fmt(today));
-    } else if (preset === '30d') {
-      const past = new Date(today.getTime() - 29 * 86400000);
-      setFilterDate('');
-      setStartDate(fmt(past));
-      setEndDate(fmt(today));
-    } else {
-      setFilterDate('');
-      setStartDate('');
-      setEndDate('');
-    }
   };
 
   const selectedEmployeeObj = salesEmployees.find((e) => String(e.id) === String(selectedEmployeeId));
@@ -518,183 +350,6 @@ export default function AdminSales() {
           </div>
         )}
       </div>
-
-      {/* Filters Bar */}
-      <div style={{
-        background: '#ffffff',
-        border: '1px solid #e2e8f0',
-        borderRadius: '4px',
-        padding: '16px 20px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '12px'
-      }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-end' }}>
-          <div style={{ minWidth: '200px', flex: '1 1 200px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>Sales Employee</label>
-            <select
-              value={selectedEmployeeId}
-              onChange={(e) => setSelectedEmployeeId(e.target.value)}
-              className="form-input"
-              style={{ padding: '8px 10px', fontSize: '0.85rem' }}
-            >
-              <option value="">All Sales Employees</option>
-              {salesEmployees.map((emp) => (
-                <option key={emp.id} value={emp.id}>
-                  {emp.full_name} ({emp.employee_code})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div style={{ minWidth: '150px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>Exact Date</label>
-            <input
-              type="date"
-              value={filterDate}
-              onChange={(e) => { setFilterDate(e.target.value); if (e.target.value) { setStartDate(''); setEndDate(''); } }}
-              className="form-input"
-              style={{ padding: '8px 10px', fontSize: '0.85rem' }}
-            />
-          </div>
-
-          <div style={{ minWidth: '145px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>From Date</label>
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => { setStartDate(e.target.value); setFilterDate(''); }}
-              className="form-input"
-              style={{ padding: '8px 10px', fontSize: '0.85rem' }}
-            />
-          </div>
-
-          <div style={{ minWidth: '145px' }}>
-            <label style={{ display: 'block', fontSize: '0.74rem', color: '#4a5568', marginBottom: '5px', fontWeight: 600 }}>To Date</label>
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => { setEndDate(e.target.value); setFilterDate(''); }}
-              className="form-input"
-              style={{ padding: '8px 10px', fontSize: '0.85rem' }}
-            />
-          </div>
-
-          <form
-            onSubmit={(e) => { e.preventDefault(); fetchCheckins(); }}
-            style={{ display: 'flex', gap: '6px', flex: '1.2 1 220px' }}
-          >
-            <div style={{ position: 'relative', flex: 1 }}>
-              <Search size={15} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search note, name, ID..."
-                className="form-input"
-                style={{ padding: '8px 10px 8px 32px', fontSize: '0.85rem' }}
-              />
-            </div>
-            <button type="submit" className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: '0.83rem' }}>
-              Filter
-            </button>
-          </form>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {[
-              { id: 'all', label: 'All Time' },
-              { id: 'today', label: 'Today' },
-              { id: '7d', label: 'Last 7 Days' },
-              { id: '30d', label: 'Last 30 Days' }
-            ].map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => applyQuickPreset(p.id)}
-                style={{
-                  background: '#f1f5f9',
-                  border: '1px solid #cbd5e1',
-                  color: '#2d3748',
-                  padding: '5px 11px',
-                  borderRadius: '9999px',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  cursor: 'pointer'
-                }}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button
-              type="button"
-              onClick={() => setShowMap((v) => !v)}
-              style={{
-                background: showMap ? 'rgba(56, 189, 248, 0.15)' : '#f1f5f9',
-                border: `1px solid ${showMap ? 'rgba(11, 88, 168, 0.35)' : '#cbd5e1'}`,
-                color: showMap ? '#38bdf8' : '#cbd5e1',
-                padding: '5px 12px',
-                borderRadius: '3px',
-                fontSize: '0.76rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px'
-              }}
-            >
-              <MapIcon size={13} /> {showMap ? 'Hide Map' : 'Show Map'}
-            </button>
-            <button
-              type="button"
-              onClick={handleClearFilters}
-              style={{
-                background: 'transparent',
-                border: '1px solid #cbd5e1',
-                color: '#4a5568',
-                padding: '5px 11px',
-                borderRadius: '3px',
-                fontSize: '0.76rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px'
-              }}
-            >
-              <RotateCcw size={12} /> Reset
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Live Map Overview of Filtered Visits */}
-      {showMap && (
-        <div style={{
-          background: '#ffffff',
-          border: '1px solid #e2e8f0',
-          borderRadius: '4px',
-          padding: '18px 20px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '10px'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-            <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#00204a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MapPin size={17} style={{ color: '#0056b3' }} />
-              {selectedEmployeeObj ? `${selectedEmployeeObj.full_name} — Visit Map` : 'All Sales Visit Locations'}
-            </h2>
-            <span style={{ fontSize: '0.78rem', color: '#4a5568' }}>
-              Showing {checkins.length} {checkins.length === 1 ? 'pin' : 'pins'}
-            </span>
-          </div>
-          <SalesVisitsMap checkins={checkins} onSelectVisit={(visit) => setSelectedVisit(visit)} />
-        </div>
-      )}
 
       {/* Check-In History Table */}
       <div className="table-container">
