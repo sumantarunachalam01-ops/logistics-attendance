@@ -22,10 +22,12 @@ import {
 export default function AdminAttendance() {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlEmpId = searchParams.get('employee_id');
+  const urlMonth = searchParams.get('month');
 
   const [employees, setEmployees] = useState([]);
   const [selectedEmpId, setSelectedEmpId] = useState(urlEmpId ? parseInt(urlEmpId) : null);
   const [selectedMonth, setSelectedMonth] = useState(() => {
+    if (urlMonth && /^\d{4}-\d{2}$/.test(urlMonth)) return urlMonth;
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   });
@@ -71,7 +73,7 @@ export default function AdminAttendance() {
       try {
         const res = await apiRequest('/employees');
         if (res.success && res.data) {
-          const staffEmps = res.data.employees.filter(e => e.role === 'STAFF' || e.user_active);
+          const staffEmps = (res.data.employees || []).filter(e => e.role === 'STAFF' || e.user_active || e.is_resigned || e.status === 'INACTIVE');
           setEmployees(staffEmps);
         }
       } catch (err) {
@@ -81,15 +83,18 @@ export default function AdminAttendance() {
     loadEmployees();
   }, []);
 
-  // Update selectedEmpId when URL param changes
+  // Update selectedEmpId / month when URL param changes
   useEffect(() => {
+    if (urlMonth && /^\d{4}-\d{2}$/.test(urlMonth)) {
+      setSelectedMonth(urlMonth);
+    }
     if (urlEmpId) {
       setSelectedEmpId(parseInt(urlEmpId));
     } else {
       setSelectedEmpId(null);
       setAttendanceData(null);
     }
-  }, [urlEmpId]);
+  }, [urlEmpId, urlMonth]);
 
   // Fetch Monthly Attendance for selected employee
   const fetchMonthlyAttendance = async (empId, month) => {
@@ -215,7 +220,13 @@ export default function AdminAttendance() {
     }
   };
 
-  const selectedEmpName = attendanceData?.summary?.employee?.full_name || employees.find(e => e.id === selectedEmpId)?.full_name || 'Employee';
+  const activeEmployees = employees.filter(e => !(e.is_resigned || e.status === 'INACTIVE'));
+  const pastEmployees = employees.filter(e => (e.is_resigned || e.status === 'INACTIVE'));
+  const selectedActiveId = activeEmployees.some(e => e.id === selectedEmpId) ? String(selectedEmpId) : '';
+  const selectedPastId = pastEmployees.some(e => e.id === selectedEmpId) ? String(selectedEmpId) : '';
+  const selectedEmpRecord = attendanceData?.summary?.employee || employees.find(e => e.id === selectedEmpId);
+  const selectedEmpName = selectedEmpRecord?.full_name || 'Employee';
+  const isSelectedEmpPast = !!(selectedEmpRecord?.is_resigned || selectedEmpRecord?.status === 'INACTIVE');
 
   return (
     <div className="admin-page-container">
@@ -242,26 +253,26 @@ export default function AdminAttendance() {
         </div>
 
         {/* Selectors */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          {/* Employee Selector */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          {/* Active Employee Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: '#4a5568', fontWeight: 600 }}>Employee:</label>
+            <label style={{ fontSize: '0.84rem', color: '#4a5568', fontWeight: 600 }}>Employee:</label>
             <select
-              value={selectedEmpId || ''}
+              value={selectedActiveId}
               onChange={handleEmployeeChange}
               style={{
                 background: '#f8fafc',
-                border: '1px solid #cbd5e1',
+                border: `1px solid ${selectedActiveId ? '#0056b3' : '#cbd5e1'}`,
                 color: '#00204a',
-                padding: '9px 14px',
+                padding: '9px 12px',
                 borderRadius: '3px',
-                fontSize: '0.9rem',
+                fontSize: '0.88rem',
                 fontWeight: 600,
                 cursor: 'pointer'
               }}
             >
               <option value="">Select Employee</option>
-              {employees.map(emp => (
+              {activeEmployees.map(emp => (
                 <option key={emp.id} value={emp.id}>
                   {emp.full_name} ({emp.employee_code})
                 </option>
@@ -269,9 +280,37 @@ export default function AdminAttendance() {
             </select>
           </div>
 
+          {/* Separate Past Employees Selector */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <label style={{ fontSize: '0.84rem', color: '#92400e', fontWeight: 700 }}>Past Employees:</label>
+            <select
+              value={selectedPastId}
+              onChange={handleEmployeeChange}
+              style={{
+                background: selectedPastId ? '#fffbeb' : '#f8fafc',
+                border: `1px solid ${selectedPastId ? '#d97706' : '#fcd34d'}`,
+                color: selectedPastId ? '#92400e' : '#4a5568',
+                padding: '9px 12px',
+                borderRadius: '3px',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <option value="">
+                {pastEmployees.length > 0 ? `Select Past Employee (${pastEmployees.length})` : 'No Past Employees'}
+              </option>
+              {pastEmployees.map(emp => (
+                <option key={emp.id} value={emp.id}>
+                  {emp.full_name} ({emp.employee_code}){emp.resigned_date ? ` — Left ${emp.resigned_date}` : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
           {/* Month Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: '#4a5568', fontWeight: 600 }}>Month:</label>
+            <label style={{ fontSize: '0.84rem', color: '#4a5568', fontWeight: 600 }}>Month:</label>
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
@@ -279,9 +318,9 @@ export default function AdminAttendance() {
                 background: '#f8fafc',
                 border: '1px solid #cbd5e1',
                 color: '#00204a',
-                padding: '9px 14px',
+                padding: '9px 12px',
                 borderRadius: '3px',
-                fontSize: '0.9rem',
+                fontSize: '0.88rem',
                 fontWeight: 600,
                 cursor: 'pointer'
               }}
@@ -326,8 +365,8 @@ export default function AdminAttendance() {
           <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#00204a' }}>
             Select an employee to view attendance
           </h2>
-          <p style={{ margin: 0, fontSize: '0.88rem', color: '#4a5568', maxWidth: '420px' }}>
-            Choose an employee from the dropdown above to inspect their monthly attendance summary, GPS locations, and selfies for{' '}
+          <p style={{ margin: 0, fontSize: '0.88rem', color: '#4a5568', maxWidth: '460px' }}>
+            Choose an active employee or a past employee from the dropdowns above to inspect their monthly attendance summary, GPS locations, and selfies for{' '}
             <strong style={{ color: '#00204a' }}>
               {monthOptions.find(o => o.value === selectedMonth)?.label || selectedMonth}
             </strong>.
@@ -336,10 +375,28 @@ export default function AdminAttendance() {
       ) : (
         <>
           {/* Header Banner */}
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#00204a' }}>
           {selectedEmpName} — {attendanceData?.summary?.month_formatted || monthOptions.find(o => o.value === selectedMonth)?.label || 'Current Month'}
         </h2>
+        {isSelectedEmpPast && (
+          <span style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+            fontSize: '0.72rem',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.04em',
+            padding: '4px 10px',
+            borderRadius: '9999px',
+            background: '#fef3c7',
+            color: '#b45309',
+            border: '1px solid #fde68a'
+          }}>
+            Past Employee{selectedEmpRecord?.resigned_date ? ` • Left ${selectedEmpRecord.resigned_date}` : ''}
+          </span>
+        )}
         {attendanceData?.summary?.employee?.department && (
           <span style={{ fontSize: '0.9rem', color: '#0056b3', fontWeight: 600 }}>
             {attendanceData.summary.employee.department} • {attendanceData.summary.employee.designation}

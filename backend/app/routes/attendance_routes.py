@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from flask import Blueprint, request, g, send_from_directory, current_app, Response
 from werkzeug.utils import secure_filename
 from app.config import Config
-from app.db import query_one, query_all, execute, get_db_cursor, ensure_selfie_table
+from app.db import query_one, query_all, execute, get_db_cursor, ensure_selfie_table, ensure_resignation_schema
 from app.utils.response import success_response, error_response
 from app.middleware.auth import jwt_required, role_required
 from app.middleware.audit import log_audit
@@ -757,12 +757,24 @@ def get_employee_monthly_attendance(emp_id):
     if g.user.get('role') != 'ADMIN' and g.user.get('employee_id') != emp_id:
         return error_response("Unauthorized to view this employee's attendance records.", 403)
 
+    ensure_resignation_schema()
     emp = query_one(
-        "SELECT id, employee_code, full_name, email, phone, department, designation, status FROM employees WHERE id = %s",
+        """
+        SELECT
+            e.id, e.employee_code, e.full_name, e.email, e.phone,
+            e.department, e.designation, e.status,
+            CASE WHEN e.status = 'INACTIVE' OR re.id IS NOT NULL THEN 1 ELSE 0 END AS is_resigned,
+            DATE_FORMAT(re.resigned_date, '%%Y-%%m-%%d') AS resigned_date,
+            re.reason AS resignation_reason
+        FROM employees e
+        LEFT JOIN resigned_employees re ON e.id = re.employee_id
+        WHERE e.id = %s
+        """,
         (emp_id,)
     )
     if not emp:
         return error_response("Employee not found.", 404)
+    emp['is_resigned'] = bool(emp.get('is_resigned'))
 
     month_str = request.args.get('month') or get_kolkata_now().strftime('%Y-%m')
     try:

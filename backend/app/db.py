@@ -193,6 +193,7 @@ def execute(sql, params=None):
 _overtime_schema_initialized = False
 _selfie_schema_initialized = False
 _sales_schema_initialized = False
+_resignation_schema_initialized = False
 
 
 def ensure_selfie_table():
@@ -373,3 +374,32 @@ def ensure_sales_schema():
         _sales_schema_initialized = True
     except Exception as e:
         logger.warning(f"Sales schema check warning: {e}")
+
+
+def ensure_resignation_schema():
+    """
+    Safely and non-destructively ensures the resigned_employees metadata table exists.
+    Tracks past/resigned employees without deleting or altering any existing employee,
+    attendance, overtime, or sales records.
+    Cached so it only runs once per worker lifecycle.
+    """
+    global _resignation_schema_initialized
+    if _resignation_schema_initialized:
+        return
+
+    try:
+        execute("""
+            CREATE TABLE IF NOT EXISTS resigned_employees (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                employee_id INT NOT NULL UNIQUE,
+                resigned_date DATE NOT NULL,
+                reason VARCHAR(255) NULL,
+                marked_by INT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                CONSTRAINT fk_resigned_employees_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
+                INDEX idx_resigned_employees_emp (employee_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        """)
+        _resignation_schema_initialized = True
+    except Exception as e:
+        logger.warning(f"Resignation schema check warning: {e}")

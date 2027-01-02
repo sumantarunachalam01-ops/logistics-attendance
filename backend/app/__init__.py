@@ -12,9 +12,10 @@ def create_app():
 
     # Ensure database schema is migrated safely and non-destructively
     try:
-        from app.db import ensure_overtime_schema, ensure_sales_schema
+        from app.db import ensure_overtime_schema, ensure_sales_schema, ensure_resignation_schema
         ensure_overtime_schema()
         ensure_sales_schema()
+        ensure_resignation_schema()
     except Exception as e:
         app.logger.warning(f"Auto-schema check deferred: {e}")
 

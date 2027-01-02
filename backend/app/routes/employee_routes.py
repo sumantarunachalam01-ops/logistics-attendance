@@ -1,5 +1,8 @@
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from flask import Blueprint, request, g
-from app.db import get_db_cursor, query_one, query_all, execute, ensure_sales_schema
+from app.config import Config
+from app.db import get_db_cursor, query_one, query_all, execute, ensure_sales_schema, ensure_resignation_schema
 from app.services.auth_service import hash_password
 from app.utils.response import success_response, error_response
 from app.middleware.auth import role_required
@@ -12,6 +15,7 @@ employee_bp = Blueprint('employees', __name__, url_prefix='/api/employees')
 def list_employees():
     """List all employees with search and status filters."""
     ensure_sales_schema()
+    ensure_resignation_schema()
     search = request.args.get('search', '').strip()
     status = request.args.get('status', '').strip()
 
@@ -27,11 +31,15 @@ def list_employees():
             TIME_FORMAT(a.ot_check_in_time, '%%h:%%i %%p') AS today_ot_check_in,
             TIME_FORMAT(a.ot_check_out_time, '%%h:%%i %%p') AS today_ot_check_out,
             a.ot_status AS today_ot_status,
-            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person
+            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person,
+            CASE WHEN e.status = 'INACTIVE' OR re.id IS NOT NULL THEN 1 ELSE 0 END AS is_resigned,
+            DATE_FORMAT(re.resigned_date, '%%Y-%%m-%%d') AS resigned_date,
+            re.reason AS resignation_reason
         FROM employees e
         JOIN users u ON e.user_id = u.id
         LEFT JOIN attendance a ON e.id = a.employee_id AND a.attendance_date = CURDATE()
         LEFT JOIN sales_persons sp ON e.id = sp.employee_id
+        LEFT JOIN resigned_employees re ON e.id = re.employee_id
         WHERE 1=1
     """
     params = []
@@ -50,6 +58,7 @@ def list_employees():
     employees = query_all(sql, params) or []
     for emp in employees:
         emp['is_sales_person'] = bool(emp.get('is_sales_person'))
+        emp['is_resigned'] = bool(emp.get('is_resigned'))
     return success_response(data={'employees': employees, 'total': len(employees)}, message="Employees list retrieved.")
 
 
@@ -129,22 +138,28 @@ def create_employee():
 def get_employee(emp_id):
     """Retrieve single employee profile details."""
     ensure_sales_schema()
+    ensure_resignation_schema()
     sql = """
         SELECT
             e.id, e.employee_code, e.full_name, e.phone, e.email,
             e.department, e.designation, e.joining_date, e.employment_type,
             e.status, e.user_id,
             u.role, u.is_active AS user_active,
-            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person
+            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person,
+            CASE WHEN e.status = 'INACTIVE' OR re.id IS NOT NULL THEN 1 ELSE 0 END AS is_resigned,
+            DATE_FORMAT(re.resigned_date, '%%Y-%%m-%%d') AS resigned_date,
+            re.reason AS resignation_reason
         FROM employees e
         JOIN users u ON e.user_id = u.id
         LEFT JOIN sales_persons sp ON e.id = sp.employee_id
+        LEFT JOIN resigned_employees re ON e.id = re.employee_id
         WHERE e.id = %s
     """
     employee = query_one(sql, (emp_id,))
     if not employee:
         return error_response("Employee not found.", 404)
     employee['is_sales_person'] = bool(employee.get('is_sales_person'))
+    employee['is_resigned'] = bool(employee.get('is_resigned'))
 
     return success_response(data={'employee': employee}, message="Employee details retrieved.")
 
@@ -174,8 +189,6 @@ def update_employee(emp_id):
         if email:
             cursor.execute("UPDATE users SET email = %s WHERE id = %s", (email, emp['user_id']))
 
-        cursor.execute("UPDATE users SET is_active = 1 WHERE id = %s", (emp['user_id'],))
-
         cursor.execute(
             """
             UPDATE employees
@@ -185,7 +198,6 @@ def update_employee(emp_id):
                 department = COALESCE(NULLIF(%s, ''), department),
                 designation = COALESCE(NULLIF(%s, ''), designation),
                 employment_type = %s,
-                status = 'ACTIVE',
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = %s
             """,
@@ -260,6 +272,130 @@ def toggle_sales_person_role(emp_id):
             'is_sales_person': target_sales
         },
         message=message
+    )
+
+
+@employee_bp.route('/<int:emp_id>/resign', methods=['PUT'])
+@role_required(['ADMIN'])
+def resign_employee(emp_id):
+    """
+    Mark an employee as resigned / past employee WITHOUT deleting any records.
+    Preserves employee profile, attendance logs, overtime history, and sales visits.
+    Disables login access while keeping all historical records intact.
+    """
+    ensure_resignation_schema()
+    emp = query_one(
+        """
+        SELECT e.id, e.user_id, e.full_name, e.employee_code, u.role
+        FROM employees e
+        JOIN users u ON e.user_id = u.id
+        WHERE e.id = %s
+        """,
+        (emp_id,)
+    )
+    if not emp:
+        return error_response("Employee not found.", 404)
+
+    if emp['id'] == g.user.get('employee_id') or emp['user_id'] == g.user.get('id'):
+        return error_response("You cannot mark your own active administrator account as resigned.", 400)
+
+    data = request.get_json(silent=True) or {}
+    resigned_date = (data.get('resigned_date') or '').strip()
+    if not resigned_date:
+        resigned_date = datetime.now(ZoneInfo(Config.TIMEZONE)).strftime('%Y-%m-%d')
+    else:
+        try:
+            datetime.strptime(resigned_date, '%Y-%m-%d')
+        except ValueError:
+            return error_response("Invalid resigned_date format. Expected YYYY-MM-DD.", 400)
+
+    reason = (data.get('reason') or '').strip()[:255] or None
+
+    with get_db_cursor(commit=True) as cursor:
+        cursor.execute(
+            """
+            INSERT INTO resigned_employees (employee_id, resigned_date, reason, marked_by)
+            VALUES (%s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+                resigned_date = VALUES(resigned_date),
+                reason = VALUES(reason),
+                marked_by = VALUES(marked_by)
+            """,
+            (emp_id, resigned_date, reason, g.user.get('id'))
+        )
+        cursor.execute(
+            "UPDATE employees SET status = 'INACTIVE', updated_at = CURRENT_TIMESTAMP WHERE id = %s",
+            (emp_id,)
+        )
+        cursor.execute(
+            "UPDATE users SET is_active = 0 WHERE id = %s",
+            (emp['user_id'],)
+        )
+
+    log_audit(
+        user_id=g.user['id'],
+        action='EMPLOYEE_RESIGNED',
+        entity_type='EMPLOYEE',
+        entity_id=emp_id,
+        description=f"Marked {emp['full_name']} ({emp['employee_code']}) as resigned on {resigned_date}. All records preserved."
+    )
+
+    return success_response(
+        data={
+            'employee_id': emp_id,
+            'employee_code': emp['employee_code'],
+            'full_name': emp['full_name'],
+            'status': 'INACTIVE',
+            'is_resigned': True,
+            'resigned_date': resigned_date,
+            'resignation_reason': reason
+        },
+        message=f"{emp['full_name']} has been moved to Past Employees. All records are preserved."
+    )
+
+
+@employee_bp.route('/<int:emp_id>/reinstate', methods=['PUT'])
+@role_required(['ADMIN'])
+def reinstate_employee(emp_id):
+    """Restore a resigned / past employee back to active status."""
+    ensure_resignation_schema()
+    emp = query_one(
+        "SELECT id, user_id, full_name, employee_code FROM employees WHERE id = %s",
+        (emp_id,)
+    )
+    if not emp:
+        return error_response("Employee not found.", 404)
+
+    with get_db_cursor(commit=True) as cursor:
+        cursor.execute("DELETE FROM resigned_employees WHERE employee_id = %s", (emp_id,))
+        cursor.execute(
+            "UPDATE employees SET status = 'ACTIVE', updated_at = CURRENT_TIMESTAMP WHERE id = %s",
+            (emp_id,)
+        )
+        cursor.execute(
+            "UPDATE users SET is_active = 1 WHERE id = %s",
+            (emp['user_id'],)
+        )
+
+    log_audit(
+        user_id=g.user['id'],
+        action='EMPLOYEE_REINSTATED',
+        entity_type='EMPLOYEE',
+        entity_id=emp_id,
+        description=f"Restored {emp['full_name']} ({emp['employee_code']}) to active employees."
+    )
+
+    return success_response(
+        data={
+            'employee_id': emp_id,
+            'employee_code': emp['employee_code'],
+            'full_name': emp['full_name'],
+            'status': 'ACTIVE',
+            'is_resigned': False,
+            'resigned_date': None,
+            'resignation_reason': None
+        },
+        message=f"{emp['full_name']} has been restored to Active Employees."
     )
 
 

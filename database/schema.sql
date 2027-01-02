@@ -174,4 +174,16 @@ CREATE TABLE IF NOT EXISTS sales_checkins (
     INDEX idx_sales_checkins_photo (photo_filename)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 9. RESIGNED / PAST EMPLOYEES METADATA TABLE (NON-DESTRUCTIVE ARCHIVE)
+CREATE TABLE IF NOT EXISTS resigned_employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    employee_id INT NOT NULL UNIQUE,
+    resigned_date DATE NOT NULL,
+    reason VARCHAR(255) NULL,
+    marked_by INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_resigned_employees_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
+    INDEX idx_resigned_employees_emp (employee_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 

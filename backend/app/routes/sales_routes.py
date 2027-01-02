@@ -9,7 +9,7 @@ from flask import Blueprint, request, g, send_from_directory, current_app, Respo
 from werkzeug.utils import secure_filename
 from PIL import Image, ImageOps
 from app.config import Config
-from app.db import query_one, query_all, execute, ensure_selfie_table, ensure_sales_schema
+from app.db import query_one, query_all, execute, ensure_selfie_table, ensure_sales_schema, ensure_resignation_schema
 from app.utils.response import success_response, error_response
 from app.middleware.auth import jwt_required, role_required
 from app.middleware.audit import log_audit
@@ -557,8 +557,12 @@ def get_my_sales_checkins():
 @sales_bp.route('/employees', methods=['GET'])
 @role_required(['ADMIN'])
 def list_sales_employees():
-    """Admin retrieves all employees currently assigned the Sales Person role with visit stats."""
+    """
+    Admin retrieves active Sales Persons and past/resigned employees who have
+    sales role assignments or historical sales check-in records.
+    """
     ensure_sales_schema()
+    ensure_resignation_schema()
     today_str = get_kolkata_now().strftime('%Y-%m-%d')
 
     sql = """
@@ -572,26 +576,46 @@ def list_sales_employees():
             e.designation,
             e.status,
             sp.assigned_at,
+            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_sales_person,
+            CASE WHEN e.status = 'INACTIVE' OR re.id IS NOT NULL THEN 1 ELSE 0 END AS is_resigned,
+            DATE_FORMAT(re.resigned_date, '%%Y-%%m-%%d') AS resigned_date,
+            re.reason AS resignation_reason,
             COUNT(sc.id) AS total_checkins,
             COALESCE(SUM(CASE WHEN sc.check_in_date = %s THEN 1 ELSE 0 END), 0) AS today_checkins,
             COALESCE(SUM(CASE WHEN sc.status = 'IN_PROGRESS' AND sc.check_out_time IS NULL THEN 1 ELSE 0 END), 0) AS active_visits,
             MAX(sc.check_in_time) AS last_check_in_time,
             DATE_FORMAT(MAX(sc.check_in_time), '%%b %%d, %%Y %%h:%%i %%p') AS last_check_in_formatted
         FROM employees e
-        INNER JOIN sales_persons sp ON e.id = sp.employee_id
+        LEFT JOIN sales_persons sp ON e.id = sp.employee_id
+        LEFT JOIN resigned_employees re ON e.id = re.employee_id
         LEFT JOIN sales_checkins sc ON e.id = sc.employee_id
-        GROUP BY e.id, e.employee_code, e.full_name, e.phone, e.email, e.department, e.designation, e.status, sp.assigned_at
+        WHERE sp.id IS NOT NULL OR sc.id IS NOT NULL
+        GROUP BY e.id, e.employee_code, e.full_name, e.phone, e.email, e.department, e.designation, e.status, sp.id, sp.assigned_at, re.id, re.resigned_date, re.reason
         ORDER BY e.full_name ASC
     """
-    employees = query_all(sql, (today_str,)) or []
-    for emp in employees:
+    rows = query_all(sql, (today_str,)) or []
+    active_employees = []
+    past_employees = []
+
+    for emp in rows:
         emp['total_checkins'] = int(emp.get('total_checkins') or 0)
         emp['today_checkins'] = int(emp.get('today_checkins') or 0)
         emp['active_visits'] = int(emp.get('active_visits') or 0)
-        emp['is_sales_person'] = True
+        emp['is_sales_person'] = bool(emp['is_sales_person']) if 'is_sales_person' in emp else True
+        emp['is_resigned'] = bool(emp.get('is_resigned'))
+        if emp['is_resigned']:
+            past_employees.append(emp)
+        elif emp['is_sales_person']:
+            active_employees.append(emp)
 
     return success_response(
-        data={'employees': employees, 'total': len(employees), 'today_date': today_str},
+        data={
+            'employees': active_employees,
+            'past_employees': past_employees,
+            'total': len(active_employees),
+            'past_total': len(past_employees),
+            'today_date': today_str
+        },
         message="Sales employees retrieved."
     )
 
@@ -604,6 +628,7 @@ def list_all_sales_checkins():
     employee_id, date (exact YYYY-MM-DD), start_date, end_date, search.
     """
     ensure_sales_schema()
+    ensure_resignation_schema()
 
     employee_id = request.args.get('employee_id', '').strip()
     date_filter = request.args.get('date', '').strip()
@@ -621,6 +646,9 @@ def list_all_sales_checkins():
             e.email,
             e.department,
             e.designation,
+            e.status AS employee_status,
+            CASE WHEN e.status = 'INACTIVE' OR re.id IS NOT NULL THEN 1 ELSE 0 END AS is_resigned,
+            DATE_FORMAT(re.resigned_date, '%%Y-%%m-%%d') AS resigned_date,
             CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_active_sales_person,
             sc.check_in_date,
             DATE_FORMAT(sc.check_in_date, '%%b %%d, %%Y') AS date_formatted,
@@ -648,6 +676,7 @@ def list_all_sales_checkins():
         FROM sales_checkins sc
         INNER JOIN employees e ON sc.employee_id = e.id
         LEFT JOIN sales_persons sp ON e.id = sp.employee_id
+        LEFT JOIN resigned_employees re ON e.id = re.employee_id
         WHERE 1=1
     """
     params = []
@@ -677,12 +706,14 @@ def list_all_sales_checkins():
 
     sql += " ORDER BY sc.check_in_time DESC, sc.id DESC"
     checkins = [_format_checkin_row(r) for r in (query_all(sql, params) or [])]
+    for r in checkins:
+        r['is_resigned'] = bool(r.get('is_resigned'))
 
     today_str = get_kolkata_now().strftime('%Y-%m-%d')
     summary_row = query_one(
         """
         SELECT
-            (SELECT COUNT(*) FROM sales_persons) AS sales_employees_count,
+            (SELECT COUNT(*) FROM sales_persons sp INNER JOIN employees emp ON sp.employee_id = emp.id WHERE emp.status = 'ACTIVE') AS sales_employees_count,
             COUNT(*) AS total_checkins,
             COALESCE(SUM(CASE WHEN check_in_date = %s THEN 1 ELSE 0 END), 0) AS today_checkins,
             COALESCE(SUM(CASE WHEN status = 'IN_PROGRESS' AND check_out_time IS NULL THEN 1 ELSE 0 END), 0) AS active_visits,
@@ -717,6 +748,7 @@ def list_all_sales_checkins():
 def get_sales_checkin_detail(checkin_id):
     """Retrieve a single sales check-in record (Admin or owning Sales employee)."""
     ensure_sales_schema()
+    ensure_resignation_schema()
 
     record = query_one(
         """
@@ -729,6 +761,9 @@ def get_sales_checkin_detail(checkin_id):
             e.email,
             e.department,
             e.designation,
+            e.status AS employee_status,
+            CASE WHEN e.status = 'INACTIVE' OR re.id IS NOT NULL THEN 1 ELSE 0 END AS is_resigned,
+            DATE_FORMAT(re.resigned_date, '%%Y-%%m-%%d') AS resigned_date,
             CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END AS is_active_sales_person,
             sc.check_in_date,
             DATE_FORMAT(sc.check_in_date, '%%b %%d, %%Y') AS date_formatted,
@@ -756,12 +791,14 @@ def get_sales_checkin_detail(checkin_id):
         FROM sales_checkins sc
         INNER JOIN employees e ON sc.employee_id = e.id
         LEFT JOIN sales_persons sp ON e.id = sp.employee_id
+        LEFT JOIN resigned_employees re ON e.id = re.employee_id
         WHERE sc.id = %s
         """,
         (checkin_id,)
     )
     if not record:
         return error_response("Sales check-in record not found.", 404)
+    record['is_resigned'] = bool(record.get('is_resigned'))
 
     if g.user.get('role') != 'ADMIN':
         if not g.user.get('is_sales_person') or record['employee_id'] != g.user.get('employee_id'):

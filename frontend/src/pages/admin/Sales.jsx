@@ -100,6 +100,7 @@ function MiniVisitMap({ latitude, longitude, accuracy, outLatitude, outLongitude
 
 export default function AdminSales() {
   const [salesEmployees, setSalesEmployees] = useState([]);
+  const [pastSalesEmployees, setPastSalesEmployees] = useState([]);
   const [checkins, setCheckins] = useState([]);
   const [summary, setSummary] = useState({
     sales_employees_count: 0,
@@ -147,6 +148,7 @@ export default function AdminSales() {
       const res = await apiRequest('/sales/employees');
       if (res.success && res.data) {
         setSalesEmployees(res.data.employees || []);
+        setPastSalesEmployees(res.data.past_employees || []);
       }
     } catch (err) {
       console.error('Failed to load sales employees:', err);
@@ -190,7 +192,9 @@ export default function AdminSales() {
     fetchCheckins();
   };
 
-  const selectedEmployeeObj = salesEmployees.find((e) => String(e.id) === String(selectedEmployeeId));
+  const selectedActiveEmpObj = salesEmployees.find((e) => String(e.id) === String(selectedEmployeeId));
+  const selectedPastEmpObj = pastSalesEmployees.find((e) => String(e.id) === String(selectedEmployeeId));
+  const selectedEmployeeObj = selectedActiveEmpObj || selectedPastEmpObj;
 
   return (
     <div className="admin-page-container">
@@ -294,28 +298,60 @@ export default function AdminSales() {
         flexDirection: 'column',
         gap: '12px'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
           <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#00204a' }}>
             Sales Employees
           </h2>
-          {selectedEmployeeId && (
-            <button
-              type="button"
-              onClick={() => setSelectedEmployeeId('')}
-              style={{
-                background: 'rgba(15, 41, 77, 0.07)',
-                border: '1px solid rgba(15, 41, 77, 0.26)',
-                color: '#0056b3',
-                padding: '4px 10px',
-                borderRadius: '3px',
-                fontSize: '0.76rem',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
-            >
-              Show All Sales Employees
-            </button>
-          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {/* Separate Past Employees Dropdown */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+              <label style={{ fontSize: '0.8rem', color: '#92400e', fontWeight: 700 }}>Past Employees:</label>
+              <select
+                value={selectedPastEmpObj ? String(selectedPastEmpObj.id) : ''}
+                onChange={(e) => setSelectedEmployeeId(e.target.value)}
+                style={{
+                  background: selectedPastEmpObj ? '#fffbeb' : '#f8fafc',
+                  border: `1px solid ${selectedPastEmpObj ? '#d97706' : '#fcd34d'}`,
+                  color: selectedPastEmpObj ? '#92400e' : '#4a5568',
+                  padding: '6px 10px',
+                  borderRadius: '3px',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="">
+                  {pastSalesEmployees.length > 0
+                    ? `Select Past Employee (${pastSalesEmployees.length})`
+                    : 'No Past Employees'}
+                </option>
+                {pastSalesEmployees.map((emp) => (
+                  <option key={emp.id} value={String(emp.id)}>
+                    {emp.full_name} ({emp.employee_code}) — {emp.total_checkins} visits{emp.resigned_date ? ` • Left ${emp.resigned_date}` : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {selectedEmployeeId && (
+              <button
+                type="button"
+                onClick={() => setSelectedEmployeeId('')}
+                style={{
+                  background: 'rgba(15, 41, 77, 0.07)',
+                  border: '1px solid rgba(15, 41, 77, 0.26)',
+                  color: '#0056b3',
+                  padding: '5px 10px',
+                  borderRadius: '3px',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                Show All
+              </button>
+            )}
+          </div>
         </div>
 
         {loadingEmployees ? (
@@ -386,8 +422,23 @@ export default function AdminSales() {
           flexWrap: 'wrap',
           gap: '8px'
         }}>
-          <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#00204a' }}>
-            Visit History {selectedEmployeeObj ? `— ${selectedEmployeeObj.full_name}` : ''}
+          <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#00204a', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span>Visit History {selectedEmployeeObj ? `— ${selectedEmployeeObj.full_name}` : ''}</span>
+            {selectedPastEmpObj && (
+              <span style={{
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.04em',
+                padding: '2px 8px',
+                borderRadius: '9999px',
+                background: '#fef3c7',
+                color: '#b45309',
+                border: '1px solid #fde68a'
+              }}>
+                Past Employee{selectedPastEmpObj.resigned_date ? ` • Left ${selectedPastEmpObj.resigned_date}` : ''}
+              </span>
+            )}
           </h2>
           <span style={{ fontSize: '0.78rem', color: '#4a5568' }}>
             {checkins.length} {checkins.length === 1 ? 'record' : 'records'}
@@ -441,10 +492,15 @@ export default function AdminSales() {
                     )}
                   </td>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#00204a' }}>
-                      {item.full_name}
-                      {!item.is_active_sales_person && (
-                        <span style={{ marginLeft: '6px', fontSize: '0.68rem', color: '#b45309', background: '#fffbeb', border: '1px solid #fde68a', padding: '1px 6px', borderRadius: '2px' }}>
+                    <div style={{ fontWeight: 600, color: '#00204a', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                      <span>{item.full_name}</span>
+                      {(item.is_resigned || item.employee_status === 'INACTIVE') && (
+                        <span style={{ fontSize: '0.66rem', fontWeight: 700, color: '#b45309', background: '#fef3c7', border: '1px solid #fde68a', padding: '1px 6px', borderRadius: '9999px' }}>
+                          Past Employee
+                        </span>
+                      )}
+                      {!item.is_active_sales_person && !(item.is_resigned || item.employee_status === 'INACTIVE') && (
+                        <span style={{ fontSize: '0.68rem', color: '#b45309', background: '#fffbeb', border: '1px solid #fde68a', padding: '1px 6px', borderRadius: '2px' }}>
                           Former Sales
                         </span>
                       )}

@@ -552,13 +552,19 @@ select {
 
 /* Admin Page Container */
 .admin-page-container {
-  padding: 28px 32px;
-  max-width: 1360px;
+  padding: 26px 24px;
+  max-width: 1400px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 22px;
   width: 100%;
+}
+
+@media (max-width: 1366px) {
+  .admin-page-container {
+    padding: 22px 18px;
+  }
 }
 
 .admin-page-container table thead tr {
